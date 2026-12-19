@@ -406,33 +406,33 @@
   animation-delay: 240ms;
 }
 
-/* Pre-launch Welcome Splash Sequence */
+/* Pre-launch Welcome Splash Sequence (fast & responsive) */
 .splash-logo {
-  animation: fadeUpIn 520ms var(--ease-out-expo) 250ms both;
+  animation: fadeUpIn 320ms var(--ease-out-expo) 80ms both;
 }
 
 .splash-h1 {
-  animation: fadeUpIn 560ms var(--ease-out-expo) 700ms both;
+  animation: fadeUpIn 360ms var(--ease-out-expo) 220ms both;
 }
 
 .splash-h2 {
-  animation: fadeUpIn 560ms var(--ease-out-expo) 920ms both;
+  animation: fadeUpIn 360ms var(--ease-out-expo) 320ms both;
 }
 
 .splash-card-1 {
-  animation: fadeUpIn 540ms var(--ease-out-expo) 1300ms both;
+  animation: fadeUpIn 340ms var(--ease-out-expo) 460ms both;
 }
 
 .splash-card-2 {
-  animation: fadeUpIn 540ms var(--ease-out-expo) 1460ms both;
+  animation: fadeUpIn 340ms var(--ease-out-expo) 540ms both;
 }
 
 .splash-card-3 {
-  animation: fadeUpIn 540ms var(--ease-out-expo) 1620ms both;
+  animation: fadeUpIn 340ms var(--ease-out-expo) 620ms both;
 }
 
 .splash-btn {
-  animation: fadeUpIn 520ms var(--ease-out-expo) 2050ms both;
+  animation: fadeUpIn 340ms var(--ease-out-expo) 760ms both;
 }
 
 @keyframes modalEnter {

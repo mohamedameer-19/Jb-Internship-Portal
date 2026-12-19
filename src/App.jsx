@@ -102,8 +102,8 @@ export default function App() {
   );
   const [publicSearchFilters, setPublicSearchFilters] = useState({
     query: '',
-    city: 'All',
-    category: 'All',
+    location: '',
+    category: 'all',
   });
   const [toast, setToast] = useState(null);
 
@@ -135,19 +135,19 @@ export default function App() {
       if (!session) {
         notify('Please sign in to access your role portal.');
         setPage('login');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
         return;
       }
       const expectedRole = nextPage.replace('-portal', '');
       if (session.role !== expectedRole) {
         notify(`Signed in as ${session.role}. Redirecting to your dashboard.`);
         setPage(`${session.role}-portal`);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
         return;
       }
     }
     setPage(nextPage);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   const activeStudent = useMemo(() => {
@@ -247,7 +247,7 @@ export default function App() {
 
     notify(`Welcome, ${nextSession.name}! Opened ${nextSession.role} portal.`);
     setPage(`${nextSession.role}-portal`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   const handleLogout = () => {
@@ -255,17 +255,21 @@ export default function App() {
     saveSession(null);
     setPage('home');
     notify('You have been signed out cleanly.');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   // Public Search & Navigation Helpers
   const handleQuickSearch = (query) => {
-    setPublicSearchFilters({ query, city: 'All', category: 'All' });
+    setPublicSearchFilters({ query, location: '', category: 'all' });
     navigate('jobs');
   };
 
-  const handleLaunchSearch = ({ query, city, type }) => {
-    setPublicSearchFilters({ query: query || '', city: city || 'All', category: 'All' });
+  const handleLaunchSearch = ({ query, location, city, category, type }) => {
+    setPublicSearchFilters({
+      query: query || '',
+      location: location || (city && city !== 'All' ? city : ''),
+      category: category || 'all',
+    });
     navigate(type === 'internship' ? 'internships' : 'jobs');
   };
 

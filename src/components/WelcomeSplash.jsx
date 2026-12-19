@@ -19,29 +19,20 @@ export default function WelcomeSplash({ onEnter }) {
   useEffect(() => {
     const highlightTimer = setTimeout(() => {
       setPhase((prev) => (prev === 'exiting' ? prev : 'highlight'));
-    }, 2800);
+    }, 1100);
 
     const autoExitTimer = setTimeout(() => {
-      setPhase('exiting');
-    }, 4600);
-
-    const doneTimer = setTimeout(() => {
       onEnter();
-    }, 5150);
+    }, 2400);
 
     return () => {
       clearTimeout(highlightTimer);
       clearTimeout(autoExitTimer);
-      clearTimeout(doneTimer);
     };
   }, [onEnter]);
 
   const handleEnterNow = () => {
-    if (phase === 'exiting') return;
-    setPhase('exiting');
-    setTimeout(() => {
-      onEnter();
-    }, 360);
+    onEnter();
   };
 
   const isHighlighted = phase === 'highlight';

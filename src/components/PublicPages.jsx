@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -133,10 +133,6 @@ export function HomePage({
     <div className="space-y-12 pb-10">
       {/* HERO SECTION */}
       <section className="panel-enter relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-10 lg:p-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
-        />
 
         <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div className="space-y-6">
@@ -635,16 +631,24 @@ export function ExploreJobsPage({
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [hideExpired, setHideExpired] = useState(true);
 
+  useEffect(() => {
+    if (!initialFilters) return;
+    setQuery(initialFilters.query || '');
+    setLocationFilter(initialFilters.location || '');
+    setCategoryFilter(initialFilters.category || 'all');
+  }, [initialFilters]);
+
   const enriched = useEnriched(jobs, companies, applications, student);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const loc = locationFilter.trim().toLowerCase();
+    const cat = (categoryFilter || 'all').toLowerCase();
     return enriched
       .filter((j) => !j.is_internship)
       .filter((j) => {
         if (hideExpired && j.expired) return false;
         if (verifiedOnly && j.company?.verified_status !== 'verified') return false;
-        if (categoryFilter !== 'all' && j.category !== categoryFilter) return false;
+        if (cat !== 'all' && j.category !== categoryFilter) return false;
         if (workModeFilter !== 'all' && j.work_mode !== workModeFilter) return false;
         if (loc && !`${j.city} ${j.district}`.toLowerCase().includes(loc)) return false;
         if (q) {
@@ -1226,76 +1230,101 @@ export function OpportunityDetailsPage({
 
         {/* Right: Eligibility, Skill Gap, Company Info & Apply */}
         <aside className="space-y-5">
-          {job.evaluation && (
-            <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-[11px] font-bold uppercase text-[var(--accent-text)]">
-                    Eligibility &amp; Smart Match
-                  </p>
-                  <div className="mt-1">
-                    <EligibilityBadge isEligible={job.evaluation.isEligible} />
+          <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+            {job.evaluation ? (
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase text-[var(--accent-text)]">
+                      Eligibility &amp; Smart Match
+                    </p>
+                    <div className="mt-1">
+                      <EligibilityBadge isEligible={job.evaluation.isEligible} />
+                    </div>
                   </div>
+                  <MatchRing percentage={job.evaluation.matchPercentage} size={56} />
                 </div>
-                <MatchRing percentage={job.evaluation.matchPercentage} size={56} />
-              </div>
 
-              <div className="space-y-1 text-xs text-[var(--text-secondary)]">
-                <p>
-                  Min CGPA: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.min_cgpa}</strong> ({job.evaluation.cgpaPassed ? 'Met' : 'Below threshold'})
+                <div className="space-y-1 text-xs text-[var(--text-secondary)]">
+                  <p>
+                    Min CGPA: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.min_cgpa}</strong> ({job.evaluation.cgpaPassed ? 'Met' : 'Below threshold'})
+                  </p>
+                  <p>
+                    Eligible Batches: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.eligible_batches.join(', ')}</strong>
+                  </p>
+                  <p>
+                    Degree: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.degree}</strong>
+                  </p>
+                  <p>
+                    Deadline: <strong className="text-[var(--text-main)]">{job.expiry_date}</strong> ({job.expired ? 'Expired' : `${job.daysLeft}d left`})
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-color)] pt-3">
+                  {job.evaluation.matchedSkills.map((s) => (
+                    <span key={s} className="status-emerald rounded px-2 py-0.5 text-[11px] font-semibold">
+                      ✓ {s}
+                    </span>
+                  ))}
+                  {job.evaluation.missingSkills.map((s) => (
+                    <span key={s} className="status-amber rounded px-2 py-0.5 text-[11px] font-semibold">
+                      + {s}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+                <p className="text-[11px] font-bold uppercase text-[var(--accent-text)]">
+                  Eligibility Requirements
                 </p>
                 <p>
-                  Eligible Batches: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.eligible_batches.join(', ')}</strong>
-                </p>
-                <p>
-                  Degree: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.degree}</strong>
+                  Min CGPA: <strong className="text-[var(--text-main)]">{job.eligibility_criteria.min_cgpa}</strong> · Batches:{' '}
+                  <strong className="text-[var(--text-main)]">{job.eligibility_criteria.eligible_batches.join(', ')}</strong>
                 </p>
                 <p>
                   Deadline: <strong className="text-[var(--text-main)]">{job.expiry_date}</strong> ({job.expired ? 'Expired' : `${job.daysLeft}d left`})
                 </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-color)] pt-3">
-                {job.evaluation.matchedSkills.map((s) => (
-                  <span key={s} className="status-emerald rounded px-2 py-0.5 text-[11px] font-semibold">
-                    ✓ {s}
-                  </span>
-                ))}
-                {job.evaluation.missingSkills.map((s) => (
-                  <span key={s} className="status-amber rounded px-2 py-0.5 text-[11px] font-semibold">
-                    + {s}
-                  </span>
-                ))}
-              </div>
-
-              {job.application ? (
-                <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3 text-xs font-semibold">
-                  <span>Application Status:</span>
-                  <ApplicationStatusPill status={job.application.status} />
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {job.skills_required.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-main)]"
+                    >
+                      {s}
+                    </span>
+                  ))}
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={job.expired}
-                  onClick={() => onApply(job)}
-                  className="btn-accent btn-press w-full rounded-xl py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {job.expired ? 'Application Closed (Expired)' : 'Apply Now'}
-                </button>
-              )}
+              </div>
+            )}
 
+            {job.application ? (
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3 text-xs font-semibold">
+                <span>Application Status:</span>
+                <ApplicationStatusPill status={job.application.status} />
+              </div>
+            ) : (
               <button
                 type="button"
-                onClick={() => {
-                  onReportJob(job.job_id);
-                  onNotify?.('Report submitted for admin trust moderation.');
-                }}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
+                disabled={job.expired}
+                onClick={() => onApply(job)}
+                className="btn-accent btn-press w-full rounded-xl py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Flag className="h-3.5 w-3.5" /> Report Suspicious Listing ({job.reported_count})
+                {job.expired ? 'Application Closed (Expired)' : 'Apply Now'}
               </button>
-            </div>
-          )}
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                onReportJob(job.job_id);
+                onNotify?.('Report submitted for admin trust moderation.');
+              }}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
+            >
+              <Flag className="h-3.5 w-3.5" /> Report Suspicious Listing ({job.reported_count})
+            </button>
+          </div>
 
           {job.company && (
             <div className="space-y-3 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5">
