@@ -195,25 +195,18 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Right Highlight Visual + Statistics */}
+          {/* Right Highlight Summary + Statistics */}
           <div className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-md">
-            <div className="flex items-center gap-4">
-              <img
-                src="/images/hero-talent.jpg"
-                alt="WINORA verified talent"
-                className="h-20 w-20 shrink-0 rounded-2xl border border-[var(--border-color)] object-cover object-top"
-              />
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
-                  Smart Opportunity Matching
-                </p>
-                <h2 className="mt-0.5 font-display text-lg font-bold text-[var(--text-main)]">
-                  Built for Genuine Hiring
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Verified employers, transparent stipends, auto-archived expired posts.
-                </p>
-              </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                Smart Opportunity Matching
+              </p>
+              <h2 className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">
+                Built for Genuine Hiring
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Verified employers, transparent stipends, auto-archived expired posts.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-[var(--border-color)] pt-4">
