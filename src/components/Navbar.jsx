@@ -4,7 +4,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Play,
   Search,
   ShieldCheck,
   X,
@@ -25,7 +24,6 @@ export default function Navbar({
   session,
   onLogout,
   onQuickSearch,
-  onReplayIntro,
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
@@ -106,19 +104,6 @@ export default function Navbar({
             >
               {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
-
-            {onReplayIntro && (
-              <button
-                type="button"
-                onClick={onReplayIntro}
-                aria-label="Replay WINORA intro"
-                title="Replay WINORA Intro"
-                className="btn-press hidden h-9 items-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)] sm:inline-flex"
-              >
-                <Play className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-                <span className="hidden xl:inline">Intro</span>
-              </button>
-            )}
 
             {session ? (
               <div className="hidden items-center gap-2 sm:flex">

@@ -650,7 +650,6 @@ export default function App() {
         session={session}
         onLogout={handleLogout}
         onQuickSearch={handleQuickSearch}
-        onReplayIntro={() => setShowIntro(true)}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">
