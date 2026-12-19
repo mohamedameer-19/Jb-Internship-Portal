@@ -796,11 +796,13 @@ export default function App() {
         </PageErrorBoundary>
       </main>
 
-      <Footer
-        onNavigate={navigate}
-        companiesCount={verifiedCompaniesCount}
-        activeRolesCount={activeRolesCount}
-      />
+      {page === 'about' && (
+        <Footer
+          onNavigate={navigate}
+          companiesCount={verifiedCompaniesCount}
+          activeRolesCount={activeRolesCount}
+        />
+      )}
 
       {toastNode}
     </div>
