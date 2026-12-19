@@ -37,6 +37,47 @@ import { evaluateJobMatch, isJobExpired } from './utils/matching';
 
 const PORTAL_PAGES = ['student-portal', 'recruiter-portal', 'admin-portal'];
 
+class PageErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, message: error?.message || 'Unexpected rendering error.' };
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false, message: '' });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="mx-auto my-8 max-w-lg rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-8 text-center">
+          <h1 className="font-display text-xl font-bold text-[var(--text-main)]">
+            Unable to load this section
+          </h1>
+          <p className="mt-2 text-xs text-[var(--text-secondary)]">{this.state.message}</p>
+          <button
+            type="button"
+            onClick={() => {
+              this.setState({ hasError: false, message: '' });
+              this.props.onRecover?.();
+            }}
+            className="btn-accent mt-5 rounded-xl px-5 py-2.5 text-xs font-bold"
+          >
+            Return to Home
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
 
@@ -613,6 +654,7 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">
+        <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
@@ -752,6 +794,7 @@ export default function App() {
             </button>
           </div>
         )}
+        </PageErrorBoundary>
       </main>
 
       <Footer

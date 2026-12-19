@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  Filter,
   Flag,
   Globe,
   GraduationCap,
