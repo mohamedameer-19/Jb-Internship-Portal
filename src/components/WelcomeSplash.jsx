@@ -21,15 +21,10 @@ export default function WelcomeSplash({ onEnter }) {
       setPhase((prev) => (prev === 'exiting' ? prev : 'highlight'));
     }, 1100);
 
-    const autoExitTimer = setTimeout(() => {
-      onEnter();
-    }, 2400);
-
     return () => {
       clearTimeout(highlightTimer);
-      clearTimeout(autoExitTimer);
     };
-  }, [onEnter]);
+  }, []);
 
   const handleEnterNow = () => {
     onEnter();
@@ -73,10 +68,8 @@ export default function WelcomeSplash({ onEnter }) {
           {INTRO_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <button
+              <div
                 key={card.id}
-                type="button"
-                onClick={handleEnterNow}
                 className={`${card.delayClass} group flex flex-col items-center justify-center rounded-2xl border bg-[var(--bg-card)] px-6 py-8 shadow-sm transition-all duration-500 ${
                   isHighlighted
                     ? '-translate-y-2 border-[var(--accent)] shadow-[var(--card-hover-shadow)]'
@@ -99,7 +92,7 @@ export default function WelcomeSplash({ onEnter }) {
                     }`}
                   />
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
