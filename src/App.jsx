@@ -6,6 +6,8 @@ import AuthViews from './components/AuthViews';
 import StudentDashboard from './components/StudentDashboard';
 import RecruiterWorkspace from './components/RecruiterWorkspace';
 import AdminConsole from './components/AdminConsole';
+import WelcomeSplash from './components/WelcomeSplash';
+import { VALID_THEME_IDS } from './data/themes';
 import {
   AboutUsPage,
   CareerToolsPage,
@@ -37,11 +39,13 @@ import { evaluateJobMatch, isJobExpired } from './utils/matching';
 const PORTAL_PAGES = ['student-portal', 'recruiter-portal', 'admin-portal'];
 
 export default function App() {
-  // Theme (Graphite + Neon Yellow dark by default, Beige optional toggle)
+  const [showIntro, setShowIntro] = useState(true);
+
+  // Instant Multi-Theme (Graphite + Neon Yellow dark by default, plus 5 curated themes)
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('winora_theme');
-      if (saved === 'beige' || saved === 'dark') return saved;
+      if (saved && VALID_THEME_IDS.includes(saved)) return saved;
     } catch {
       // ignore
     }
@@ -50,19 +54,31 @@ export default function App() {
 
   useEffect(() => {
     const html = document.documentElement;
-    if (theme === 'beige') {
-      html.setAttribute('data-theme', 'beige');
-    } else {
-      html.removeAttribute('data-theme');
-    }
+    html.classList.add('theme-switching');
+    html.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('winora_theme', theme);
     } catch {
       // ignore
     }
+    const raf = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        html.classList.remove('theme-switching');
+      });
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'beige' : 'dark'));
+  const toggleTheme = (nextId) => {
+    if (typeof nextId === 'string' && VALID_THEME_IDS.includes(nextId)) {
+      setTheme(nextId);
+      return;
+    }
+    setTheme((prev) => {
+      const idx = VALID_THEME_IDS.indexOf(prev);
+      return VALID_THEME_IDS[(idx + 1) % VALID_THEME_IDS.length];
+    });
+  };
 
   // Auth & Persistent Portal Database
   const [session, setSession] = useState(() => getSavedSession());
@@ -537,6 +553,7 @@ export default function App() {
   if (page === 'student-portal' && session?.role === 'student' && activeStudent) {
     return (
       <>
+        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
         <StudentDashboard
           student={activeStudent}
           companies={companies}
@@ -563,6 +580,7 @@ export default function App() {
   if (page === 'recruiter-portal' && session?.role === 'recruiter') {
     return (
       <>
+        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
         <RecruiterWorkspace
           session={session}
           companies={companies}
@@ -588,6 +606,7 @@ export default function App() {
   if (page === 'admin-portal' && session?.role === 'admin') {
     return (
       <>
+        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
         <AdminConsole
           session={session}
           students={students}
@@ -620,7 +639,8 @@ export default function App() {
 
   // Public Website Shell (Consistent Header + Container + Footer)
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-main)]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
+      {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
       <Navbar
         currentPage={page}
         onNavigate={navigate}
@@ -629,6 +649,7 @@ export default function App() {
         onQuickSearch={handleQuickSearch}
         theme={theme}
         onToggleTheme={toggleTheme}
+        onReplayIntro={() => setShowIntro(true)}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">

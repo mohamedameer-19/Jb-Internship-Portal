@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Globe, LogOut, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
+import { Globe, LogOut, Menu, ShieldCheck, X } from 'lucide-react';
+import ThemePicker from './ThemePicker';
 
 export default function PortalShell({
   portalTitle,
@@ -16,7 +17,6 @@ export default function PortalShell({
   children,
 }) {
   const [mobileDrawer, setMobileDrawer] = useState(false);
-  const isDark = theme === 'dark';
 
   const handleNavClick = (id) => {
     if (id === 'logout') {
@@ -105,18 +105,11 @@ export default function PortalShell({
           >
             <Globe className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Public Website
           </button>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="flex w-full items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
-          >
-            {isDark ? (
-              <Sun className="h-3.5 w-3.5 text-[var(--accent)]" />
-            ) : (
-              <Moon className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-            )}
-            <span>Theme: {isDark ? 'Graphite Dark' : 'Beige Light'}</span>
-          </button>
+          <ThemePicker
+            theme={theme}
+            onSelectTheme={onToggleTheme}
+            variant="sidebar"
+          />
         </div>
       </aside>
 

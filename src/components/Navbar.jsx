@@ -4,12 +4,11 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
   Search,
   ShieldCheck,
-  Sun,
   X,
 } from 'lucide-react';
+import ThemePicker from './ThemePicker';
 
 const PUBLIC_NAV_LINKS = [
   { id: 'home', label: 'Home' },
@@ -28,11 +27,11 @@ export default function Navbar({
   onQuickSearch,
   theme,
   onToggleTheme,
+  onReplayIntro,
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isDark = theme === 'dark';
 
   const handleQuickSubmit = (e) => {
     e.preventDefault();
@@ -110,19 +109,12 @@ export default function Navbar({
               {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle theme"
-              title={isDark ? 'Switch to Light Beige Theme' : 'Switch to Graphite Dark Theme'}
-              className="btn-press hidden h-9 items-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[var(--accent)] sm:inline-flex"
-            >
-              {isDark ? (
-                <Sun className="h-3.5 w-3.5 text-[var(--accent)]" />
-              ) : (
-                <Moon className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-              )}
-            </button>
+            <ThemePicker
+              theme={theme}
+              onSelectTheme={onToggleTheme}
+              onReplayIntro={onReplayIntro}
+              variant="navbar"
+            />
 
             {session ? (
               <div className="hidden items-center gap-2 sm:flex">
