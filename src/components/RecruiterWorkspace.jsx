@@ -1,386 +1,470 @@
 import React, { useMemo, useState } from 'react';
 import {
+  BarChart3,
   Briefcase,
+  Building2,
   CheckCircle2,
+  Edit3,
   FilePlus2,
+  GraduationCap,
   Layers,
-  ShieldCheck,
-  Sparkles,
+  LayoutDashboard,
+  LogOut,
+  Settings,
   Users,
 } from 'lucide-react';
+import PortalShell from './PortalShell';
 import { APPLICATION_STAGES } from '../data/mockData';
-import { evaluateJobMatch } from '../utils/matching';
+import { evaluateJobMatch, isJobExpired } from '../utils/matching';
 import { ApplicationStatusPill, CompanyVerificationBadge, MatchRing, WorkModeBadge } from './Badges';
 
 export default function RecruiterWorkspace({
-  activeTab,
-  onTabChange,
+  session,
   companies,
+  categories,
   jobs,
   applications,
   onUpdateApplicationStatus,
   onCreateJob,
+  onUpdateJob,
+  onArchiveJob,
+  onUpdateCompany,
+  onGoPublicHome,
+  onLogout,
   onNotify,
+  theme,
+  onToggleTheme,
 }) {
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedJobFilter, setSelectedJobFilter] = useState('All');
   const [noteDrafts, setNoteDrafts] = useState({});
+  const [editingJobId, setEditingJobId] = useState(null);
 
-  // New Job Form State
-  const [companyId, setCompanyId] = useState('comp-1');
-  const [title, setTitle] = useState('');
-  const [isInternship, setIsInternship] = useState(true);
-  const [description, setDescription] = useState('');
-  const [stipend, setStipend] = useState('₹25,000 / mo');
-  const [duration, setDuration] = useState('6 Months');
-  const [mentorshipAvailable, setMentorshipAvailable] = useState(true);
-  const [mentorRole, setMentorRole] = useState('Senior Software Engineer');
-  const [mentorCadence, setMentorCadence] = useState('Weekly 1:1 code reviews');
-  const [minCgpa, setMinCgpa] = useState('7.5');
-  const [batchesText, setBatchesText] = useState('2026, 2027');
-  const [skillsText, setSkillsText] = useState('React.js, Tailwind CSS, TypeScript, REST APIs');
-  const [workMode, setWorkMode] = useState('Hybrid');
-  const [city, setCity] = useState('Chennai');
-  const [district, setDistrict] = useState('Chennai');
-  const [expiryDate, setExpiryDate] = useState('2027-01-15');
+  const recruiterCompany =
+    companies.find((c) => c.company_id === session?.company_id) || companies[0];
 
-  const recruiterCompanies = companies.filter((c) => c.verified_status !== 'flagged');
-  const activeCompany = companies.find((c) => c.company_id === companyId) || companies[0];
+  // Opportunity Form State (shared by Post Job, Post Internship, and Edit Opportunity)
+  const [formState, setFormState] = useState({
+    company_id: recruiterCompany?.company_id || 'comp-1',
+    category: categories[0]?.name || 'Full-Stack Engineering',
+    title: '',
+    description: '',
+    responsibilitiesText: 'Collaborate on core product sprints\nShip tested modules cleanly',
+    requirementsText: 'Strong fundamentals in required stack\nClear communication',
+    experience_level: 'Fresher (0–1 yr)',
+    stipend: '₹8.0 LPA',
+    duration: 'Full-Time',
+    is_unpaid: false,
+    mentorshipAvailable: true,
+    mentorRole: 'Senior Software Engineer',
+    mentorCadence: 'Weekly 1:1 reviews',
+    minCgpa: '7.5',
+    batchesText: '2026, 2027',
+    skillsText: 'React.js, TypeScript, Python, SQL',
+    workMode: 'Hybrid',
+    city: 'Bengaluru',
+    district: 'Bengaluru Urban',
+    expiryDate: '2027-01-15',
+  });
 
-  const jobMap = useMemo(() => {
-    const map = {};
-    for (const j of jobs) map[j.job_id] = j;
-    return map;
-  }, [jobs]);
+  // Company Profile Edit State
+  const [companyForm, setCompanyForm] = useState({
+    name: recruiterCompany?.name || '',
+    industry: recruiterCompany?.industry || '',
+    headquarters: recruiterCompany?.headquarters || '',
+    website: recruiterCompany?.website || '',
+    company_size: recruiterCompany?.company_size || '',
+    description: recruiterCompany?.description || '',
+  });
 
-  const companyMap = useMemo(() => {
-    const map = {};
-    for (const c of companies) map[c.company_id] = c;
-    return map;
-  }, [companies]);
+  const jobMap = useMemo(() => Object.fromEntries(jobs.map((j) => [j.job_id, j])), [jobs]);
+  const companyMap = useMemo(
+    () => Object.fromEntries(companies.map((c) => [c.company_id, c])),
+    [companies]
+  );
 
   const enrichedApps = useMemo(() => {
     return applications
       .map((app) => {
         const job = jobMap[app.job_id];
         const company = job ? companyMap[job.company_id] : null;
-        const syntheticStudent = {
+        const synthetic = {
           cgpa: app.student_cgpa,
           batch: app.student_batch,
           skills: app.student_skills,
-          city: job?.city || 'Chennai',
-          district: job?.district || 'Chennai',
+          city: job?.city || 'Bengaluru',
+          district: job?.district || 'Bengaluru Urban',
         };
-        const match = job ? evaluateJobMatch(syntheticStudent, job) : { matchPercentage: 0, isEligible: true };
+        const match = job
+          ? evaluateJobMatch(synthetic, job)
+          : { matchPercentage: 0, isEligible: true };
         return { ...app, job, company, match };
       })
       .filter((a) => selectedJobFilter === 'All' || a.job_id === selectedJobFilter);
   }, [applications, jobMap, companyMap, selectedJobFilter]);
 
-  const pipelineStats = useMemo(() => {
-    return {
-      total: applications.length,
-      shortlistedOrInterview: applications.filter(
-        (a) => a.status === 'Shortlisted' || a.status === 'Interview'
-      ).length,
-      offers: applications.filter((a) => a.status === 'Offer').length,
-      activeJobs: jobs.filter((j) => !j.is_archived).length,
-    };
-  }, [applications, jobs]);
+  const startPostForm = (isIntern) => {
+    setEditingJobId(null);
+    setFormState((prev) => ({
+      ...prev,
+      title: '',
+      description: '',
+      is_unpaid: false,
+      stipend: isIntern ? '₹25,000 / mo' : '₹8.5 LPA',
+      duration: isIntern ? '6 Months' : 'Full-Time',
+      experience_level: isIntern ? 'Student / Entry' : 'Fresher (0–1 yr)',
+    }));
+    setActiveTab(isIntern ? 'post-internship' : 'post-job');
+  };
 
-  const handlePostSubmit = (e) => {
+  const startEditJob = (job) => {
+    setEditingJobId(job.job_id);
+    setFormState({
+      company_id: job.company_id,
+      category: job.category || categories[0]?.name || 'Full-Stack Engineering',
+      title: job.title,
+      description: job.description,
+      responsibilitiesText: (job.responsibilities || []).join('\n'),
+      requirementsText: (job.requirements || []).join('\n'),
+      experience_level: job.experience_level || 'Entry',
+      stipend: job.stipend,
+      duration: job.duration,
+      is_unpaid: Boolean(job.is_unpaid),
+      mentorshipAvailable: Boolean(job.mentorship?.available),
+      mentorRole: job.mentorship?.mentor_role || 'Team Lead',
+      mentorCadence: job.mentorship?.cadence || 'Weekly check-ins',
+      minCgpa: String(job.eligibility_criteria?.min_cgpa || 7.0),
+      batchesText: (job.eligibility_criteria?.eligible_batches || [2026]).join(', '),
+      skillsText: (job.skills_required || []).join(', '),
+      workMode: job.work_mode || 'Hybrid',
+      city: job.city,
+      district: job.district,
+      expiryDate: job.expiry_date,
+    });
+    setActiveTab(job.is_internship ? 'post-internship' : 'post-job');
+  };
+
+  const handleSaveOpportunity = (e, isInternship) => {
     e.preventDefault();
-    if (!title.trim() || !description.trim()) {
-      onNotify('Please enter a role title and description.');
+    if (!formState.title.trim() || !formState.description.trim()) {
+      onNotify('Please provide a role title and description.');
       return;
     }
 
-    const parsedBatches = batchesText
+    const parsedBatches = formState.batchesText
       .split(',')
       .map((b) => parseInt(b.trim(), 10))
       .filter((n) => !Number.isNaN(n));
-
-    const parsedSkills = skillsText
+    const parsedSkills = formState.skillsText
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const newJob = {
-      job_id: `job-${Date.now().toString().slice(-4)}`,
-      company_id: companyId,
-      title: title.trim(),
-      description: description.trim(),
+    const payload = {
+      company_id: formState.company_id,
+      category: formState.category,
+      title: formState.title.trim(),
+      description: formState.description.trim(),
+      responsibilities: formState.responsibilitiesText
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean),
+      requirements: formState.requirementsText
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean),
+      experience_level: formState.experience_level,
       is_internship: isInternship,
+      is_unpaid: isInternship ? formState.is_unpaid : false,
       eligibility_criteria: {
-        min_cgpa: parseFloat(minCgpa) || 7.0,
+        min_cgpa: parseFloat(formState.minCgpa) || 7.0,
         eligible_batches: parsedBatches.length ? parsedBatches : [2026],
         degree: 'B.E. / B.Tech / MCA',
       },
       skills_required: parsedSkills.length ? parsedSkills : ['React.js'],
-      stipend: stipend.trim() || 'Competitive',
-      duration: isInternship ? duration.trim() || '6 Months' : 'Full-Time',
+      stipend: isInternship && formState.is_unpaid ? 'Unpaid (Academic Credit)' : formState.stipend.trim(),
+      duration: isInternship ? formState.duration.trim() || '6 Months' : 'Full-Time',
       mentorship: {
-        available: mentorshipAvailable,
-        mentor_role: mentorshipAvailable ? mentorRole : 'None',
-        cadence: mentorshipAvailable ? mentorCadence : 'Standard onboarding',
-        details: mentorshipAvailable
-          ? 'Structured feedback & career guidance included.'
+        available: formState.mentorshipAvailable,
+        mentor_role: formState.mentorshipAvailable ? formState.mentorRole : 'None',
+        cadence: formState.mentorshipAvailable ? formState.mentorCadence : 'Standard',
+        details: formState.mentorshipAvailable
+          ? 'Structured mentorship & periodic reviews included.'
           : 'Standard team onboarding.',
       },
-      work_mode: workMode,
-      city: city.trim() || 'Chennai',
-      district: district.trim() || city.trim() || 'Chennai',
-      expiry_date: expiryDate,
-      is_archived: false,
-      reported_count: 0,
-      posted_at: 'Just now',
+      work_mode: formState.workMode,
+      city: formState.city.trim() || 'Bengaluru',
+      district: formState.district.trim() || formState.city.trim() || 'Bengaluru Urban',
+      expiry_date: formState.expiryDate,
     };
 
-    onCreateJob(newJob);
-    setTitle('');
-    setDescription('');
-    onTabChange('pipeline');
+    if (editingJobId) {
+      onUpdateJob(editingJobId, payload);
+      setEditingJobId(null);
+    } else {
+      onCreateJob({
+        ...payload,
+        job_id: `job-${Date.now().toString().slice(-4)}`,
+        is_archived: false,
+        reported_count: 0,
+        featured: true,
+        posted_at: 'Just now',
+      });
+    }
+    setActiveTab('my-opportunities');
   };
 
-  if (activeTab === 'post') {
-    return (
-      <div className="mx-auto max-w-4xl space-y-6 pb-8">
-        <section className="panel-enter relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
-          />
-          <span className="status-accent relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <FilePlus2 className="h-3.5 w-3.5" /> Recruiter Publishing Studio
-          </span>
-          <h1 className="relative mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            <span className="text-[var(--text-main)]">Post </span>
-            <span className="text-[var(--accent-text)]">Opportunity</span>
-          </h1>
-          <p className="relative mt-1 max-w-xl text-sm text-[var(--text-secondary)]">
-            Publish a verified job or internship with eligibility criteria, transparency details, and deadline control.
-          </p>
-        </section>
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'post-job', label: 'Post a Job', icon: FilePlus2 },
+    { id: 'post-internship', label: 'Post an Internship', icon: GraduationCap },
+    { id: 'my-opportunities', label: 'My Opportunities', icon: Briefcase, badge: jobs.length },
+    { id: 'manage-applications', label: 'Manage Applications', icon: Users, badge: applications.length },
+    { id: 'company-profile', label: 'Company Profile', icon: Building2 },
+    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'logout', label: 'Logout', icon: LogOut },
+  ];
 
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
-            <div>
-              <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
-                Role &amp; Verification Details
-              </h2>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Automatically visible in WINORA Explore Opportunities upon submission.
-              </p>
-            </div>
-            <CompanyVerificationBadge status={activeCompany?.verified_status} />
+  return (
+    <PortalShell
+      portalTitle="Recruiter Portal"
+      portalBadge="Recruiter ATS"
+      userName={session?.name || 'Arjun Rao'}
+      userSubtitle={recruiterCompany?.name || 'Hiring Partner'}
+      navItems={navItems}
+      activeItem={activeTab}
+      onSelectItem={(id) => {
+        if (id === 'post-job') startPostForm(false);
+        else if (id === 'post-internship') startPostForm(true);
+        else setActiveTab(id);
+      }}
+      onGoPublicHome={onGoPublicHome}
+      onLogout={onLogout}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
+    >
+      {/* 1. DASHBOARD */}
+      {activeTab === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)] sm:text-3xl">
+              Recruiter <span className="text-[var(--accent-text)]">Dashboard</span>
+            </h1>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Publish verified roles, screen skill-matched applicants, and track conversion performance.
+            </p>
           </div>
 
-          <form onSubmit={handlePostSubmit} className="mt-5 space-y-6">
-            {/* Section 1: Role Basics */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              { label: 'Active Opportunities', val: jobs.filter((j) => !j.is_archived).length, accent: true },
+              { label: 'Total Applicants', val: applications.length },
+              {
+                label: 'Shortlisted / Interview',
+                val: applications.filter((a) => ['Shortlisted', 'Interview'].includes(a.status)).length,
+              },
+              { label: 'Selected Candidates', val: applications.filter((a) => a.status === 'Selected').length },
+            ].map((k) => (
+              <div key={k.label} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
+                <p className="text-xs text-[var(--text-secondary)]">{k.label}</p>
+                <p
+                  className={`font-mono-num mt-1 font-display text-2xl font-extrabold ${
+                    k.accent ? 'text-[var(--accent-text)]' : 'text-[var(--text-main)]'
+                  }`}
+                >
+                  {k.val}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => startPostForm(false)}
+              className="btn-accent rounded-xl px-5 py-2.5 text-xs font-bold"
+            >
+              + Post a New Job
+            </button>
+            <button
+              type="button"
+              onClick={() => startPostForm(true)}
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-5 py-2.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+            >
+              + Post an Internship
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('manage-applications')}
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-5 py-2.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+            >
+              Review Applicants ({applications.length})
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 2 & 3. POST JOB / POST INTERNSHIP (Also handles Edit!) */}
+      {(activeTab === 'post-job' || activeTab === 'post-internship') && (
+        <div className="mx-auto max-w-4xl space-y-6">
+          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              {editingJobId
+                ? 'Edit Opportunity'
+                : activeTab === 'post-internship'
+                  ? 'Post a New Internship'
+                  : 'Post a New Job'}
+            </h1>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              {activeTab === 'post-internship'
+                ? 'Disclose stipend or unpaid status, duration, and mentorship clearly before publishing.'
+                : 'Specify compensation, eligibility criteria, required skills, and application deadline.'}
+            </p>
+          </div>
+
+          <form
+            onSubmit={(e) => handleSaveOpportunity(e, activeTab === 'post-internship')}
+            className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
+          >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Company Profile</label>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Company</label>
                 <select
-                  value={companyId}
-                  onChange={(e) => setCompanyId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.company_id}
+                  onChange={(e) => setFormState({ ...formState, company_id: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 >
-                  {recruiterCompanies.map((c) => (
-                    <option key={c.company_id} value={c.company_id}>
-                      {c.name} ({c.verified_status === 'verified' ? 'Verified' : 'Pending'})
+                  {companies
+                    .filter((c) => c.verified_status !== 'flagged')
+                    .map((c) => (
+                      <option key={c.company_id} value={c.company_id}>
+                        {c.name} ({c.verified_status})
+                      </option>
+                    ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Category</label>
+                <select
+                  value={formState.category}
+                  onChange={(e) => setFormState({ ...formState, category: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat.category_id} value={cat.name}>
+                      {cat.name}
                     </option>
                   ))}
                 </select>
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Opportunity Type</label>
-                <div className="mt-1 flex rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsInternship(true);
-                      setStipend('₹25,000 / mo');
-                      setDuration('6 Months');
-                    }}
-                    className={`btn-press flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${
-                      isInternship
-                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
-                    }`}
-                  >
-                    Internship
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsInternship(false);
-                      setStipend('₹7.0 LPA');
-                      setDuration('Full-Time');
-                    }}
-                    className={`btn-press flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${
-                      !isInternship
-                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
-                    }`}
-                  >
-                    Full-Time Job
-                  </button>
-                </div>
-              </div>
-
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Role Title</label>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Role Title *</label>
                 <input
                   type="text"
                   required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Product Engineering Intern (React + Supabase)"
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.title}
+                  onChange={(e) => setFormState({ ...formState, title: e.target.value })}
+                  placeholder={activeTab === 'post-internship' ? 'e.g. Frontend Engineering Intern' : 'e.g. Full-Stack Engineer'}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 />
               </div>
-
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
-                  Role Responsibilities &amp; Overview
-                </label>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Description *</label>
                 <textarea
                   rows={3}
                   required
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe what the student or fresher will build, learn, and ship..."
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.description}
+                  onChange={(e) => setFormState({ ...formState, description: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  Responsibilities (one per line)
+                </label>
+                <textarea
+                  rows={3}
+                  value={formState.responsibilitiesText}
+                  onChange={(e) => setFormState({ ...formState, responsibilitiesText: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  Requirements (one per line)
+                </label>
+                <textarea
+                  rows={3}
+                  value={formState.requirementsText}
+                  onChange={(e) => setFormState({ ...formState, requirementsText: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)]"
                 />
               </div>
             </div>
 
-            {/* Section 2: Internship Transparency & Mentorship */}
-            <div className="rounded-xl border border-[var(--badge-emerald-border)] bg-[var(--badge-emerald-bg)] p-4">
-              <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[var(--badge-emerald-text)]" />
-                <h2 className="text-xs font-bold tracking-wide text-[var(--text-main)] uppercase">
-                  {isInternship ? 'Internship Transparency Details' : 'Compensation & Onboarding'}
-                </h2>
-              </div>
+            {activeTab === 'post-internship' && (
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3 text-xs font-semibold">
+                <span>Mark explicitly as Unpaid / Academic Credit Internship</span>
+                <input
+                  type="checkbox"
+                  checked={formState.is_unpaid}
+                  onChange={(e) => setFormState({ ...formState, is_unpaid: e.target.checked })}
+                  className="accent-[var(--accent)]"
+                />
+              </label>
+            )}
 
-              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
-                    {isInternship ? 'Monthly Stipend' : 'Annual Package'}
-                  </label>
-                  <input
-                    type="text"
-                    value={stipend}
-                    onChange={(e) => setStipend(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text-secondary)]">Duration</label>
-                  <input
-                    type="text"
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-                  />
-                </div>
-                <div className="flex items-end pb-2">
-                  <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--text-main)]">
-                    <input
-                      type="checkbox"
-                      checked={mentorshipAvailable}
-                      onChange={(e) => setMentorshipAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded border-[var(--border-color)] bg-[var(--bg-card)] accent-[var(--accent)]"
-                    />
-                    Dedicated Mentorship Included
-                  </label>
-                </div>
-              </div>
-
-              {mentorshipAvailable && (
-                <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-secondary)]">Mentor Role</label>
-                    <input
-                      type="text"
-                      value={mentorRole}
-                      onChange={(e) => setMentorRole(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-secondary)]">
-                      Review &amp; Guidance Cadence
-                    </label>
-                    <input
-                      type="text"
-                      value={mentorCadence}
-                      onChange={(e) => setMentorCadence(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Section 3: Eligibility, Location & Expiry */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Minimum CGPA</label>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  {activeTab === 'post-internship' ? 'Stipend' : 'Salary / CTC'}
+                </label>
+                <input
+                  type="text"
+                  disabled={activeTab === 'post-internship' && formState.is_unpaid}
+                  value={formState.is_unpaid && activeTab === 'post-internship' ? 'Unpaid (Academic Credit)' : formState.stipend}
+                  onChange={(e) => setFormState({ ...formState, stipend: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] disabled:opacity-60"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Duration</label>
+                <input
+                  type="text"
+                  value={formState.duration}
+                  onChange={(e) => setFormState({ ...formState, duration: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Deadline</label>
+                <input
+                  type="date"
+                  value={formState.expiryDate}
+                  onChange={(e) => setFormState({ ...formState, expiryDate: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Min CGPA</label>
                 <input
                   type="number"
                   step="0.1"
-                  min="0"
-                  max="10"
-                  value={minCgpa}
-                  onChange={(e) => setMinCgpa(e.target.value)}
-                  className="font-mono-num mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.minCgpa}
+                  onChange={(e) => setFormState({ ...formState, minCgpa: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">Eligible Batches</label>
-                <input
-                  type="text"
-                  value={batchesText}
-                  onChange={(e) => setBatchesText(e.target.value)}
-                  placeholder="2026, 2027"
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
-                  Application Expiry Date
-                </label>
-                <input
-                  type="date"
-                  value={expiryDate}
-                  onChange={(e) => setExpiryDate(e.target.value)}
-                  className="font-mono-num mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
-                />
-              </div>
-
-              <div className="sm:col-span-3">
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
-                  Required Skills (comma-separated, powers Smart Matching &amp; Skill Gap Analyzer)
-                </label>
-                <input
-                  type="text"
-                  value={skillsText}
-                  onChange={(e) => setSkillsText(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
-                />
-              </div>
-
               <div>
                 <label className="block text-xs font-semibold text-[var(--text-secondary)]">Work Mode</label>
                 <select
-                  value={workMode}
-                  onChange={(e) => setWorkMode(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+                  value={formState.workMode}
+                  onChange={(e) => setFormState({ ...formState, workMode: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 >
-                  <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
+                  <option value="Remote">Remote</option>
                   <option value="On-site">On-site</option>
                 </select>
               </div>
@@ -388,248 +472,337 @@ export default function RecruiterWorkspace({
                 <label className="block text-xs font-semibold text-[var(--text-secondary)]">City</label>
                 <input
                   type="text"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.city}
+                  onChange={(e) => setFormState({ ...formState, city: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold text-[var(--text-secondary)]">District</label>
+              <div className="sm:col-span-3">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  Required Skills (comma separated)
+                </label>
                 <input
                   type="text"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
+                  value={formState.skillsText}
+                  onChange={(e) => setFormState({ ...formState, skillsText: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-[var(--border-color)] pt-4">
+            <div className="flex justify-end gap-2 border-t border-[var(--border-color)] pt-4">
               <button
                 type="button"
-                onClick={() => onTabChange('pipeline')}
-                className="btn-press rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)]"
+                onClick={() => setActiveTab('my-opportunities')}
+                className="rounded-xl border border-[var(--border-color)] px-4 py-2 text-xs font-semibold"
               >
                 Cancel
               </button>
-              <button
-                type="submit"
-                className="btn-accent inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold shadow-xs"
-              >
-                <FilePlus2 className="h-4 w-4" />
-                Publish Opportunity
+              <button type="submit" className="btn-accent rounded-xl px-5 py-2.5 text-xs font-bold">
+                {editingJobId ? 'Save Changes' : 'Publish Opportunity'}
               </button>
             </div>
           </form>
         </div>
-      </div>
-    );
-  }
+      )}
 
-  return (
-    <div className="space-y-6 pb-8">
-      <section className="panel-enter relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
-        />
-        <span className="status-accent relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-          <Users className="h-3.5 w-3.5" /> Recruiter Workspace
-        </span>
-        <h1 className="relative mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-          <span className="text-[var(--text-main)]">Recruiter </span>
-          <span className="text-[var(--accent-text)]">Pipeline</span>
-        </h1>
-        <p className="relative mt-1 max-w-xl text-sm text-[var(--text-secondary)]">
-          Manage shortlisted candidates, update interview stages, and publish verified opportunities.
-        </p>
-      </section>
+      {/* 4. MY OPPORTUNITIES (Create, Edit, Archive) */}
+      {activeTab === 'my-opportunities' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+            <div>
+              <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+                My Opportunities ({jobs.length})
+              </h1>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Edit role requirements, check expiration status, or archive/restore postings.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => startPostForm(false)}
+                className="btn-accent rounded-xl px-3.5 py-2 text-xs font-bold"
+              >
+                + Job
+              </button>
+              <button
+                type="button"
+                onClick={() => startPostForm(true)}
+                className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold"
+              >
+                + Internship
+              </button>
+            </div>
+          </div>
 
-      {/* Recruiter KPI Header */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Active Postings</span>
-            <Briefcase className="h-4 w-4 text-[var(--accent-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--text-main)]">
-            {pipelineStats.activeJobs}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Total Candidates</span>
-            <Users className="h-4 w-4 text-[var(--badge-sky-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--text-main)]">
-            {pipelineStats.total}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>In Review / Interview</span>
-            <Sparkles className="h-4 w-4 text-[var(--accent-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--accent-text)]">
-            {pipelineStats.shortlistedOrInterview}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Offers Extended</span>
-            <CheckCircle2 className="h-4 w-4 text-[var(--badge-emerald-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--badge-emerald-text)]">
-            {pipelineStats.offers}
-          </div>
-        </div>
-      </div>
+          <div className="space-y-3">
+            {jobs.map((job) => {
+              const comp = companyMap[job.company_id];
+              const expired = isJobExpired(job.expiry_date);
+              const count = applications.filter((a) => a.job_id === job.job_id).length;
+              return (
+                <div
+                  key={job.job_id}
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 sm:flex-row sm:items-center"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="status-accent rounded px-2 py-0.5 text-[10px] font-bold uppercase">
+                        {job.is_internship ? 'Internship' : 'Job'}
+                      </span>
+                      <WorkModeBadge mode={job.work_mode} />
+                      {expired && <span className="status-red rounded px-2 py-0.5 text-[10px] font-bold">Expired</span>}
+                      {job.is_archived && <span className="status-amber rounded px-2 py-0.5 text-[10px] font-bold">Archived</span>}
+                    </div>
+                    <h2 className="font-display text-base font-bold text-[var(--text-main)]">{job.title}</h2>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      {comp?.name} · {job.stipend} · {count} applicant{count === 1 ? '' : 's'} · Due {job.expiry_date}
+                    </p>
+                  </div>
 
-      {/* Pipeline Controls */}
-      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-xs sm:flex-row sm:items-center">
-        <div>
-          <h2 className="font-display text-base font-bold text-[var(--text-main)]">
-            Candidate Applicant Pipeline
-          </h2>
-          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            Updating a candidate&rsquo;s stage here syncs immediately to their Student Real-Time Application Tracker.
-          </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => startEditJob(job)}
+                      className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-xs font-semibold hover:border-[var(--accent)]"
+                    >
+                      <Edit3 className="h-3.5 w-3.5" /> Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onArchiveJob(job.job_id, !job.is_archived)}
+                      className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-xs font-semibold hover:border-[var(--accent)]"
+                    >
+                      {job.is_archived ? 'Restore' : 'Archive'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedJobFilter(job.job_id);
+                        setActiveTab('manage-applications');
+                      }}
+                      className="btn-accent rounded-xl px-3.5 py-2 text-xs font-bold"
+                    >
+                      Applicants ({count})
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <select
-            value={selectedJobFilter}
-            onChange={(e) => setSelectedJobFilter(e.target.value)}
-            className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-xs font-semibold text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          >
-            <option value="All">All Job Postings</option>
-            {jobs
-              .filter((j) => !j.is_archived)
-              .map((j) => (
+      )}
+
+      {/* 5. MANAGE APPLICATIONS */}
+      {activeTab === 'manage-applications' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4">
+            <h1 className="font-display text-xl font-extrabold text-[var(--text-main)]">
+              Manage Applications ({enrichedApps.length})
+            </h1>
+            <select
+              value={selectedJobFilter}
+              onChange={(e) => setSelectedJobFilter(e.target.value)}
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-main)]"
+            >
+              <option value="All">All Opportunities</option>
+              {jobs.map((j) => (
                 <option key={j.job_id} value={j.job_id}>
                   {j.title}
                 </option>
               ))}
-          </select>
-          <button
-            type="button"
-            onClick={() => onTabChange('post')}
-            className="btn-accent inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
-          >
-            <FilePlus2 className="h-3.5 w-3.5" />
-            New Posting
-          </button>
-        </div>
-      </div>
+            </select>
+          </div>
 
-      {/* Candidate Cards */}
-      <div className="space-y-3">
-        {enrichedApps.map((app) => {
-          const draftNote =
-            noteDrafts[app.application_id] !== undefined
-              ? noteDrafts[app.application_id]
-              : app.recruiter_note;
+          <div className="space-y-4">
+            {enrichedApps.map((app) => {
+              const draftNote = noteDrafts[app.application_id] ?? app.recruiter_note;
+              return (
+                <div
+                  key={app.application_id}
+                  className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h2 className="font-display text-base font-bold text-[var(--text-main)]">
+                          {app.student_name}
+                        </h2>
+                        <ApplicationStatusPill status={app.status} />
+                      </div>
+                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                        Applied for <strong className="text-[var(--text-main)]">{app.job?.title}</strong> · CGPA{' '}
+                        {app.student_cgpa} · Batch {app.student_batch} · Resume: {app.resume_url}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        {app.student_skills.map((s) => (
+                          <span
+                            key={s}
+                            className="rounded bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-main)]"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <MatchRing percentage={app.match.matchPercentage} size={46} />
+                  </div>
 
-          return (
-            <div
-              key={app.application_id}
-              className="panel-enter rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-xs transition-colors hover:border-[var(--accent)]"
-            >
-              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                <div className="flex items-start gap-3.5">
-                  <MatchRing percentage={app.match.matchPercentage} size={48} />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-base font-bold text-[var(--text-main)]">
-                        {app.student_name}
-                      </h3>
-                      <span className="font-mono-num rounded-md border border-[var(--border-color)] bg-[var(--bg-input)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-main)]">
-                        CGPA {app.student_cgpa.toFixed(1)}
-                      </span>
-                      <span className="font-mono-num rounded-md border border-[var(--border-color)] bg-[var(--bg-input)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-main)]">
-                        Batch {app.student_batch}
-                      </span>
-                      <ApplicationStatusPill status={app.status} />
-                    </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-                      <span className="font-medium text-[var(--text-main)]">
-                        Applied for: {app.job?.title}
-                      </span>
-                      {app.job && <WorkModeBadge mode={app.job.work_mode} />}
-                      <span className="font-mono-num">· {app.applied_date}</span>
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {app.student_skills.map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-main)]"
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <input
+                      type="text"
+                      value={draftNote}
+                      onChange={(e) =>
+                        setNoteDrafts({ ...noteDrafts, [app.application_id]: e.target.value })
+                      }
+                      placeholder="Recruiter feedback note..."
+                      className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)]"
+                    />
+                    <div className="flex flex-wrap gap-1.5">
+                      {APPLICATION_STAGES.map((stage) => (
+                        <button
+                          key={stage}
+                          type="button"
+                          onClick={() =>
+                            onUpdateApplicationStatus(app.application_id, stage, draftNote)
+                          }
+                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                            app.status === stage
+                              ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                              : 'border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
+                          }`}
                         >
-                          {s}
-                        </span>
+                          {stage}
+                        </button>
                       ))}
                     </div>
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
-                {/* Stage Progression Buttons */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {APPLICATION_STAGES.map((stage) => {
-                    const isCurrent = app.status === stage;
-                    const isReject = stage === 'Rejected';
-                    return (
-                      <button
-                        key={stage}
-                        type="button"
-                        onClick={() =>
-                          onUpdateApplicationStatus(app.application_id, stage, draftNote)
-                        }
-                        className={`btn-press rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                          isCurrent
-                            ? isReject
-                              ? 'bg-red-600 text-white'
-                              : 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                            : isReject
-                            ? 'status-red hover:opacity-90'
-                            : 'border border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)]'
-                        }`}
-                      >
-                        {stage}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Recruiter Note Sync */}
-              <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border-color)] pt-3 sm:flex-row sm:items-center">
-                <span className="shrink-0 text-[11px] font-bold tracking-wide text-[var(--text-secondary)] uppercase">
-                  Status Note:
-                </span>
-                <input
-                  type="text"
-                  value={draftNote}
-                  onChange={(e) =>
-                    setNoteDrafts((prev) => ({
-                      ...prev,
-                      [app.application_id]: e.target.value,
-                    }))
-                  }
-                  className="flex-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-1.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() =>
-                    onUpdateApplicationStatus(app.application_id, app.status, draftNote)
-                  }
-                  className="btn-press inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-secondary)]"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-                  Save Note
-                </button>
-              </div>
+      {/* 6. COMPANY PROFILE */}
+      {activeTab === 'company-profile' && recruiterCompany && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onUpdateCompany(recruiterCompany.company_id, companyForm);
+          }}
+          className="max-w-3xl space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
+        >
+          <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              Company Profile Settings
+            </h1>
+            <CompanyVerificationBadge status={recruiterCompany.verified_status} />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">Company Name</label>
+              <input
+                type="text"
+                value={companyForm.name}
+                onChange={(e) => setCompanyForm({ ...companyForm, name: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+              />
             </div>
-          );
-        })}
-      </div>
-    </div>
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">Industry</label>
+              <input
+                type="text"
+                value={companyForm.industry}
+                onChange={(e) => setCompanyForm({ ...companyForm, industry: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">Headquarters</label>
+              <input
+                type="text"
+                value={companyForm.headquarters}
+                onChange={(e) => setCompanyForm({ ...companyForm, headquarters: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">Website</label>
+              <input
+                type="text"
+                value={companyForm.website}
+                onChange={(e) => setCompanyForm({ ...companyForm, website: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">Description</label>
+              <textarea
+                rows={3}
+                value={companyForm.description}
+                onChange={(e) => setCompanyForm({ ...companyForm, description: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-main)]"
+              />
+            </div>
+          </div>
+          <button type="submit" className="btn-accent rounded-xl px-5 py-2.5 text-xs font-bold">
+            Save Company Profile
+          </button>
+        </form>
+      )}
+
+      {/* 7. ANALYTICS */}
+      {activeTab === 'analytics' && (
+        <div className="space-y-5">
+          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              Opportunity Performance Analytics
+            </h1>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Applicant volume and interview conversion breakdown per listing.
+            </p>
+          </div>
+          <div className="space-y-3">
+            {jobs.map((j) => {
+              const jApps = applications.filter((a) => a.job_id === j.job_id);
+              const advanced = jApps.filter((a) =>
+                ['Shortlisted', 'Interview', 'Selected'].includes(a.status)
+              ).length;
+              const pct = jApps.length ? Math.round((advanced / jApps.length) * 100) : 0;
+              return (
+                <div key={j.job_id} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-sm text-[var(--text-main)]">{j.title}</span>
+                    <span className="text-[var(--accent-text)]">
+                      {jApps.length} applicants · {advanced} shortlisted/selected ({pct}%)
+                    </span>
+                  </div>
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
+                    <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.max(8, pct)}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 8. SETTINGS */}
+      {activeTab === 'settings' && (
+        <div className="max-w-xl space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Recruiter Workspace Settings
+          </h1>
+          <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
+            <span className="font-semibold">Display Theme</span>
+            <button type="button" onClick={onToggleTheme} className="btn-accent rounded-lg px-3 py-1.5 font-bold">
+              Switch Theme
+            </button>
+          </div>
+        </div>
+      )}
+    </PortalShell>
   );
 }

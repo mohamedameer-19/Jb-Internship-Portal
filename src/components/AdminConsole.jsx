@@ -1,338 +1,515 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   Archive,
+  BarChart3,
+  Briefcase,
+  Building2,
   CheckCircle2,
   Clock,
-  ExternalLink,
   Flag,
-  Globe,
+  FolderPlus,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Plus,
   RotateCcw,
+  Settings,
   ShieldAlert,
   ShieldCheck,
+  Tag,
   Timer,
+  Trash2,
+  UserCheck,
+  Users,
 } from 'lucide-react';
+import PortalShell from './PortalShell';
 import { isJobExpired } from '../utils/matching';
 import { CompanyVerificationBadge } from './Badges';
 
 export default function AdminConsole({
-  activeTab,
+  session,
+  students,
+  recruiters,
   companies,
+  categories,
   jobs,
+  applications,
+  contactMessages,
+  onToggleStudentStatus,
+  onToggleRecruiterStatus,
   onVerifyCompany,
   onArchiveJob,
   onDismissReports,
+  onAddCategory,
+  onDeleteCategory,
+  onGoPublicHome,
+  onLogout,
+  theme,
+  onToggleTheme,
 }) {
-  const companyMap = useMemo(() => {
-    const map = {};
-    for (const c of companies) map[c.company_id] = c;
-    return map;
-  }, [companies]);
+  const [activeTab, setActiveTab] = useState('dashboard');
+  const [newCatName, setNewCatName] = useState('');
+  const [newCatDesc, setNewCatDesc] = useState('');
+
+  const companyMap = useMemo(
+    () => Object.fromEntries(companies.map((c) => [c.company_id, c])),
+    [companies]
+  );
 
   const metrics = useMemo(() => {
     const verified = companies.filter((c) => c.verified_status === 'verified').length;
     const pending = companies.filter((c) => c.verified_status === 'pending').length;
-    const flaggedCompanies = companies.filter((c) => c.verified_status === 'flagged').length;
-    const expiredJobs = jobs.filter((j) => isJobExpired(j.expiry_date) && !j.is_archived).length;
-    const reportedJobs = jobs.filter((j) => j.reported_count > 0 && !j.is_archived).length;
-    return { verified, pending, flaggedCompanies, expiredJobs, reportedJobs };
+    const flagged = companies.filter((c) => c.verified_status === 'flagged').length;
+    const expiredUnarchived = jobs.filter((j) => isJobExpired(j.expiry_date) && !j.is_archived).length;
+    const reported = jobs.filter((j) => j.reported_count > 0 && !j.is_archived).length;
+    return { verified, pending, flagged, expiredUnarchived, reported };
   }, [companies, jobs]);
 
-  const expiredAndArchivedJobs = useMemo(() => {
-    return jobs.filter((j) => isJobExpired(j.expiry_date) || j.is_archived);
-  }, [jobs]);
+  const expiredJobs = useMemo(
+    () => jobs.filter((j) => isJobExpired(j.expiry_date) || j.is_archived),
+    [jobs]
+  );
 
-  const reportedJobs = useMemo(() => {
-    return jobs.filter((j) => j.reported_count > 0 || companyMap[j.company_id]?.verified_status === 'flagged');
-  }, [jobs, companyMap]);
+  const reportedJobs = useMemo(
+    () => jobs.filter((j) => j.reported_count > 0 || companyMap[j.company_id]?.verified_status === 'flagged'),
+    [jobs, companyMap]
+  );
+
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'manage-students', label: 'Manage Students', icon: GraduationCap, badge: students.length },
+    { id: 'manage-recruiters', label: 'Manage Recruiters', icon: Users, badge: recruiters.length },
+    { id: 'manage-companies', label: 'Manage Companies', icon: Building2, badge: companies.length },
+    { id: 'verify-companies', label: 'Verify Companies', icon: UserCheck, badge: metrics.pending },
+    { id: 'manage-opportunities', label: 'Manage Opportunities', icon: Briefcase, badge: jobs.length },
+    { id: 'expired-listings', label: 'Expired Listings', icon: Timer, badge: metrics.expiredUnarchived },
+    { id: 'reports', label: 'Reports & Analytics', icon: BarChart3, badge: metrics.reported },
+    { id: 'manage-categories', label: 'Manage Categories', icon: Tag, badge: categories.length },
+    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'logout', label: 'Logout', icon: LogOut },
+  ];
 
   return (
-    <div className="space-y-6 pb-8">
-      <section className="panel-enter relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
-        />
-        <span className="status-accent relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-          <ShieldCheck className="h-3.5 w-3.5" /> Trust &amp; Compliance Console
-        </span>
-        <h1 className="relative mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-          <span className="text-[var(--text-main)]">Admin </span>
-          <span className="text-[var(--accent-text)]">Moderation</span>
-        </h1>
-        <p className="relative mt-1 max-w-xl text-sm text-[var(--text-secondary)]">
-          Verify company domains, archive expired listings, and review student safety reports.
-        </p>
-      </section>
-
-      {/* Platform Trust KPIs */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Verified Employers</span>
-            <ShieldCheck className="h-4 w-4 text-[var(--badge-emerald-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--badge-emerald-text)]">
-            {metrics.verified}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Pending Domain Review</span>
-            <Clock className="h-4 w-4 text-[var(--badge-amber-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--badge-amber-text)]">
-            {metrics.pending}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Expired Unarchived</span>
-            <Timer className="h-4 w-4 text-[var(--badge-red-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--badge-red-text)]">
-            {metrics.expiredJobs}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
-            <span>Reported Listings</span>
-            <Flag className="h-4 w-4 text-[var(--accent-text)]" />
-          </div>
-          <div className="font-mono-num mt-2 text-2xl font-bold text-[var(--text-main)]">
-            {metrics.reportedJobs}
-          </div>
-        </div>
-      </div>
-
-      {activeTab === 'verifications' ? (
-        <div className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-xs">
-            <h2 className="font-display text-base font-bold text-[var(--text-main)]">
-              Company Domain &amp; Trust Verification Queue
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Verify corporate domains and website authenticity before recruiters receive the Verified Trust Profile badge.
+    <PortalShell
+      portalTitle="Admin Portal"
+      portalBadge="Admin Console"
+      userName={session?.name || 'WINORA Trust Admin'}
+      userSubtitle={session?.email || 'admin@winora.in'}
+      navItems={navItems}
+      activeItem={activeTab}
+      onSelectItem={setActiveTab}
+      onGoPublicHome={onGoPublicHome}
+      onLogout={onLogout}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
+    >
+      {/* 1. DASHBOARD */}
+      {activeTab === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
+            <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase">
+              <ShieldCheck className="h-3.5 w-3.5" /> Platform Governance Overview
+            </span>
+            <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-main)] sm:text-3xl">
+              WINORA <span className="text-[var(--accent-text)]">Admin Control Center</span>
+            </h1>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Monitor students, recruiters, company trust approvals, expired postings, and category taxonomy.
             </p>
           </div>
 
-          <div className="space-y-3">
-            {companies.map((comp) => (
-              <div
-                key={comp.company_id}
-                className="panel-enter rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-xs transition-colors hover:border-[var(--accent)]"
-              >
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div className="flex items-start gap-3.5">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-bold shadow-xs ${comp.logo_color}`}
-                    >
-                      {comp.logo_initials}
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display text-base font-bold text-[var(--text-main)]">
-                          {comp.name}
-                        </h3>
-                        <CompanyVerificationBadge status={comp.verified_status} />
-                      </div>
-                      <p className="mt-1 text-xs text-[var(--text-secondary)]">{comp.description}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-                        <span className="inline-flex items-center gap-1 font-medium text-[var(--text-main)]">
-                          <Globe className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                          {comp.domain}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1 font-semibold ${
-                            comp.trust_metrics.domain_dns_match
-                              ? 'text-[var(--badge-emerald-text)]'
-                              : 'text-[var(--badge-red-text)]'
-                          }`}
-                        >
-                          {comp.trust_metrics.domain_dns_match
-                            ? 'DNS MX/SPF Match'
-                            : 'Domain Mismatch'}
-                        </span>
-                        <a
-                          href={comp.website}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--text-main)] hover:underline"
-                        >
-                          {comp.website} <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              { label: 'Registered Students', val: students.length },
+              { label: 'Active Recruiters', val: recruiters.length },
+              { label: 'Pending Verifications', val: metrics.pending, accent: true },
+              { label: 'Expired Unarchived', val: metrics.expiredUnarchived, danger: true },
+            ].map((k) => (
+              <div key={k.label} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
+                <p className="text-xs text-[var(--text-secondary)]">{k.label}</p>
+                <p
+                  className={`font-mono-num mt-1 font-display text-2xl font-extrabold ${
+                    k.accent
+                      ? 'text-[var(--accent-text)]'
+                      : k.danger
+                        ? 'text-[var(--badge-red-text)]'
+                        : 'text-[var(--text-main)]'
+                  }`}
+                >
+                  {k.val}
+                </p>
+              </div>
+            ))}
+          </div>
 
-                  {/* Admin Decision Buttons */}
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onVerifyCompany(comp.company_id, 'verified')}
-                      disabled={comp.verified_status === 'verified'}
-                      className={`btn-press inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
-                        comp.verified_status === 'verified'
-                          ? 'status-emerald cursor-not-allowed'
-                          : 'btn-accent'
-                      }`}
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      {comp.verified_status === 'verified' ? 'Verified' : 'Approve & Verify'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onVerifyCompany(comp.company_id, 'flagged')}
-                      disabled={comp.verified_status === 'flagged'}
-                      className="status-red btn-press inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                      Flag
-                    </button>
-                  </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('verify-companies')}
+              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+            >
+              <p className="text-xs font-bold uppercase text-[var(--accent-text)]">Action Needed</p>
+              <p className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">
+                Verify Pending Companies ({metrics.pending})
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Inspect corporate domains and grant verified trust badges.
+              </p>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('expired-listings')}
+              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+            >
+              <p className="text-xs font-bold uppercase text-[var(--badge-red-text)]">Deadline Sweep</p>
+              <p className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">
+                Review Expired Listings ({metrics.expiredUnarchived})
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Archive expired roles so public feeds remain current.
+              </p>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 2. MANAGE STUDENTS */}
+      {activeTab === 'manage-students' && (
+        <div className="space-y-4">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Manage Students ({students.length})
+          </h1>
+          <div className="space-y-3">
+            {students.map((stu) => (
+              <div
+                key={stu.student_id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4"
+              >
+                <div>
+                  <h2 className="font-display text-base font-bold text-[var(--text-main)]">{stu.name}</h2>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {stu.email} · {stu.degree} · CGPA {stu.cgpa} · Batch {stu.batch} · {stu.city}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      stu.status === 'Suspended' ? 'status-red' : 'status-emerald'
+                    }`}
+                  >
+                    {stu.status || 'Active'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleStudentStatus(stu.student_id)}
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
+                  >
+                    {stu.status === 'Suspended' ? 'Activate' : 'Suspend'}
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {/* Expired Job Detection Monitor */}
-          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-xs">
-            <div className="flex items-center gap-2">
-              <Timer className="h-5 w-5 text-[var(--badge-amber-text)]" />
-              <h2 className="font-display text-base font-bold text-[var(--text-main)]">
-                Expired Job Detection Monitor
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Postings past their application deadline are flagged automatically so students never apply to dead roles.
-            </p>
+      )}
 
-            <div className="mt-4 space-y-3">
-              {expiredAndArchivedJobs.length === 0 ? (
-                <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 text-center text-xs text-[var(--text-secondary)]">
-                  No expired or archived listings right now.
-                </div>
-              ) : (
-                expiredAndArchivedJobs.map((job) => {
-                  const comp = companyMap[job.company_id];
-                  const expired = isJobExpired(job.expiry_date);
-                  return (
-                    <div
-                      key={job.job_id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3.5"
+      {/* 3. MANAGE RECRUITERS */}
+      {activeTab === 'manage-recruiters' && (
+        <div className="space-y-4">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Manage Recruiters ({recruiters.length})
+          </h1>
+          <div className="space-y-3">
+            {recruiters.map((rec) => {
+              const comp = companyMap[rec.company_id];
+              return (
+                <div
+                  key={rec.recruiter_id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4"
+                >
+                  <div>
+                    <h2 className="font-display text-base font-bold text-[var(--text-main)]">{rec.name}</h2>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      {rec.email} · {rec.title} · Company: <strong className="text-[var(--text-main)]">{comp?.name}</strong>
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        rec.status === 'Suspended' ? 'status-red' : 'status-emerald'
+                      }`}
                     >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[var(--text-main)]">{job.title}</span>
-                          {job.is_archived ? (
-                            <span className="rounded border border-[var(--border-color)] bg-[var(--bg-input)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--text-secondary)]">
-                              Archived
-                            </span>
-                          ) : expired ? (
-                            <span className="status-amber rounded px-1.5 py-0.5 text-[10px] font-bold">
-                              Deadline Passed
-                            </span>
-                          ) : null}
-                        </div>
-                        <div className="font-mono-num mt-1 text-[11px] text-[var(--text-secondary)]">
-                          {comp?.name} · Expiry: {job.expiry_date}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onArchiveJob(job.job_id, !job.is_archived)}
-                        className={`btn-press inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          job.is_archived
-                            ? 'border border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-main)] hover:bg-[var(--bg-card)]'
-                            : 'btn-accent font-bold'
-                        }`}
-                      >
-                        {job.is_archived ? (
-                          <>
-                            <RotateCcw className="h-3.5 w-3.5" /> Restore
-                          </>
-                        ) : (
-                          <>
-                            <Archive className="h-3.5 w-3.5" /> Archive
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          {/* Reported & Suspicious Listings Moderation */}
-          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-xs">
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-[var(--badge-red-text)]" />
-              <h2 className="font-display text-base font-bold text-[var(--text-main)]">
-                Suspicious &amp; Reported Listings
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Review student reports and unverified domain flags to keep the portal scam-free.
-            </p>
-
-            <div className="mt-4 space-y-3">
-              {reportedJobs.length === 0 ? (
-                <div className="status-emerald rounded-xl p-6 text-center text-xs font-medium">
-                  All active listings are clean with zero pending reports.
-                </div>
-              ) : (
-                reportedJobs.map((job) => {
-                  const comp = companyMap[job.company_id];
-                  return (
-                    <div
-                      key={job.job_id}
-                      className="rounded-xl border border-[var(--badge-red-border)] bg-[var(--badge-red-bg)] p-4"
+                      {rec.status || 'Active'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onToggleRecruiterStatus(rec.recruiter_id)}
+                      className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-bold text-[var(--text-main)]">{job.title}</span>
-                            <span className="status-red font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold">
-                              {job.reported_count} report{job.reported_count === 1 ? '' : 's'}
-                            </span>
-                          </div>
-                          <div className="mt-1 text-xs text-[var(--text-secondary)]">
-                            {comp?.name} ({comp?.domain})
-                          </div>
-                        </div>
-                        <CompanyVerificationBadge status={comp?.verified_status} compact />
-                      </div>
-                      <p className="mt-2 text-xs text-[var(--text-secondary)]">{job.description}</p>
-                      <div className="mt-3 flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => onArchiveJob(job.job_id, !job.is_archived)}
-                          className="btn-press inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-700"
-                        >
-                          <Archive className="h-3.5 w-3.5" />
-                          {job.is_archived ? 'Restore Listing' : 'Suspend & Archive'}
-                        </button>
-                        {job.reported_count > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => onDismissReports(job.job_id)}
-                            className="btn-press rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:bg-[var(--bg-card)]"
-                          >
-                            Dismiss Reports
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
+                      {rec.status === 'Suspended' ? 'Activate' : 'Suspend'}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
-    </div>
+
+      {/* 4 & 5. MANAGE COMPANIES & VERIFY COMPANIES */}
+      {(activeTab === 'manage-companies' || activeTab === 'verify-companies') && (
+        <div className="space-y-4">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            {activeTab === 'verify-companies' ? 'Company Trust Verification Queue' : 'Manage All Companies'}
+          </h1>
+          <div className="space-y-3">
+            {companies.map((comp) => (
+              <div
+                key={comp.company_id}
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 sm:flex-row sm:items-center"
+              >
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-base font-bold text-[var(--text-main)]">{comp.name}</h2>
+                    <CompanyVerificationBadge status={comp.verified_status} />
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Domain: {comp.domain} · HQ: {comp.headquarters} · Industry: {comp.industry}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">{comp.description}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onVerifyCompany(comp.company_id, 'verified')}
+                    className="btn-accent rounded-xl px-3.5 py-2 text-xs font-bold"
+                  >
+                    Approve Verified
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onVerifyCompany(comp.company_id, 'flagged')}
+                    className="status-red rounded-xl px-3.5 py-2 text-xs font-bold"
+                  >
+                    Flag Domain
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 6. MANAGE OPPORTUNITIES */}
+      {activeTab === 'manage-opportunities' && (
+        <div className="space-y-4">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Manage All Opportunities ({jobs.length})
+          </h1>
+          <div className="space-y-3">
+            {jobs.map((job) => {
+              const comp = companyMap[job.company_id];
+              const expired = isJobExpired(job.expiry_date);
+              return (
+                <div
+                  key={job.job_id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4"
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="font-display text-sm font-bold text-[var(--text-main)]">{job.title}</h2>
+                      {expired && <span className="status-red rounded px-2 py-0.5 text-[10px] font-bold">Expired</span>}
+                      {job.is_archived && <span className="status-amber rounded px-2 py-0.5 text-[10px] font-bold">Archived</span>}
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      {comp?.name} · {job.stipend} · Due {job.expiry_date}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onArchiveJob(job.job_id, !job.is_archived)}
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3.5 py-2 text-xs font-semibold hover:border-[var(--accent)]"
+                  >
+                    {job.is_archived ? 'Restore Listing' : 'Archive Listing'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 7. EXPIRED LISTINGS */}
+      {activeTab === 'expired-listings' && (
+        <div className="space-y-4">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Expired Job Detection Console ({expiredJobs.length})
+          </h1>
+          <div className="space-y-3">
+            {expiredJobs.map((job) => (
+              <div
+                key={job.job_id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+              >
+                <div>
+                  <h2 className="font-display text-base font-bold text-[var(--text-main)]">{job.title}</h2>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Deadline passed: {job.expiry_date} · Status: {job.is_archived ? 'Archived' : 'Unarchived'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onArchiveJob(job.job_id, !job.is_archived)}
+                  className="btn-accent rounded-xl px-4 py-2 text-xs font-bold"
+                >
+                  {job.is_archived ? 'Restore' : 'Archive Expired'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 8. REPORTS AND ANALYTICS */}
+      {activeTab === 'reports' && (
+        <div className="space-y-6">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Reports, Moderation &amp; Platform Analytics
+          </h1>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Total Applications Processed</p>
+              <p className="font-mono-num mt-1 font-display text-2xl font-extrabold text-[var(--accent-text)]">
+                {applications.length}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Flagged Listings</p>
+              <p className="font-mono-num mt-1 font-display text-2xl font-extrabold text-[var(--badge-red-text)]">
+                {reportedJobs.length}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Contact Inquiries</p>
+              <p className="font-mono-num mt-1 font-display text-2xl font-extrabold text-[var(--text-main)]">
+                {contactMessages.length}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Reported / Suspicious Listings
+            </h2>
+            {reportedJobs.map((job) => (
+              <div
+                key={job.job_id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+              >
+                <div>
+                  <h3 className="font-display text-base font-bold text-[var(--text-main)]">{job.title}</h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {companyMap[job.company_id]?.name} · {job.reported_count} report(s)
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onDismissReports(job.job_id)}
+                    className="rounded-xl border border-[var(--border-color)] px-3.5 py-2 text-xs font-semibold"
+                  >
+                    Dismiss Reports
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onArchiveJob(job.job_id, true)}
+                    className="status-red rounded-xl px-3.5 py-2 text-xs font-bold"
+                  >
+                    Archive Listing
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 9. MANAGE CATEGORIES */}
+      {activeTab === 'manage-categories' && (
+        <div className="space-y-5">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Manage Job &amp; Internship Categories
+          </h1>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newCatName.trim()) return;
+              onAddCategory(newCatName.trim(), newCatDesc.trim() || 'Specialized roles');
+              setNewCatName('');
+              setNewCatDesc('');
+            }}
+            className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:grid-cols-[1fr_1.5fr_auto]"
+          >
+            <input
+              type="text"
+              required
+              value={newCatName}
+              onChange={(e) => setNewCatName(e.target.value)}
+              placeholder="Category Name"
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)]"
+            />
+            <input
+              type="text"
+              value={newCatDesc}
+              onChange={(e) => setNewCatDesc(e.target.value)}
+              placeholder="Short description..."
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)]"
+            />
+            <button type="submit" className="btn-accent inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-bold">
+              <Plus className="h-3.5 w-3.5" /> Add Category
+            </button>
+          </form>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {categories.map((cat) => (
+              <div
+                key={cat.category_id}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4"
+              >
+                <div>
+                  <h2 className="font-display text-sm font-bold text-[var(--text-main)]">{cat.name}</h2>
+                  <p className="text-xs text-[var(--text-secondary)]">{cat.description}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onDeleteCategory(cat.category_id)}
+                  className="rounded-lg border border-[var(--border-color)] p-2 text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
+                  aria-label={`Delete ${cat.name}`}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 10. SETTINGS */}
+      {activeTab === 'settings' && (
+        <div className="max-w-xl space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+            Admin Console Settings
+          </h1>
+          <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
+            <span className="font-semibold">Display Theme</span>
+            <button type="button" onClick={onToggleTheme} className="btn-accent rounded-lg px-3 py-1.5 font-bold">
+              Switch Theme
+            </button>
+          </div>
+        </div>
+      )}
+    </PortalShell>
   );
 }

@@ -1,569 +1,785 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, ShieldCheck, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { CheckCircle2, Info, Lock } from 'lucide-react';
 import Navbar from './components/Navbar';
-import WelcomeSplash from './components/WelcomeSplash';
-import {
-  ExploreJobsWorkspace,
-  JobDetailModal,
-  StudentHomepage,
-} from './components/StudentExplorer';
-import {
-  CompanyProfilesView,
-  InternshipFinderView,
-  LocalOpportunityFinderView,
-} from './components/MarketplaceViews';
-import { StudentApplicationTracker, StudentProfileLab } from './components/StudentTrackerAndProfile';
+import Footer from './components/Footer';
+import AuthViews from './components/AuthViews';
+import StudentDashboard from './components/StudentDashboard';
 import RecruiterWorkspace from './components/RecruiterWorkspace';
 import AdminConsole from './components/AdminConsole';
 import {
-  INITIAL_APPLICATIONS,
-  INITIAL_COMPANIES,
-  INITIAL_JOBS,
-  INITIAL_STUDENT,
-} from './data/mockData';
+  AboutUsPage,
+  CareerToolsPage,
+  CompaniesDirectoryPage,
+  CompanyProfilePage,
+  ContactUsPage,
+  ExploreInternshipsPage,
+  ExploreJobsPage,
+  HomePage,
+  LegalPage,
+  OpportunityDetailsPage,
+} from './components/PublicPages';
+import { getSavedSession, saveSession } from './services/authService';
+import {
+  hydrateFromRemoteSupabase,
+  loadInitialDatabase,
+  saveApplications,
+  saveCategories,
+  saveCompanies,
+  saveContactMessage,
+  saveJobs,
+  saveRecentlyViewed,
+  saveRecruiters,
+  saveSavedOpportunities,
+  saveStudents,
+} from './services/portalService';
 import { evaluateJobMatch, isJobExpired } from './utils/matching';
 
-const DEFAULT_TABS = {
-  student: 'home',
-  recruiter: 'pipeline',
-  admin: 'verifications',
-};
+const PORTAL_PAGES = ['student-portal', 'recruiter-portal', 'admin-portal'];
 
 export default function App() {
-  const [activeRole, setActiveRole] = useState('student');
-  const [activeTab, setActiveTab] = useState('home');
-  const [showIntro, setShowIntro] = useState(true);
-  const [explorerFilters, setExplorerFilters] = useState({ query: '', city: 'all', type: 'all' });
-  const [inspectJobId, setInspectJobId] = useState(null);
+  // Theme (Graphite + Neon Yellow dark by default, Beige optional toggle)
   const [theme, setTheme] = useState(() => {
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'light' || attr === 'dark') return attr;
     try {
-      return localStorage.getItem('winora_theme') || 'dark';
+      const saved = localStorage.getItem('winora_theme');
+      if (saved === 'beige' || saved === 'dark') return saved;
     } catch {
-      return 'dark';
+      // ignore
     }
+    return 'dark';
   });
 
   useEffect(() => {
-    if (document.documentElement.getAttribute('data-theme') !== theme) {
-      document.documentElement.setAttribute('data-theme', theme);
+    const html = document.documentElement;
+    if (theme === 'beige') {
+      html.setAttribute('data-theme', 'beige');
+    } else {
+      html.removeAttribute('data-theme');
     }
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    const root = document.documentElement;
-    root.classList.add('theme-switching');
-    const next = theme === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
     try {
-      localStorage.setItem('winora_theme', next);
+      localStorage.setItem('winora_theme', theme);
     } catch {
-      // ignore storage restrictions
+      // ignore
     }
-    setTheme(next);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        root.classList.remove('theme-switching');
-      });
-    });
   }, [theme]);
 
-  const [student, setStudent] = useState(INITIAL_STUDENT);
-  const [companies, setCompanies] = useState(INITIAL_COMPANIES);
-  const [jobs, setJobs] = useState(INITIAL_JOBS);
-  const [applications, setApplications] = useState(INITIAL_APPLICATIONS);
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'beige' : 'dark'));
+
+  // Auth & Persistent Portal Database
+  const [session, setSession] = useState(() => getSavedSession());
+  const initialDb = useMemo(() => loadInitialDatabase(), []);
+
+  const [students, setStudents] = useState(initialDb.students);
+  const [recruiters, setRecruiters] = useState(initialDb.recruiters);
+  const [companies, setCompanies] = useState(initialDb.companies);
+  const [categories, setCategories] = useState(initialDb.categories);
+  const [jobs, setJobs] = useState(initialDb.jobs);
+  const [applications, setApplications] = useState(initialDb.applications);
+  const [savedByStudent, setSavedByStudent] = useState(initialDb.savedByStudent);
+  const [recentByStudent, setRecentByStudent] = useState(initialDb.recentByStudent);
+  const [contactMessages, setContactMessages] = useState(initialDb.contactMessages);
+
+  // Navigation & Selected Entity State
+  const [page, setPage] = useState('home');
+  const [selectedJobId, setSelectedJobId] = useState(initialDb.jobs[0]?.job_id || null);
+  const [selectedCompanyId, setSelectedCompanyId] = useState(
+    initialDb.companies[0]?.company_id || null
+  );
+  const [publicSearchFilters, setPublicSearchFilters] = useState({
+    query: '',
+    city: 'All',
+    category: 'All',
+  });
   const [toast, setToast] = useState(null);
 
-  const notify = useCallback((message) => {
-    setToast({ id: Date.now(), message });
-    setTimeout(() => {
-      setToast((current) => (current && current.message === message ? null : current));
-    }, 3400);
+  const notify = (text) => {
+    setToast(text);
+    window.clearTimeout(window.__winoraToastTimer);
+    window.__winoraToastTimer = window.setTimeout(() => setToast(null), 4000);
+  };
+
+  // Optional Supabase remote hydration when VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY are configured
+  useEffect(() => {
+    let active = true;
+    hydrateFromRemoteSupabase()
+      .then((remote) => {
+        if (!active || !remote) return;
+        if (remote.companies) setCompanies(remote.companies);
+        if (remote.jobs) setJobs(remote.jobs);
+        if (remote.applications) setApplications(remote.applications);
+        if (remote.categories) setCategories(remote.categories);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleRoleChange = (role) => {
-    setActiveRole(role);
-    setActiveTab(DEFAULT_TABS[role]);
-  };
-
-  const handleApply = (jobOrId, maybeMatch) => {
-    const job =
-      typeof jobOrId === 'string'
-        ? jobs.find((j) => j.job_id === jobOrId)
-        : jobOrId;
-    if (!job) return;
-
-    const alreadyApplied = applications.some(
-      (a) => a.job_id === job.job_id && a.student_id === student.student_id
-    );
-    if (alreadyApplied) return;
-
-    const match = maybeMatch || evaluateJobMatch(student, job);
-    const today = 'Dec 18, 2026';
-    const newApp = {
-      application_id: `app-${Date.now().toString().slice(-4)}`,
-      student_id: student.student_id,
-      student_name: student.name,
-      student_cgpa: student.cgpa,
-      student_batch: student.batch,
-      student_skills: [...student.skills],
-      job_id: job.job_id,
-      status: 'Applied',
-      applied_date: today,
-      resume_url: student.resume_filename,
-      recruiter_note: `Application submitted (${match.matchPercentage}% Smart Match). Awaiting recruiter review.`,
-      timeline: [
-        {
-          stage: 'Applied',
-          date: today,
-          note: `Submitted with ${match.matchPercentage}% match score.`,
-        },
-      ],
-    };
-
-    setApplications((prev) => [newApp, ...prev]);
-    notify(`Applied to "${job.title}" — track live status in Application Tracker.`);
-  };
-
-  const handleReportJob = (jobId) => {
-    setJobs((prev) =>
-      prev.map((j) =>
-        j.job_id === jobId ? { ...j, reported_count: j.reported_count + 1 } : j
-      )
-    );
-    notify('Listing flagged for Admin review under Expiry & Moderation.');
-  };
-
-  const handleUpdateApplicationStatus = (appId, newStatus, noteText) => {
-    const today = 'Dec 18, 2026';
-    setApplications((prev) =>
-      prev.map((app) => {
-        if (app.application_id !== appId) return app;
-        const statusChanged = app.status !== newStatus;
-        const nextTimeline = statusChanged
-          ? [
-              ...app.timeline,
-              {
-                stage: newStatus,
-                date: today,
-                note: noteText || `Status updated to ${newStatus} by recruiter.`,
-              },
-            ]
-          : app.timeline;
-
-        return {
-          ...app,
-          status: newStatus,
-          recruiter_note: noteText,
-          timeline: nextTimeline,
-        };
-      })
-    );
-    notify(`Updated candidate status to "${newStatus}".`);
-  };
-
-  const handleCreateJob = (newJob) => {
-    setJobs((prev) => [newJob, ...prev]);
-    notify(`Published "${newJob.title}" to Verified Job Explorer.`);
-  };
-
-  const handleVerifyCompany = (companyId, status) => {
-    setCompanies((prev) =>
-      prev.map((c) =>
-        c.company_id === companyId
-          ? {
-              ...c,
-              verified_status: status,
-              verified_at: status === 'verified' ? 'Dec 18, 2026' : null,
-              verified_by: status === 'verified' ? 'Admin Desk (#ADM-01)' : null,
-            }
-          : c
-      )
-    );
-    notify(
-      status === 'verified'
-        ? 'Company verified and Trust Profile badge activated.'
-        : 'Company flagged for suspicious domain activity.'
-    );
-  };
-
-  const handleArchiveJob = (jobId, archiveState) => {
-    setJobs((prev) =>
-      prev.map((j) => (j.job_id === jobId ? { ...j, is_archived: archiveState } : j))
-    );
-    notify(archiveState ? 'Listing archived from student feed.' : 'Listing restored to feed.');
-  };
-
-  const handleDismissReports = (jobId) => {
-    setJobs((prev) =>
-      prev.map((j) => (j.job_id === jobId ? { ...j, reported_count: 0 } : j))
-    );
-    notify('Reports dismissed after admin inspection.');
-  };
-
-  const pendingAdminCount = useMemo(() => {
-    const pendingCompanies = companies.filter((c) => c.verified_status === 'pending').length;
-    const unarchivedExpired = jobs.filter(
-      (j) => isJobExpired(j.expiry_date) && !j.is_archived
-    ).length;
-    return pendingCompanies + unarchivedExpired;
-  }, [companies, jobs]);
-
-  const studentAppCount = useMemo(
-    () => applications.filter((a) => a.student_id === student.student_id).length,
-    [applications, student.student_id]
-  );
-
-  const navigateTo = (role, tab) => {
-    setActiveRole(role);
-    setActiveTab(tab || DEFAULT_TABS[role]);
+  const navigate = (nextPage) => {
+    if (PORTAL_PAGES.includes(nextPage)) {
+      if (!session) {
+        notify('Please sign in to access your role portal.');
+        setPage('login');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const expectedRole = nextPage.replace('-portal', '');
+      if (session.role !== expectedRole) {
+        notify(`Signed in as ${session.role}. Redirecting to your dashboard.`);
+        setPage(`${session.role}-portal`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+    setPage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const activeStudent = useMemo(() => {
+    if (!session || session.role !== 'student') return null;
+    return (
+      students.find(
+        (s) => s.student_id === session.profile_id || s.email === session.email
+      ) || students[0]
+    );
+  }, [session, students]);
+
+  const savedIds = useMemo(() => {
+    if (!activeStudent) return [];
+    return savedByStudent[activeStudent.student_id] || [];
+  }, [activeStudent, savedByStudent]);
+
+  const recentIds = useMemo(() => {
+    if (!activeStudent) return [];
+    return recentByStudent[activeStudent.student_id] || [];
+  }, [activeStudent, recentByStudent]);
+
+  // Auth Callbacks
+  const handleAuthSuccess = (nextSession, extra) => {
+    setSession(nextSession);
+    saveSession(nextSession);
+
+    if (nextSession.role === 'student') {
+      const exists = students.some(
+        (s) => s.student_id === nextSession.profile_id || s.email === nextSession.email
+      );
+      if (!exists) {
+        const newStudent = {
+          student_id: nextSession.profile_id,
+          name: nextSession.name,
+          email: nextSession.email,
+          degree: extra?.degree || 'B.Tech Computer Science',
+          cgpa: extra?.cgpa || 8.0,
+          batch: extra?.batch || 2026,
+          city: extra?.city || 'Bengaluru',
+          district: extra?.city || 'Bengaluru Urban',
+          skills: ['JavaScript', 'React.js', 'SQL', 'Git'],
+          resume_filename: `${nextSession.name.replace(/\s+/g, '_')}_Resume.pdf`,
+          status: 'Active',
+        };
+        const updatedStudents = [...students, newStudent];
+        setStudents(updatedStudents);
+        saveStudents(updatedStudents, newStudent);
+      }
+    } else if (nextSession.role === 'recruiter') {
+      let targetCompanyId = nextSession.company_id;
+      if (extra?.newCompanyName) {
+        const cleanDomain =
+          extra.newCompanyDomain ||
+          `${extra.newCompanyName.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
+        const newCompany = {
+          company_id: targetCompanyId,
+          name: extra.newCompanyName,
+          domain: cleanDomain,
+          logo_bg: '#262626',
+          verified_status: 'pending',
+          verified_at: null,
+          verified_by: null,
+          industry: 'Technology',
+          company_size: '50-200',
+          headquarters: extra.city || 'Bengaluru, Karnataka',
+          website: `https://${cleanDomain}`,
+          description: `${extra.newCompanyName} — newly registered recruiter organization awaiting domain trust verification.`,
+          trust_metrics: {
+            response_rate: 'Pending',
+            avg_review_days: 5,
+            active_interns: 0,
+            founded: 2024,
+          },
+        };
+        const nextCompanies = [...companies, newCompany];
+        setCompanies(nextCompanies);
+        saveCompanies(nextCompanies, newCompany);
+      }
+
+      const recExists = recruiters.some(
+        (r) => r.recruiter_id === nextSession.profile_id || r.email === nextSession.email
+      );
+      if (!recExists) {
+        const newRecruiter = {
+          recruiter_id: nextSession.profile_id,
+          name: nextSession.name,
+          email: nextSession.email,
+          company_id: targetCompanyId,
+          title: 'Talent Acquisition Lead',
+          status: 'Active',
+        };
+        const nextRecruiters = [...recruiters, newRecruiter];
+        setRecruiters(nextRecruiters);
+        saveRecruiters(nextRecruiters);
+      }
+    }
+
+    notify(`Welcome, ${nextSession.name}! Opened ${nextSession.role} portal.`);
+    setPage(`${nextSession.role}-portal`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLogout = () => {
+    setSession(null);
+    saveSession(null);
+    setPage('home');
+    notify('You have been signed out cleanly.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Public Search & Navigation Helpers
+  const handleQuickSearch = (query) => {
+    setPublicSearchFilters({ query, city: 'All', category: 'All' });
+    navigate('jobs');
+  };
+
+  const handleLaunchSearch = ({ query, city, type }) => {
+    setPublicSearchFilters({ query: query || '', city: city || 'All', category: 'All' });
+    navigate(type === 'internship' ? 'internships' : 'jobs');
+  };
+
+  const handleOpenOpportunity = (job) => {
+    setSelectedJobId(job.job_id);
+    if (activeStudent) {
+      const prev = recentByStudent[activeStudent.student_id] || [];
+      const nextList = [job.job_id, ...prev.filter((id) => id !== job.job_id)].slice(0, 8);
+      const nextMap = { ...recentByStudent, [activeStudent.student_id]: nextList };
+      setRecentByStudent(nextMap);
+      saveRecentlyViewed(nextMap);
+    }
+    navigate(job.is_internship ? 'internship-details' : 'job-details');
+  };
+
+  const handleOpenCompany = (companyId) => {
+    setSelectedCompanyId(companyId);
+    navigate('company-profile');
+  };
+
+  // Student Features
+  const handleToggleSave = (jobId) => {
+    if (!activeStudent) {
+      notify('Sign in as a Student to save opportunities to your shortlist.');
+      navigate('login');
+      return;
+    }
+    const prev = savedByStudent[activeStudent.student_id] || [];
+    const exists = prev.includes(jobId);
+    const nextList = exists ? prev.filter((id) => id !== jobId) : [jobId, ...prev];
+    const nextMap = { ...savedByStudent, [activeStudent.student_id]: nextList };
+    setSavedByStudent(nextMap);
+    saveSavedOpportunities(nextMap);
+    notify(exists ? 'Removed from saved opportunities.' : 'Saved to your shortlist.');
+  };
+
+  const handleUpdateStudent = (updatedStudent) => {
+    const next = students.map((s) =>
+      s.student_id === updatedStudent.student_id ? updatedStudent : s
+    );
+    setStudents(next);
+    saveStudents(next, updatedStudent);
+    notify('Student profile, skills, and eligibility updated.');
+  };
+
+  const handleApply = (job) => {
+    if (isJobExpired(job.expiry_date) || job.is_archived) {
+      notify('Applications blocked: this opportunity has expired or is archived.');
+      return;
+    }
+    if (!session) {
+      notify('Please log in as a Student to apply for this opportunity.');
+      navigate('login');
+      return;
+    }
+    if (session.role !== 'student' || !activeStudent) {
+      notify('Switch to a Student account to submit job or internship applications.');
+      return;
+    }
+    if (activeStudent.status === 'Suspended') {
+      notify('Your student account is currently suspended. Contact Admin support.');
+      return;
+    }
+    const alreadyApplied = applications.some(
+      (a) => a.job_id === job.job_id && a.student_id === activeStudent.student_id
+    );
+    if (alreadyApplied) {
+      notify('You have already applied to this opportunity.');
+      return;
+    }
+
+    const evalResult = evaluateJobMatch(activeStudent, job);
+    const today = new Date().toISOString().slice(0, 10);
+    const newApp = {
+      application_id: `app-${Date.now().toString().slice(-4)}`,
+      job_id: job.job_id,
+      student_id: activeStudent.student_id,
+      student_name: activeStudent.name,
+      student_cgpa: activeStudent.cgpa,
+      student_batch: activeStudent.batch,
+      student_city: activeStudent.city,
+      student_skills: activeStudent.skills,
+      status: 'Applied',
+      applied_date: today,
+      updated_date: today,
+      match_percentage: evalResult.matchPercentage,
+      recruiter_note: 'Submitted via WINORA portal. Initial screening pending.',
+      timeline: [{ stage: 'Applied', date: today, completed: true }],
+    };
+
+    const nextApps = [newApp, ...applications];
+    setApplications(nextApps);
+    saveApplications(nextApps, newApp);
+    notify(`Application submitted for ${job.title}! Track live progress in My Applications.`);
+  };
+
+  const handleReportJob = (jobId) => {
+    let targetJob = null;
+    const nextJobs = jobs.map((j) => {
+      if (j.job_id === jobId) {
+        targetJob = { ...j, reported_count: (j.reported_count || 0) + 1 };
+        return targetJob;
+      }
+      return j;
+    });
+    setJobs(nextJobs);
+    if (targetJob) {
+      saveJobs(nextJobs, null, jobId, { reported_count: targetJob.reported_count });
+    }
+  };
+
+  // Recruiter & Admin Handlers
+  const handleUpdateApplicationStatus = (appId, nextStatus, note) => {
+    const today = new Date().toISOString().slice(0, 10);
+    let patchedApp = null;
+    const nextApps = applications.map((app) => {
+      if (app.application_id !== appId) return app;
+      const existingTimeline = Array.isArray(app.timeline) ? [...app.timeline] : [];
+      if (!existingTimeline.some((t) => t.stage === nextStatus)) {
+        existingTimeline.push({ stage: nextStatus, date: today, completed: true });
+      }
+      patchedApp = {
+        ...app,
+        status: nextStatus,
+        updated_date: today,
+        recruiter_note: note ?? app.recruiter_note,
+        timeline: existingTimeline,
+      };
+      return patchedApp;
+    });
+    setApplications(nextApps);
+    if (patchedApp) {
+      saveApplications(nextApps, null, appId, {
+        status: patchedApp.status,
+        updated_date: patchedApp.updated_date,
+        recruiter_note: patchedApp.recruiter_note,
+        timeline: patchedApp.timeline,
+      });
+    }
+    notify(`Applicant moved to "${nextStatus}".`);
+  };
+
+  const handleCreateJob = (newJob) => {
+    const nextJobs = [newJob, ...jobs];
+    setJobs(nextJobs);
+    saveJobs(nextJobs, newJob);
+    notify(`Published "${newJob.title}" to WINORA portal.`);
+  };
+
+  const handleUpdateJob = (jobId, patch) => {
+    const nextJobs = jobs.map((j) => (j.job_id === jobId ? { ...j, ...patch } : j));
+    setJobs(nextJobs);
+    saveJobs(nextJobs, null, jobId, patch);
+    notify('Opportunity listing updated.');
+  };
+
+  const handleArchiveJob = (jobId, archiveState) => {
+    const nextJobs = jobs.map((j) =>
+      j.job_id === jobId ? { ...j, is_archived: archiveState } : j
+    );
+    setJobs(nextJobs);
+    saveJobs(nextJobs, null, jobId, { is_archived: archiveState });
+    notify(archiveState ? 'Listing archived cleanly.' : 'Listing restored to active pool.');
+  };
+
+  const handleUpdateCompany = (companyId, patch) => {
+    let updatedCompany = null;
+    const nextCompanies = companies.map((c) => {
+      if (c.company_id === companyId) {
+        updatedCompany = { ...c, ...patch };
+        return updatedCompany;
+      }
+      return c;
+    });
+    setCompanies(nextCompanies);
+    saveCompanies(nextCompanies, updatedCompany);
+    notify('Company profile updated.');
+  };
+
+  const handleVerifyCompany = (companyId, verifiedStatus) => {
+    const today = new Date().toISOString().slice(0, 10);
+    let updatedCompany = null;
+    const nextCompanies = companies.map((c) => {
+      if (c.company_id === companyId) {
+        updatedCompany = {
+          ...c,
+          verified_status: verifiedStatus,
+          verified_at: verifiedStatus === 'verified' ? today : c.verified_at,
+          verified_by: verifiedStatus === 'verified' ? session?.name || 'WINORA Trust Desk' : null,
+        };
+        return updatedCompany;
+      }
+      return c;
+    });
+    setCompanies(nextCompanies);
+    saveCompanies(nextCompanies, updatedCompany);
+    notify(`Company trust status updated to "${verifiedStatus}".`);
+  };
+
+  const handleToggleStudentStatus = (studentId) => {
+    let updatedStudent = null;
+    const next = students.map((s) => {
+      if (s.student_id === studentId) {
+        updatedStudent = {
+          ...s,
+          status: s.status === 'Suspended' ? 'Active' : 'Suspended',
+        };
+        return updatedStudent;
+      }
+      return s;
+    });
+    setStudents(next);
+    saveStudents(next, updatedStudent);
+    notify(`Student account ${updatedStudent?.status === 'Suspended' ? 'suspended' : 'reactivated'}.`);
+  };
+
+  const handleToggleRecruiterStatus = (recruiterId) => {
+    const next = recruiters.map((r) =>
+      r.recruiter_id === recruiterId
+        ? { ...r, status: r.status === 'Suspended' ? 'Active' : 'Suspended' }
+        : r
+    );
+    setRecruiters(next);
+    saveRecruiters(next);
+    notify('Recruiter account status updated.');
+  };
+
+  const handleDismissReports = (jobId) => {
+    const nextJobs = jobs.map((j) =>
+      j.job_id === jobId ? { ...j, reported_count: 0 } : j
+    );
+    setJobs(nextJobs);
+    saveJobs(nextJobs, null, jobId, { reported_count: 0 });
+    notify('Reports dismissed after moderation review.');
+  };
+
+  const handleAddCategory = (name, description) => {
+    const newCat = {
+      category_id: `cat-${Date.now().toString().slice(-4)}`,
+      name,
+      description,
+    };
+    const next = [...categories, newCat];
+    setCategories(next);
+    saveCategories(next);
+    notify(`Category "${name}" added.`);
+  };
+
+  const handleDeleteCategory = (categoryId) => {
+    const next = categories.filter((c) => c.category_id !== categoryId);
+    setCategories(next);
+    saveCategories(next);
+    notify('Category removed.');
+  };
+
+  const handleSubmitContact = (message) => {
+    const next = [{ ...message, created_at: new Date().toISOString() }, ...contactMessages];
+    setContactMessages(next);
+    saveContactMessage(next, message);
+    notify('Support inquiry recorded.');
+  };
+
+  const activeRolesCount = useMemo(
+    () => jobs.filter((j) => !j.is_archived && !isJobExpired(j.expiry_date)).length,
+    [jobs]
+  );
+  const verifiedCompaniesCount = useMemo(
+    () => companies.filter((c) => c.verified_status === 'verified').length,
+    [companies]
+  );
+
+  // Toast UI (shared across public website and portals)
+  const toastNode = toast && (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-2xl border border-[var(--accent)] bg-[var(--bg-card)] px-4 py-3 text-xs font-semibold text-[var(--text-main)] shadow-2xl"
+    >
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+      <span>{toast}</span>
+    </div>
+  );
+
+  // Dedicated Role Dashboards (Full-screen Sidebar PortalLayout)
+  if (page === 'student-portal' && session?.role === 'student' && activeStudent) {
+    return (
+      <>
+        <StudentDashboard
+          student={activeStudent}
+          companies={companies}
+          categories={categories}
+          jobs={jobs}
+          applications={applications}
+          savedIds={savedIds}
+          recentIds={recentIds}
+          onToggleSave={handleToggleSave}
+          onUpdateStudent={handleUpdateStudent}
+          onApply={handleApply}
+          onOpenOpportunity={handleOpenOpportunity}
+          onGoPublicHome={() => navigate('home')}
+          onLogout={handleLogout}
+          onNotify={notify}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+        {toastNode}
+      </>
+    );
+  }
+
+  if (page === 'recruiter-portal' && session?.role === 'recruiter') {
+    return (
+      <>
+        <RecruiterWorkspace
+          session={session}
+          companies={companies}
+          categories={categories}
+          jobs={jobs}
+          applications={applications}
+          onUpdateApplicationStatus={handleUpdateApplicationStatus}
+          onCreateJob={handleCreateJob}
+          onUpdateJob={handleUpdateJob}
+          onArchiveJob={handleArchiveJob}
+          onUpdateCompany={handleUpdateCompany}
+          onGoPublicHome={() => navigate('home')}
+          onLogout={handleLogout}
+          onNotify={notify}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+        {toastNode}
+      </>
+    );
+  }
+
+  if (page === 'admin-portal' && session?.role === 'admin') {
+    return (
+      <>
+        <AdminConsole
+          session={session}
+          students={students}
+          recruiters={recruiters}
+          companies={companies}
+          categories={categories}
+          jobs={jobs}
+          applications={applications}
+          contactMessages={contactMessages}
+          onToggleStudentStatus={handleToggleStudentStatus}
+          onToggleRecruiterStatus={handleToggleRecruiterStatus}
+          onVerifyCompany={handleVerifyCompany}
+          onArchiveJob={handleArchiveJob}
+          onDismissReports={handleDismissReports}
+          onAddCategory={handleAddCategory}
+          onDeleteCategory={handleDeleteCategory}
+          onGoPublicHome={() => navigate('home')}
+          onLogout={handleLogout}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+        {toastNode}
+      </>
+    );
+  }
+
+  const selectedCompany =
+    companies.find((c) => c.company_id === selectedCompanyId) || companies[0];
+  const selectedJob = jobs.find((j) => j.job_id === selectedJobId) || jobs[0];
+
+  // Public Website Shell (Consistent Header + Container + Footer)
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
-      {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-main)]">
       <Navbar
-        activeRole={activeRole}
-        onRoleChange={handleRoleChange}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        student={student}
-        pendingAdminCount={pendingAdminCount}
-        studentAppCount={studentAppCount}
+        currentPage={page}
+        onNavigate={navigate}
+        session={session}
+        onLogout={handleLogout}
+        onQuickSearch={handleQuickSearch}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-7 sm:px-6 lg:px-10">
-        {activeRole === 'student' && activeTab === 'home' && (
-          <StudentHomepage
-            student={student}
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">
+        {session && (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
+            <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+              <Info className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+              <span>
+                Signed in as <strong className="text-[var(--text-main)]">{session.name}</strong> ({session.role})
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(`${session.role}-portal`)}
+              className="btn-accent rounded-lg px-3 py-1 font-bold"
+            >
+              Open {session.role} Portal →
+            </button>
+          </div>
+        )}
+
+        {page === 'home' && (
+          <HomePage
+            student={activeStudent}
             companies={companies}
+            categories={categories}
             jobs={jobs}
             applications={applications}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onNavigate={navigate}
+            onOpenOpportunity={handleOpenOpportunity}
+            onOpenCompany={handleOpenCompany}
+            onLaunchSearch={handleLaunchSearch}
             onApply={handleApply}
-            onInspectJob={setInspectJobId}
-            onNavigateTab={setActiveTab}
-            onLaunchSearch={(filters) => {
-              setExplorerFilters(filters);
-              setActiveTab('explore');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
           />
         )}
 
-        {activeRole === 'student' && activeTab === 'explore' && (
-          <ExploreJobsWorkspace
-            student={student}
+        {page === 'jobs' && (
+          <ExploreJobsPage
+            student={activeStudent}
+            companies={companies}
+            categories={categories}
+            jobs={jobs}
+            applications={applications}
+            savedIds={savedIds}
+            initialFilters={publicSearchFilters}
+            onToggleSave={handleToggleSave}
+            onOpenOpportunity={handleOpenOpportunity}
+            onApply={handleApply}
+          />
+        )}
+
+        {page === 'internships' && (
+          <ExploreInternshipsPage
+            student={activeStudent}
             companies={companies}
             jobs={jobs}
             applications={applications}
-            initialFilters={explorerFilters}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onOpenOpportunity={handleOpenOpportunity}
+            onApply={handleApply}
+          />
+        )}
+
+        {page === 'companies' && (
+          <CompaniesDirectoryPage
+            companies={companies}
+            jobs={jobs}
+            onOpenCompany={handleOpenCompany}
+          />
+        )}
+
+        {page === 'company-profile' && (
+          <CompanyProfilePage
+            company={selectedCompany}
+            jobs={jobs}
+            companies={companies}
+            applications={applications}
+            student={activeStudent}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onBack={() => navigate('companies')}
+            onOpenOpportunity={handleOpenOpportunity}
+            onApply={handleApply}
+          />
+        )}
+
+        {(page === 'job-details' || page === 'internship-details') && (
+          <OpportunityDetailsPage
+            jobId={selectedJob?.job_id}
+            student={activeStudent}
+            companies={companies}
+            jobs={jobs}
+            applications={applications}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
             onApply={handleApply}
             onReportJob={handleReportJob}
-            onNavigateTab={setActiveTab}
+            onOpenCompany={handleOpenCompany}
+            onBack={() => navigate(selectedJob?.is_internship ? 'internships' : 'jobs')}
             onNotify={notify}
           />
         )}
 
-        {activeRole === 'student' && activeTab === 'internships' && (
-          <InternshipFinderView
-            student={student}
-            companies={companies}
-            jobs={jobs}
-            applications={applications}
-            onApply={handleApply}
-            onInspectJob={setInspectJobId}
-            onNavigateTab={setActiveTab}
-          />
+        {page === 'career-tools' && (
+          <CareerToolsPage onNavigate={navigate} session={session} />
         )}
 
-        {activeRole === 'student' && activeTab === 'companies' && (
-          <CompanyProfilesView
-            student={student}
-            companies={companies}
-            jobs={jobs}
-            applications={applications}
-            onApply={handleApply}
-            onInspectJob={setInspectJobId}
-            onNavigateTab={setActiveTab}
-          />
-        )}
+        {page === 'about' && <AboutUsPage onNavigate={navigate} />}
 
-        {activeRole === 'student' && activeTab === 'local' && (
-          <LocalOpportunityFinderView
-            student={student}
-            companies={companies}
-            jobs={jobs}
-            applications={applications}
-            onApply={handleApply}
-            onInspectJob={setInspectJobId}
-            onNavigateTab={setActiveTab}
-          />
-        )}
+        {page === 'contact' && <ContactUsPage onSubmitContact={handleSubmitContact} />}
 
-        {activeRole === 'student' && activeTab === 'tracker' && (
-          <StudentApplicationTracker
-            student={student}
-            applications={applications}
-            jobs={jobs}
-            companies={companies}
-            onBrowseClick={() => setActiveTab('explore')}
-          />
-        )}
+        {(page === 'privacy' || page === 'terms') && <LegalPage type={page} />}
 
-        {activeRole === 'student' && activeTab === 'profile' && (
-          <StudentProfileLab
-            student={student}
-            onUpdateStudent={setStudent}
-            jobs={jobs}
+        {(page === 'login' || page === 'signup' || page === 'forgot-password') && (
+          <AuthViews
+            mode={page}
             companies={companies}
+            onNavigate={navigate}
+            onAuthSuccess={handleAuthSuccess}
             onNotify={notify}
           />
         )}
 
-        {activeRole === 'recruiter' && (
-          <RecruiterWorkspace
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            companies={companies}
-            jobs={jobs}
-            applications={applications}
-            onUpdateApplicationStatus={handleUpdateApplicationStatus}
-            onCreateJob={handleCreateJob}
-            onNotify={notify}
-          />
-        )}
-
-        {activeRole === 'admin' && (
-          <AdminConsole
-            activeTab={activeTab}
-            companies={companies}
-            jobs={jobs}
-            onVerifyCompany={handleVerifyCompany}
-            onArchiveJob={handleArchiveJob}
-            onDismissReports={handleDismissReports}
-          />
+        {PORTAL_PAGES.includes(page) && !session && (
+          <div className="mx-auto max-w-lg rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-8 text-center">
+            <Lock className="mx-auto h-10 w-10 text-[var(--accent-text)]" />
+            <h1 className="mt-3 font-display text-xl font-bold">Authentication Required</h1>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Please sign in to access your role dashboard.
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate('login')}
+              className="btn-accent mt-5 rounded-xl px-5 py-2.5 text-xs font-bold"
+            >
+              Go to Login
+            </button>
+          </div>
         )}
       </main>
 
-      {/* Structured Multi-Column Career Marketplace Footer */}
-      <footer className="mt-8 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand Column */}
-            <div className="space-y-4 lg:col-span-5">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-main)]">
-                    WINORA
-                  </span>
-                  <span className="ml-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Verified Marketplace
-                  </span>
-                </div>
-              </div>
-              <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)]">
-                A structured job and internship marketplace built around verified employers, smart skill-gap transparency, real-time candidate tracking, and zero expired-listing clutter.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-medium text-[var(--text-secondary)]">
-                <span className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1">
-                  {companies.filter((c) => c.verified_status === 'verified').length} Verified Employers
-                </span>
-                <span className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1">
-                  {jobs.filter((j) => !j.is_archived && !isJobExpired(j.expiry_date)).length} Active Roles
-                </span>
-              </div>
-            </div>
+      <Footer
+        onNavigate={navigate}
+        companiesCount={verifiedCompaniesCount}
+        activeRolesCount={activeRolesCount}
+      />
 
-            {/* Column 2: Student Tools */}
-            <div className="space-y-3 lg:col-span-2">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
-                For Students
-              </h3>
-              <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'home')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Marketplace Home
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'explore')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Explore Jobs <ArrowUpRight className="h-3 w-3" />
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'internships')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Internship Finder
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'companies')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Company Profiles
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'local')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Local Opportunity Finder
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'tracker')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Application Tracker ({studentAppCount})
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('student', 'profile')}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Skill Gap Analyzer
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Portals */}
-            <div className="space-y-3 lg:col-span-2">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
-                Workspaces
-              </h3>
-              <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('recruiter', 'pipeline')}
-                    className="transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Recruiter ATS Pipeline
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('recruiter', 'post')}
-                    className="transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Post Verified Role
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('admin', 'verifications')}
-                    className="transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    Admin Trust Console ({pendingAdminCount})
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 4: Marketplace Standards */}
-            <div className="space-y-3 lg:col-span-3">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
-                Trust &amp; Transparency
-              </h3>
-              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-3.5 text-xs text-[var(--text-secondary)]">
-                <p className="font-semibold text-[var(--text-main)]">
-                  Student-First Guarantee
-                </p>
-                <p className="mt-1 leading-relaxed">
-                  Every internship clearly states stipend, duration, mentorship cadence, and deadline before you apply.
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
-                  >
-                    Active Theme: {theme === 'dark' ? 'Graphite + Neon' : 'Beige + Champagne'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowIntro(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
-                  >
-                    Replay Welcome Intro
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-color)] pt-6 text-[11px] text-[var(--text-secondary)] sm:flex-row sm:items-center">
-            <p>© 2026 WINORA Career Marketplace. Built for verified early-career hiring.</p>
-            <p>Active Candidate: {student.name} · {student.degree} (Batch {student.batch})</p>
-          </div>
-        </div>
-      </footer>
-
-      {/* Shared Opportunity Detail & Skill Gap Modal */}
-      {inspectJobId && (
-        <JobDetailModal
-          jobId={inspectJobId}
-          student={student}
-          companies={companies}
-          jobs={jobs}
-          applications={applications}
-          onClose={() => setInspectJobId(null)}
-          onApply={handleApply}
-          onReportJob={handleReportJob}
-          onNavigateTab={setActiveTab}
-          onNotify={notify}
-        />
-      )}
-
-      {/* Accessible Toast Notification */}
-      {toast && (
-        <div
-          key={toast.id}
-          role="status"
-          aria-live="polite"
-          className="toast-enter fixed right-5 bottom-5 z-50 flex max-w-sm items-center gap-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--toast-bg)] px-4 py-3 text-xs font-medium text-[var(--toast-text)] shadow-xl"
-        >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-          <span className="flex-1">{toast.message}</span>
-          <button
-            type="button"
-            onClick={() => setToast(null)}
-            aria-label="Dismiss notification"
-            className="rounded p-0.5 opacity-70 transition-opacity hover:opacity-100"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
+      {toastNode}
     </div>
   );
 }

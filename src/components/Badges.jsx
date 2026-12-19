@@ -46,8 +46,10 @@ export function CompanyVerificationBadge({ status, compact = false }) {
 }
 
 export function MatchRing({ percentage, size = 44 }) {
+  const pxSize =
+    size === 'sm' ? 40 : size === 'md' ? 48 : size === 'lg' ? 60 : Number(size) || 44;
   const strokeWidth = 4;
-  const radius = (size - strokeWidth) / 2;
+  const radius = (pxSize - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percentage / 100) * circumference;
 
@@ -68,13 +70,13 @@ export function MatchRing({ percentage, size = 44 }) {
   return (
     <div
       className="relative inline-flex shrink-0 items-center justify-center"
-      style={{ width: size, height: size }}
+      style={{ width: pxSize, height: pxSize }}
       title={`Smart Match Score: ${percentage}%`}
     >
-      <svg className="-rotate-90" width={size} height={size}>
+      <svg className="-rotate-90" width={pxSize} height={pxSize}>
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={pxSize / 2}
+          cy={pxSize / 2}
           r={radius}
           fill="none"
           stroke="currentColor"
@@ -82,8 +84,8 @@ export function MatchRing({ percentage, size = 44 }) {
           className="text-[var(--border-color)]"
         />
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={pxSize / 2}
+          cy={pxSize / 2}
           r={radius}
           fill="none"
           stroke="currentColor"
@@ -140,8 +142,10 @@ export function WorkModeBadge({ mode }) {
 export function ApplicationStatusPill({ status }) {
   const styles = {
     Applied: 'bg-[var(--bg-input)] text-[var(--text-main)] ring-1 ring-inset ring-[var(--border-color)]',
+    'Under Review': 'status-amber',
     Shortlisted: 'status-accent',
     Interview: 'status-sky',
+    Selected: 'status-emerald',
     Offer: 'status-emerald',
     Rejected: 'status-red',
   };

@@ -21,7 +21,7 @@ import {
 } from './Badges';
 import { evaluateJobMatch } from '../utils/matching';
 
-const PIPELINE_STEPS = ['Applied', 'Shortlisted', 'Interview', 'Offer'];
+const PIPELINE_STEPS = ['Applied', 'Under Review', 'Shortlisted', 'Interview', 'Selected'];
 
 export function StudentApplicationTracker({
   student,
@@ -117,7 +117,7 @@ export function StudentApplicationTracker({
           Showing <strong className="font-mono-num text-[var(--text-main)]">{filteredApps.length}</strong> application{filteredApps.length === 1 ? '' : 's'}
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
-          {['All', 'Applied', 'Shortlisted', 'Interview', 'Offer', 'Rejected'].map((stage) => (
+          {['All', 'Applied', 'Under Review', 'Shortlisted', 'Interview', 'Selected', 'Rejected'].map((stage) => (
             <button
               key={stage}
               type="button"
@@ -155,7 +155,8 @@ export function StudentApplicationTracker({
         <div className="space-y-4">
           {filteredApps.map((app) => {
             const isRejected = app.status === 'Rejected';
-            const activeStepIndex = PIPELINE_STEPS.indexOf(app.status);
+            const normalizedStatus = app.status === 'Offer' ? 'Selected' : app.status;
+            const activeStepIndex = PIPELINE_STEPS.indexOf(normalizedStatus);
 
             return (
               <div
@@ -206,7 +207,7 @@ export function StudentApplicationTracker({
                     </div>
                   ) : (
                     <div className="relative rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-4">
-                      <div className="grid grid-cols-4 gap-2">
+                      <div className="grid grid-cols-5 gap-2">
                         {PIPELINE_STEPS.map((step, idx) => {
                           const completed = idx <= activeStepIndex;
                           const isCurrent = idx === activeStepIndex;

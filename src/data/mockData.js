@@ -1,3 +1,12 @@
+export const INITIAL_CATEGORIES = [
+  { category_id: 'cat-1', name: 'AI & Machine Learning', description: 'LLM engineering, MLOps, and predictive modeling' },
+  { category_id: 'cat-2', name: 'Full-Stack Engineering', description: 'React, TypeScript, Next.js, and relational backends' },
+  { category_id: 'cat-3', name: 'Cybersecurity & Cloud', description: 'Zero-trust posture, DevSecOps, and Kubernetes' },
+  { category_id: 'cat-4', name: 'Product & UI Design', description: 'Design systems, accessibility, and Figma engineering' },
+  { category_id: 'cat-5', name: 'Data & Analytics', description: 'SQL telemetry, BI dashboards, and CleanTech analytics' },
+  { category_id: 'cat-6', name: 'Research & Academic', description: 'Open research fellowships and university lab internships' },
+];
+
 export const INITIAL_STUDENT = {
   student_id: 'stu-001',
   name: 'Meera Subramanian',
@@ -11,7 +20,69 @@ export const INITIAL_STUDENT = {
   skills: ['Python', 'TypeScript', 'React.js', 'SQL', 'Machine Learning', 'FastAPI', 'Git'],
   resume_filename: 'Meera_Subramanian_AI_SDE_2026.pdf',
   resume_updated: 'Dec 15, 2026',
+  status: 'Active',
 };
+
+export const INITIAL_STUDENTS = [
+  INITIAL_STUDENT,
+  {
+    student_id: 'stu-002',
+    name: 'Rohan Deshmukh',
+    email: 'rohan.deshmukh@vit.ac.in',
+    degree: 'B.Tech Computer Science',
+    cgpa: 9.0,
+    batch: 2026,
+    city: 'Pune',
+    district: 'Pune',
+    preferred_work_mode: 'Hybrid',
+    skills: ['TypeScript', 'React.js', 'Next.js', 'PostgreSQL', 'Docker'],
+    resume_filename: 'Rohan_Deshmukh_CV.pdf',
+    resume_updated: 'Dec 10, 2026',
+    status: 'Active',
+  },
+  {
+    student_id: 'stu-003',
+    name: 'Ananya Nair',
+    email: 'ananya.nair@ceg.annauniv.edu',
+    degree: 'B.E. Information Technology',
+    cgpa: 7.9,
+    batch: 2026,
+    city: 'Chennai',
+    district: 'Chennai',
+    preferred_work_mode: 'Remote',
+    skills: ['React.js', 'TypeScript', 'Figma', 'Tailwind CSS', 'Git'],
+    resume_filename: 'Ananya_Nair_Resume.pdf',
+    resume_updated: 'Dec 11, 2026',
+    status: 'Active',
+  },
+];
+
+export const INITIAL_RECRUITERS = [
+  {
+    recruiter_id: 'rec-001',
+    name: 'Arjun Rao',
+    email: 'arjun.rao@noviqai.com',
+    company_id: 'comp-1',
+    title: 'Head of Engineering Talent',
+    status: 'Active',
+  },
+  {
+    recruiter_id: 'rec-002',
+    name: 'Kavya Menon',
+    email: 'kavya.menon@solsticecyber.in',
+    company_id: 'comp-2',
+    title: 'Technical Recruiter',
+    status: 'Active',
+  },
+  {
+    recruiter_id: 'rec-003',
+    name: 'Siddharth Kulkarni',
+    email: 'siddharth@greenpulse.co.in',
+    company_id: 'comp-3',
+    title: 'People Operations Lead',
+    status: 'Active',
+  },
+];
 
 export const INITIAL_COMPANIES = [
   {
@@ -23,6 +94,7 @@ export const INITIAL_COMPANIES = [
       'Enterprise agentic workflow platform building domain-tuned RAG pipelines, evaluation sandboxes, and real-time copilot SDKs.',
     industry: 'Applied AI & SaaS',
     headquarters: 'Bengaluru, Karnataka',
+    company_size: '120–250 employees',
     verified_status: 'verified',
     verified_at: 'Nov 19, 2026',
     verified_by: 'Admin Desk (#ADM-03)',
@@ -44,6 +116,7 @@ export const INITIAL_COMPANIES = [
       'Zero-trust cloud posture and automated runtime threat telemetry built for regulated fintech and SaaS infrastructure.',
     industry: 'Cybersecurity & Cloud',
     headquarters: 'Hyderabad, Telangana',
+    company_size: '80–150 employees',
     verified_status: 'verified',
     verified_at: 'Nov 04, 2026',
     verified_by: 'Admin Desk (#ADM-01)',
@@ -65,6 +138,7 @@ export const INITIAL_COMPANIES = [
       'CleanTech analytics startup forecasting solar microgrid load balancing and industrial battery storage dispatch.',
     industry: 'CleanTech & Analytics',
     headquarters: 'Pune, Maharashtra',
+    company_size: '50–100 employees',
     verified_status: 'verified',
     verified_at: 'Dec 05, 2026',
     verified_by: 'Admin Desk (#ADM-02)',
@@ -86,6 +160,7 @@ export const INITIAL_COMPANIES = [
       'Product design and front-end engineering studio crafting accessible design systems and interactive web software.',
     industry: 'Design Systems & UI',
     headquarters: 'Chennai, Tamil Nadu',
+    company_size: '25–50 employees',
     verified_status: 'verified',
     verified_at: 'Dec 09, 2026',
     verified_by: 'Admin Desk (#ADM-01)',
@@ -107,6 +182,7 @@ export const INITIAL_COMPANIES = [
       'Port-to-warehouse demand forecasting and autonomous fleet routing platform operating across South India.',
     industry: 'Supply Chain & ML',
     headquarters: 'Kochi, Kerala',
+    company_size: '40–80 employees',
     verified_status: 'pending',
     verified_at: null,
     verified_by: null,
@@ -128,6 +204,7 @@ export const INITIAL_COMPANIES = [
       'Unverified remote staffing channel asking candidates for paid certification deposits prior to interviews.',
     industry: 'Third-Party Staffing',
     headquarters: 'Unknown',
+    company_size: 'Unverified',
     verified_status: 'flagged',
     verified_at: null,
     verified_by: null,
@@ -146,10 +223,23 @@ export const INITIAL_JOBS = [
   {
     job_id: 'job-201',
     company_id: 'comp-1',
+    category: 'AI & Machine Learning',
     title: 'Applied AI & LLM Engineering Intern',
     description:
       'Build retrieval evaluation pipelines, structured tool-calling FastAPI endpoints, and streaming React evaluation dashboards alongside our applied research engineers.',
+    responsibilities: [
+      'Implement automated RAG retrieval accuracy and latency benchmarks.',
+      'Build FastAPI microservices for structured agent tool execution.',
+      'Develop clean React + TypeScript trace inspection components.',
+    ],
+    requirements: [
+      'Strong Python fundamentals and familiarity with REST APIs.',
+      'Hands-on projects using React or TypeScript.',
+      'Understanding of embeddings or machine learning evaluation metrics.',
+    ],
+    experience_level: 'Student / Final-Year',
     is_internship: true,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.8,
       eligible_batches: [2026, 2027],
@@ -171,14 +261,28 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '1 day ago',
+    featured: true,
   },
   {
     job_id: 'job-202',
     company_id: 'comp-1',
+    category: 'Full-Stack Engineering',
     title: 'Full-Stack TypeScript Engineer (Graduate)',
     description:
       'Own end-to-end customer workspaces, PostgreSQL multi-tenant data models, and low-latency React + Next.js interfaces for enterprise AI deployments.',
+    responsibilities: [
+      'Architect scalable multi-tenant PostgreSQL schemas and API endpoints.',
+      'Ship responsive Next.js & TypeScript interfaces with clean state handling.',
+      'Collaborate with product designers and QA on zero-downtime releases.',
+    ],
+    requirements: [
+      'Solid command of TypeScript, React.js, and SQL databases.',
+      'Experience deploying containerized Node/Next.js workloads.',
+      'Strong debugging and collaborative Git workflow skills.',
+    ],
+    experience_level: 'Fresher (0–1 yr)',
     is_internship: false,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 8.0,
       eligible_batches: [2025, 2026],
@@ -200,14 +304,27 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '3 days ago',
+    featured: true,
   },
   {
     job_id: 'job-203',
     company_id: 'comp-2',
+    category: 'Cybersecurity & Cloud',
     title: 'Cloud Security & Threat Detection Intern',
     description:
       'Automate IAM posture scanners, container vulnerability triage scripts in Python, and security telemetry APIs for multi-cloud enterprise clusters.',
+    responsibilities: [
+      'Write automated Python IAM misconfiguration checks across AWS/Linux nodes.',
+      'Assist staff engineers in triaging container CVE alerts with Docker.',
+      'Document incident runbooks and security audit evidence.',
+    ],
+    requirements: [
+      'Comfort with Linux CLI, Git, and Python scripting.',
+      'Foundational interest in cloud permissions and container security.',
+    ],
+    experience_level: 'Student / Entry',
     is_internship: true,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.5,
       eligible_batches: [2026, 2027],
@@ -229,14 +346,27 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '2 days ago',
+    featured: false,
   },
   {
     job_id: 'job-204',
     company_id: 'comp-3',
+    category: 'Data & Analytics',
     title: 'Smart Grid Telemetry Data Analyst',
     description:
       'Analyze inverter sensor streams with SQL and Python, build anomaly forecasting models, and publish executive energy-yield dashboards.',
+    responsibilities: [
+      'Query and aggregate high-frequency sensor data in SQL/Time-Series DBs.',
+      'Develop anomaly detection scripts in Python for solar microgrids.',
+      'Maintain Power BI reporting dashboards for operations managers.',
+    ],
+    requirements: [
+      'Strong SQL analytical query writing and Python data manipulation.',
+      'Familiarity with ML regression or time-series forecasting.',
+    ],
+    experience_level: 'Fresher (0–1 yr)',
     is_internship: false,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.5,
       eligible_batches: [2025, 2026],
@@ -258,14 +388,27 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '4 days ago',
+    featured: true,
   },
   {
     job_id: 'job-205',
     company_id: 'comp-4',
+    category: 'Product & UI Design',
     title: 'Design Systems & UI Engineering Intern',
     description:
       'Translate Figma token specifications into WCAG-compliant React + Tailwind CSS components with smooth keyboard navigation and micro-interactions.',
+    responsibilities: [
+      'Build reusable accessible UI primitives in React and TypeScript.',
+      'Audit contrast ratios, keyboard focus states, and responsive breakpoints.',
+      'Sync design tokens cleanly between Figma and Tailwind CSS.',
+    ],
+    requirements: [
+      'Portfolio or repositories showing React + CSS/Tailwind craftsmanship.',
+      'Eye for spacing, hierarchy, and accessible interaction states.',
+    ],
+    experience_level: 'Student / Undergraduate',
     is_internship: true,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.0,
       eligible_batches: [2026, 2027, 2028],
@@ -287,14 +430,27 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '1 day ago',
+    featured: false,
   },
   {
     job_id: 'job-206',
     company_id: 'comp-2',
+    category: 'Cybersecurity & Cloud',
     title: 'DevSecOps & Kubernetes Associate',
     description:
       'Maintain reproducible GitHub Actions CI/CD pipelines, Kubernetes ingress policies, and AWS observability alerts for customer environments.',
+    responsibilities: [
+      'Automate build and vulnerability scanning steps inside CI/CD pipelines.',
+      'Manage Kubernetes pod security policies and health checks.',
+      'Collaborate with SREs to optimize cloud deployment speed.',
+    ],
+    requirements: [
+      'Hands-on knowledge of Docker, Git, and cloud deployments.',
+      'Working Python or shell automation ability.',
+    ],
+    experience_level: '0–2 yrs',
     is_internship: false,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.2,
       eligible_batches: [2025, 2026],
@@ -316,14 +472,25 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '5 days ago',
+    featured: false,
   },
   {
     job_id: 'job-207',
     company_id: 'comp-5',
+    category: 'AI & Machine Learning',
     title: 'Supply Chain ML Forecasting Intern',
     description:
       'Prototype shipment ETA regression models in Python and expose FastAPI prediction endpoints synced with SQL warehouse logs.',
+    responsibilities: [
+      'Clean regional warehouse transit data with SQL and Python.',
+      'Train baseline ETA models and measure MAPE accuracy.',
+    ],
+    requirements: [
+      'Python, SQL, and introductory ML regression knowledge.',
+    ],
+    experience_level: 'Student / Entry',
     is_internship: true,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 7.4,
       eligible_batches: [2026, 2027],
@@ -345,14 +512,60 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 0,
     posted_at: '2 days ago',
+    featured: false,
+  },
+  {
+    job_id: 'job-210',
+    company_id: 'comp-3',
+    category: 'Research & Academic',
+    title: 'Open CleanTech Grid Research Intern (Unpaid Fellowship)',
+    description:
+      'Collaborative academic-credit research internship studying open-source solar irradiance forecasting datasets with mentorship and publication co-authorship.',
+    responsibilities: [
+      'Benchmark open clean-energy time-series datasets in Python.',
+      'Co-author technical blog report with GreenPulse research mentors.',
+    ],
+    requirements: [
+      'Interest in renewable energy datasets and Python notebooks.',
+    ],
+    experience_level: 'Student / Research',
+    is_internship: true,
+    is_unpaid: true,
+    eligibility_criteria: {
+      min_cgpa: 7.0,
+      eligible_batches: [2026, 2027, 2028],
+      degree: 'Any STEM Undergraduate',
+    },
+    skills_required: ['Python', 'Machine Learning', 'Git'],
+    stipend: 'Unpaid (Academic Credit)',
+    duration: '2 Months',
+    mentorship: {
+      available: true,
+      mentor_role: 'Research Scientist',
+      cadence: 'Weekly research seminar & paper review',
+      details: 'Explicitly unpaid academic-credit fellowship with verified certificate & flexible 12 hrs/week schedule.',
+    },
+    work_mode: 'Remote',
+    city: 'Pune',
+    district: 'Pune',
+    expiry_date: '2027-01-03',
+    is_archived: false,
+    reported_count: 0,
+    posted_at: '2 days ago',
+    featured: false,
   },
   {
     job_id: 'job-208',
     company_id: 'comp-3',
+    category: 'Data & Analytics',
     title: 'Legacy Portal QA & Release Coordinator',
     description:
       'Run manual regression checklists and verify telemetry export CSV formats prior to monthly maintenance releases.',
+    responsibilities: ['Execute QA test matrices before scheduled deployments.'],
+    requirements: ['Attention to detail and basic SQL.'],
+    experience_level: 'Fresher (0–1 yr)',
     is_internship: false,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 6.8,
       eligible_batches: [2025, 2026],
@@ -370,18 +583,24 @@ export const INITIAL_JOBS = [
     work_mode: 'On-site',
     city: 'Pune',
     district: 'Pune',
-    expiry_date: '2026-12-09', // Intentionally expired for Expiry Guard & Admin test
+    expiry_date: '2026-12-09',
     is_archived: false,
     reported_count: 0,
     posted_at: '3 weeks ago',
+    featured: false,
   },
   {
     job_id: 'job-209',
     company_id: 'comp-6',
+    category: 'Full-Stack Engineering',
     title: 'Guaranteed Fast-Track Remote Intern',
     description:
       'Instant offer without technical screening. Refundable onboarding kit verification deposit required after registration.',
+    responsibilities: ['Remote assignment tasks provided post registration fee.'],
+    requirements: ['Basic Python familiarity.'],
+    experience_level: 'Entry',
     is_internship: true,
+    is_unpaid: false,
     eligibility_criteria: {
       min_cgpa: 5.0,
       eligible_batches: [2025, 2026, 2027],
@@ -403,6 +622,7 @@ export const INITIAL_JOBS = [
     is_archived: false,
     reported_count: 6,
     posted_at: '5 hours ago',
+    featured: false,
   },
 ];
 
@@ -420,7 +640,8 @@ export const INITIAL_APPLICATIONS = [
     resume_url: 'Meera_Subramanian_AI_SDE_2026.pdf',
     recruiter_note: 'Final AI architecture & FastAPI pairing session scheduled for Dec 22 at 3:00 PM IST.',
     timeline: [
-      { stage: 'Applied', date: 'Dec 15, 2026', note: 'Submitted profile & GitHub evaluation benchmark (88% match).' },
+      { stage: 'Applied', date: 'Dec 15, 2026', note: 'Submitted profile & evaluation benchmark (88% match).' },
+      { stage: 'Under Review', date: 'Dec 15, 2026', note: 'Profile passed automated CGPA and batch check.' },
       { stage: 'Shortlisted', date: 'Dec 16, 2026', note: 'Shortlisted by Applied AI Squad.' },
       { stage: 'Interview', date: 'Dec 17, 2026', note: 'Technical system pairing round scheduled.' },
     ],
@@ -433,13 +654,13 @@ export const INITIAL_APPLICATIONS = [
     student_batch: 2026,
     student_skills: ['Python', 'TypeScript', 'React.js', 'SQL', 'Machine Learning', 'FastAPI', 'Git'],
     job_id: 'job-203',
-    status: 'Shortlisted',
+    status: 'Under Review',
     applied_date: 'Dec 16, 2026',
     resume_url: 'Meera_Subramanian_AI_SDE_2026.pdf',
-    recruiter_note: 'Shortlisted for Python security automation take-home lab.',
+    recruiter_note: 'Security engineering team is reviewing your Python & Docker background.',
     timeline: [
       { stage: 'Applied', date: 'Dec 16, 2026', note: 'Application and eligibility verified.' },
-      { stage: 'Shortlisted', date: 'Dec 17, 2026', note: 'Passed initial screening review.' },
+      { stage: 'Under Review', date: 'Dec 17, 2026', note: 'Assigned to Staff Security Engineer for screening.' },
     ],
   },
   {
@@ -450,24 +671,25 @@ export const INITIAL_APPLICATIONS = [
     student_batch: 2026,
     student_skills: ['TypeScript', 'React.js', 'Next.js', 'PostgreSQL', 'Docker'],
     job_id: 'job-202',
-    status: 'Offer',
+    status: 'Selected',
     applied_date: 'Dec 10, 2026',
     resume_url: 'Rohan_Deshmukh_CV.pdf',
-    recruiter_note: 'Full-time graduate offer sent — ₹11.5 LPA.',
+    recruiter_note: 'Selected! Formal graduate offer released — ₹11.5 LPA.',
     timeline: [
       { stage: 'Applied', date: 'Dec 10, 2026', note: '100% skill alignment.' },
+      { stage: 'Under Review', date: 'Dec 11, 2026', note: 'Verified portfolio and transcripts.' },
       { stage: 'Shortlisted', date: 'Dec 11, 2026', note: 'Invited to engineering loop.' },
       { stage: 'Interview', date: 'Dec 13, 2026', note: 'Strong Postgres & Next.js architecture.' },
-      { stage: 'Offer', date: 'Dec 16, 2026', note: 'Official offer released.' },
+      { stage: 'Selected', date: 'Dec 16, 2026', note: 'Candidate selected & offer released.' },
     ],
   },
   {
     application_id: 'app-604',
     student_id: 'stu-003',
     student_name: 'Ananya Nair',
-    student_cgpa: 7.4,
+    student_cgpa: 7.9,
     student_batch: 2026,
-    student_skills: ['React.js', 'TypeScript', 'Git'],
+    student_skills: ['React.js', 'TypeScript', 'Figma', 'Tailwind CSS', 'Git'],
     job_id: 'job-202',
     status: 'Rejected',
     applied_date: 'Dec 11, 2026',
@@ -480,4 +702,11 @@ export const INITIAL_APPLICATIONS = [
   },
 ];
 
-export const APPLICATION_STAGES = ['Applied', 'Shortlisted', 'Interview', 'Offer', 'Rejected'];
+export const APPLICATION_STAGES = [
+  'Applied',
+  'Under Review',
+  'Shortlisted',
+  'Interview',
+  'Selected',
+  'Rejected',
+];
