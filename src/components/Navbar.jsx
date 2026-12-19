@@ -4,11 +4,11 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Play,
   Search,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import ThemePicker from './ThemePicker';
 
 const PUBLIC_NAV_LINKS = [
   { id: 'home', label: 'Home' },
@@ -25,8 +25,6 @@ export default function Navbar({
   session,
   onLogout,
   onQuickSearch,
-  theme,
-  onToggleTheme,
   onReplayIntro,
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -109,12 +107,18 @@ export default function Navbar({
               {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
 
-            <ThemePicker
-              theme={theme}
-              onSelectTheme={onToggleTheme}
-              onReplayIntro={onReplayIntro}
-              variant="navbar"
-            />
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                aria-label="Replay WINORA intro"
+                title="Replay WINORA Intro"
+                className="btn-press hidden h-9 items-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)] sm:inline-flex"
+              >
+                <Play className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+                <span className="hidden xl:inline">Intro</span>
+              </button>
+            )}
 
             {session ? (
               <div className="hidden items-center gap-2 sm:flex">

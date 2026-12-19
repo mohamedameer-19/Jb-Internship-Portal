@@ -7,7 +7,6 @@ import StudentDashboard from './components/StudentDashboard';
 import RecruiterWorkspace from './components/RecruiterWorkspace';
 import AdminConsole from './components/AdminConsole';
 import WelcomeSplash from './components/WelcomeSplash';
-import { VALID_THEME_IDS } from './data/themes';
 import {
   AboutUsPage,
   CareerToolsPage,
@@ -41,44 +40,9 @@ const PORTAL_PAGES = ['student-portal', 'recruiter-portal', 'admin-portal'];
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
 
-  // Instant Multi-Theme (Graphite + Neon Yellow dark by default, plus 5 curated themes)
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem('winora_theme');
-      if (saved && VALID_THEME_IDS.includes(saved)) return saved;
-    } catch {
-      // ignore
-    }
-    return 'dark';
-  });
-
   useEffect(() => {
-    const html = document.documentElement;
-    html.classList.add('theme-switching');
-    html.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('winora_theme', theme);
-    } catch {
-      // ignore
-    }
-    const raf = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        html.classList.remove('theme-switching');
-      });
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [theme]);
-
-  const toggleTheme = (nextId) => {
-    if (typeof nextId === 'string' && VALID_THEME_IDS.includes(nextId)) {
-      setTheme(nextId);
-      return;
-    }
-    setTheme((prev) => {
-      const idx = VALID_THEME_IDS.indexOf(prev);
-      return VALID_THEME_IDS[(idx + 1) % VALID_THEME_IDS.length];
-    });
-  };
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
 
   // Auth & Persistent Portal Database
   const [session, setSession] = useState(() => getSavedSession());
@@ -573,8 +537,6 @@ export default function App() {
           onGoPublicHome={() => navigate('home')}
           onLogout={handleLogout}
           onNotify={notify}
-          theme={theme}
-          onToggleTheme={toggleTheme}
         />
         {toastNode}
       </>
@@ -599,8 +561,6 @@ export default function App() {
           onGoPublicHome={() => navigate('home')}
           onLogout={handleLogout}
           onNotify={notify}
-          theme={theme}
-          onToggleTheme={toggleTheme}
         />
         {toastNode}
       </>
@@ -629,8 +589,6 @@ export default function App() {
           onDeleteCategory={handleDeleteCategory}
           onGoPublicHome={() => navigate('home')}
           onLogout={handleLogout}
-          theme={theme}
-          onToggleTheme={toggleTheme}
         />
         {toastNode}
       </>
@@ -651,8 +609,6 @@ export default function App() {
         session={session}
         onLogout={handleLogout}
         onQuickSearch={handleQuickSearch}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onReplayIntro={() => setShowIntro(true)}
       />
 

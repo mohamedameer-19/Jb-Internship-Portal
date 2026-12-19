@@ -47,8 +47,6 @@ export default function StudentDashboard({
   onGoPublicHome,
   onLogout,
   onNotify,
-  theme,
-  onToggleTheme,
 }) {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [alertsEnabled, setAlertsEnabled] = useState(true);
@@ -138,8 +136,6 @@ export default function StudentDashboard({
       onSelectItem={setActiveTab}
       onGoPublicHome={onGoPublicHome}
       onLogout={onLogout}
-      theme={theme}
-      onToggleTheme={onToggleTheme}
     >
       {/* 1. DASHBOARD */}
       {activeTab === 'dashboard' && (
@@ -599,14 +595,10 @@ export default function StudentDashboard({
             />
           </label>
           <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
-            <span className="font-semibold">Appearance Theme</span>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="btn-accent rounded-lg px-3 py-1.5 font-bold"
-            >
-              Switch to {theme === 'dark' ? 'Beige Light' : 'Graphite Dark'}
-            </button>
+            <span className="font-semibold">Brand Theme</span>
+            <span className="status-accent rounded-lg px-3 py-1 font-bold">
+              Graphite + Neon Yellow
+            </span>
           </div>
         </div>
       )}

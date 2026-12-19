@@ -32,8 +32,6 @@ export default function RecruiterWorkspace({
   onGoPublicHome,
   onLogout,
   onNotify,
-  theme,
-  onToggleTheme,
 }) {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedJobFilter, setSelectedJobFilter] = useState('All');
@@ -241,8 +239,6 @@ export default function RecruiterWorkspace({
       }}
       onGoPublicHome={onGoPublicHome}
       onLogout={onLogout}
-      theme={theme}
-      onToggleTheme={onToggleTheme}
     >
       {/* 1. DASHBOARD */}
       {activeTab === 'dashboard' && (
@@ -796,10 +792,10 @@ export default function RecruiterWorkspace({
             Recruiter Workspace Settings
           </h1>
           <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
-            <span className="font-semibold">Display Theme</span>
-            <button type="button" onClick={onToggleTheme} className="btn-accent rounded-lg px-3 py-1.5 font-bold">
-              Switch Theme
-            </button>
+            <span className="font-semibold">Brand Theme</span>
+            <span className="status-accent rounded-lg px-3 py-1 font-bold">
+              Graphite + Neon Yellow
+            </span>
           </div>
         </div>
       )}

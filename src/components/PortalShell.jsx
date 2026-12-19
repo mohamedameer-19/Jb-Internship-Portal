@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Globe, LogOut, Menu, ShieldCheck, X } from 'lucide-react';
-import ThemePicker from './ThemePicker';
 
 export default function PortalShell({
   portalTitle,
@@ -12,8 +11,6 @@ export default function PortalShell({
   onSelectItem,
   onGoPublicHome,
   onLogout,
-  theme,
-  onToggleTheme,
   children,
 }) {
   const [mobileDrawer, setMobileDrawer] = useState(false);
@@ -105,11 +102,6 @@ export default function PortalShell({
           >
             <Globe className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Public Website
           </button>
-          <ThemePicker
-            theme={theme}
-            onSelectTheme={onToggleTheme}
-            variant="sidebar"
-          />
         </div>
       </aside>
 
