@@ -15,7 +15,6 @@ const PUBLIC_NAV_LINKS = [
   { id: 'internships', label: 'Internships' },
   { id: 'companies', label: 'Companies' },
   { id: 'career-tools', label: 'Career Tools' },
-  { id: 'about', label: 'About Us' },
 ];
 
 export default function Navbar({
