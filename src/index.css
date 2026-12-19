@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme='light'] {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Beige + Black + Champagne Gold (Default Light Theme) */
+    --bg-main: #f3ebdd;
+    --bg-secondary: #eae0cf;
+    --bg-header: rgba(234, 224, 207, 0.95);
+    --bg-card: #fffdf8;
+    --bg-card-hover: #fffefa;
+    --bg-input: #f8f4ec;
+    --border-color: #d8cbb7;
+
+    --accent: #c6a15b;
+    --accent-hover: #ad8845;
+    --accent-ink: #1c1c1c;
+    --accent-text: #9a7430;
+    --accent-soft-bg: rgba(198, 161, 91, 0.18);
+    --accent-soft-border: rgba(198, 161, 91, 0.45);
+    --accent-soft-text: #6b4e1b;
+
+    --text-main: #1c1c1c;
+    --text-secondary: #706b62;
+
+    /* Semantic Status Tokens (Light) */
+    --badge-emerald-bg: #ecfdf5;
+    --badge-emerald-text: #065f46;
+    --badge-emerald-border: rgba(5, 150, 105, 0.25);
+
+    --badge-amber-bg: #fffbeb;
+    --badge-amber-text: #92400e;
+    --badge-amber-border: rgba(217, 119, 6, 0.3);
+
+    --badge-red-bg: #fef2f2;
+    --badge-red-text: #991b1b;
+    --badge-red-border: rgba(220, 38, 38, 0.25);
+
+    --badge-sky-bg: #f0f9ff;
+    --badge-sky-text: #075985;
+    --badge-sky-border: rgba(2, 132, 199, 0.25);
+
+    --toast-bg: #1c1c1c;
+    --toast-text: #fffdf8;
+    --modal-backdrop: rgba(28, 28, 28, 0.55);
+    --card-hover-shadow: 0 8px 20px -8px rgba(28, 28, 28, 0.12);
+    --scrollbar-thumb: #d8cbb7;
+    --scrollbar-thumb-hover: #c6a15b;
+
+    --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  [data-theme='dark'] {
+    /* Graphite + Neon Yellow + Soft White (Dark Theme) */
+    --bg-main: #171717;
+    --bg-secondary: #202020;
+    --bg-header: rgba(32, 32, 32, 0.95);
+    --bg-card: #262626;
+    --bg-card-hover: #2c2c2c;
+    --bg-input: #303030;
+    --border-color: #383838;
+
+    --accent: #d9ff43;
+    --accent-hover: #c4eb32;
+    --accent-ink: #171717;
+    --accent-text: #d9ff43;
+    --accent-soft-bg: rgba(217, 255, 67, 0.14);
+    --accent-soft-border: rgba(217, 255, 67, 0.35);
+    --accent-soft-text: #d9ff43;
+
+    --text-main: #f5f5f5;
+    --text-secondary: #a3a3a3;
+
+    /* Semantic Status Tokens (Dark) */
+    --badge-emerald-bg: rgba(16, 185, 129, 0.15);
+    --badge-emerald-text: #34d399;
+    --badge-emerald-border: rgba(16, 185, 129, 0.3);
+
+    --badge-amber-bg: rgba(245, 158, 11, 0.15);
+    --badge-amber-text: #fbbf24;
+    --badge-amber-border: rgba(245, 158, 11, 0.3);
+
+    --badge-red-bg: rgba(239, 68, 68, 0.15);
+    --badge-red-text: #f87171;
+    --badge-red-border: rgba(239, 68, 68, 0.3);
+
+    --badge-sky-bg: rgba(14, 165, 233, 0.15);
+    --badge-sky-text: #38bdf8;
+    --badge-sky-border: rgba(14, 165, 233, 0.3);
+
+    --toast-bg: #262626;
+    --toast-text: #f5f5f5;
+    --modal-backdrop: rgba(0, 0, 0, 0.75);
+    --card-hover-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+    --scrollbar-thumb: #383838;
+    --scrollbar-thumb-hover: #525252;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Primary accent button with consistent dark ink contrast */
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 150ms var(--ease-out-expo), background-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-accent:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Tactile button response per design engineering craft */
+.btn-press {
+  transition: transform 150ms var(--ease-out-expo), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Semantic Status Badges */
+.status-emerald {
+  background-color: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
+  box-shadow: inset 0 0 0 1px var(--badge-emerald-border);
+}
+
+.status-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+  box-shadow: inset 0 0 0 1px var(--badge-amber-border);
+}
+
+.status-red {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  box-shadow: inset 0 0 0 1px var(--badge-red-border);
+}
+
+.status-sky {
+  background-color: var(--badge-sky-bg);
+  color: var(--badge-sky-text);
+  box-shadow: inset 0 0 0 1px var(--badge-sky-border);
+}
+
+.status-accent {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+  box-shadow: inset 0 0 0 1px var(--accent-soft-border);
+}
+
+/* Subtle card entrance */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 220ms var(--ease-out-expo) forwards;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeUpIn 420ms var(--ease-out-expo) forwards;
+}
+
+.anim-delay-1 {
+  animation-delay: 80ms;
+}
+
+.anim-delay-2 {
+  animation-delay: 160ms;
+}
+
+.anim-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Pre-launch Welcome Splash Sequence */
+.splash-logo {
+  animation: fadeUpIn 520ms var(--ease-out-expo) 250ms both;
+}
+
+.splash-h1 {
+  animation: fadeUpIn 560ms var(--ease-out-expo) 700ms both;
+}
+
+.splash-h2 {
+  animation: fadeUpIn 560ms var(--ease-out-expo) 920ms both;
+}
+
+.splash-card-1 {
+  animation: fadeUpIn 540ms var(--ease-out-expo) 1300ms both;
+}
+
+.splash-card-2 {
+  animation: fadeUpIn 540ms var(--ease-out-expo) 1460ms both;
+}
+
+.splash-card-3 {
+  animation: fadeUpIn 540ms var(--ease-out-expo) 1620ms both;
+}
+
+.splash-btn {
+  animation: fadeUpIn 520ms var(--ease-out-expo) 2050ms both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter 200ms var(--ease-out-expo) forwards;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastEnter 220ms var(--ease-out-expo) forwards;
+}
+
+/* Hover lift only on devices with fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive {
+    transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .card-interactive:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--card-hover-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter,
+  .anim-fade-up,
+  .splash-logo,
+  .splash-h1,
+  .splash-h2,
+  .splash-card-1,
+  .splash-card-2,
+  .splash-card-3,
+  .splash-btn,
+  .modal-enter,
+  .toast-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .btn-press:active:not(:disabled),
+  .btn-accent:active:not(:disabled) {
+    transform: none;
+  }
+  .card-interactive:hover {
+    transform: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
