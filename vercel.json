@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "winora-job-internship-portal.vercel.app"
+        }
+      ],
+      "destination": "https://thiranx-portal.vercel.app/$1",
+      "permanent": true
+    }
+  ]
+}
