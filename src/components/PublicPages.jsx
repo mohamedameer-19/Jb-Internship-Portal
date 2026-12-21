@@ -145,11 +145,11 @@ export function HomePage({
       <section className="panel-enter relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 left-1/3 h-[340px] w-[540px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#1677FF]/22 via-[#812BFF]/22 to-[#E02BFF]/16 blur-3xl"
+          className="pointer-events-none absolute -top-16 left-0 right-0 h-[440px] rounded-full bg-gradient-to-r from-[#1677FF]/14 via-[#812BFF]/16 to-[#E02BFF]/10 blur-3xl"
         />
-        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[0.95fr_1.15fr] lg:items-stretch lg:gap-0">
+        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[0.92fr_1.18fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Glowing Trust Rings */}
-          <div className="relative z-20 flex flex-col items-start justify-start space-y-5 pt-3 pb-6 lg:pt-4 lg:pb-10">
+          <div className="relative z-20 flex flex-col items-start justify-start space-y-5 pt-3 pb-4 lg:pt-5 lg:pb-14">
             <span className="inline-flex self-start items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
@@ -234,22 +234,23 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Right Candidate & Opportunities Composition (Direct Matched Showcase) */}
-          <div className="relative flex min-h-[360px] w-full items-stretch justify-end sm:min-h-[430px]">
-            <div className="relative h-[360px] w-full overflow-hidden sm:h-[430px]">
+          {/* Right Candidate & Opportunities Composition (Direct Matched Showcase with True Alpha Masking) */}
+          <div className="relative flex min-h-[370px] w-full items-stretch justify-end lg:-ml-8 sm:min-h-[445px]">
+            <div
+              className="relative h-[370px] w-full overflow-hidden sm:h-[445px]"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 8%, #000 18%, #000 96%, transparent 100%), radial-gradient(ellipse 20% 28% at 4% 90%, transparent 50%, #000 90%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%)',
+                WebkitMaskComposite: 'source-in',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 8%, #000 18%, #000 96%, transparent 100%), radial-gradient(ellipse 20% 28% at 4% 90%, transparent 50%, #000 90%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%)',
+                maskComposite: 'intersect',
+              }}
+            >
               <img
                 src="/images/hero-thiranx-portrait.jpg"
                 alt="THIRANX candidate surrounded by live job, internship, and career growth cards"
-                className="h-full w-full object-cover object-center sm:object-[62%_top]"
-              />
-              {/* Seamless edge blend removing any cropped edge seam or partial lower-left corner fragment */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(ellipse 20% 24% at 5% 88%, #080817 42%, rgba(8,8,23,0) 100%), linear-gradient(90deg, #080817 0%, rgba(8,8,23,0) 10%), linear-gradient(270deg, #080817 0%, rgba(8,8,23,0) 5%), linear-gradient(0deg, #080817 0%, rgba(8,8,23,0) 10%), linear-gradient(180deg, #080817 0%, rgba(8,8,23,0) 6%)',
-                }}
+                className="h-full w-full object-cover object-center sm:object-[60%_bottom]"
               />
               {/* Accessible Interactive Hotspots matching the visual cards */}
               <button
@@ -280,10 +281,10 @@ export function HomePage({
           </div>
         </div>
 
-        {/* FULL-WIDTH GLOWING SEARCH DOCK (Overlapping Portrait Base) */}
+        {/* FULL-WIDTH GLOWING SEARCH DOCK (Overlapping Portrait & Laptop Base Cleanly) */}
         <form
           onSubmit={handleHeroSearch}
-          className="glow-search-dock relative z-30 -mt-3 rounded-3xl p-4 sm:-mt-5 sm:p-5"
+          className="glow-search-dock relative z-30 -mt-7 rounded-3xl p-4 sm:-mt-10 sm:p-5"
         >
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.45fr_1.05fr_0.9fr_auto] lg:items-center">
             <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
