@@ -262,8 +262,8 @@ export default function RecruiterWorkspace({
               },
               { label: 'Selected Candidates', val: applications.filter((a) => a.status === 'Selected').length },
             ].map((k) => (
-              <div key={k.label} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                <p className="text-xs text-[var(--text-secondary)]">{k.label}</p>
+              <div key={k.label} className="h-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
+                <p className="text-xs font-medium text-[var(--text-secondary)]">{k.label}</p>
                 <p
                   className={`font-mono-num mt-1 font-display text-2xl font-extrabold ${
                     k.accent ? 'text-[var(--accent-text)]' : 'text-[var(--text-main)]'

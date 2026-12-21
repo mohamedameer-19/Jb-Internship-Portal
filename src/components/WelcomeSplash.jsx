@@ -73,10 +73,10 @@ export default function WelcomeSplash({ onEnter }) {
             return (
               <div
                 key={card.id}
-                className={`${card.delayClass} glass-panel group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-500 ${
+                className={`${card.delayClass} glass-panel group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-300 ${
                   isHighlighted
-                    ? '-translate-y-2 border-violet-400/70 shadow-[0_12px_36px_-8px_rgba(139,92,246,0.45)]'
-                    : 'hover:-translate-y-1.5 hover:border-violet-400/60'
+                    ? '-translate-y-1.5 border-violet-400/60 shadow-[var(--card-hover-shadow)]'
+                    : 'hover:-translate-y-1 hover:border-violet-400/50'
                 }`}
               >
                 <div className={`flex h-12 w-12 items-center justify-center rounded-full border ${card.ring}`}>
@@ -105,10 +105,10 @@ export default function WelcomeSplash({ onEnter }) {
           <button
             type="button"
             onClick={handleEnterNow}
-            className={`btn-accent group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-extrabold tracking-wide text-white transition-all duration-500 ${
+            className={`btn-accent group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide text-white transition-all duration-300 ${
               isHighlighted
-                ? 'scale-[1.04] ring-4 ring-violet-500/35'
-                : 'hover:scale-[1.02]'
+                ? 'scale-[1.02] ring-2 ring-violet-400/35'
+                : 'hover:scale-[1.01]'
             }`}
           >
             <span>EXPLORE WINORA</span>

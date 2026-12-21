@@ -3,9 +3,9 @@ import { ArrowUpRight, Github, Globe, Linkedin, ShieldCheck, Twitter } from 'luc
 
 export default function Footer({ onNavigate, companiesCount, activeRolesCount }) {
   return (
-    <footer className="mt-10 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
-      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
+    <footer className="mt-12 border-t border-[var(--border-color)] bg-[#090b1b]">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
             <button
@@ -98,14 +98,14 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
               <button
                 type="button"
                 onClick={() => onNavigate('login')}
-                className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+                className="inline-flex h-9 items-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
               >
                 Portal Login
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('signup')}
-                className="btn-accent rounded-lg px-3 py-1.5 text-xs font-bold"
+                className="btn-accent inline-flex h-9 items-center rounded-xl px-4 text-xs font-bold"
               >
                 Create Account
               </button>

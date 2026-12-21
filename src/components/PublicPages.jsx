@@ -154,22 +154,22 @@ export function HomePage({
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
 
-            <div className="space-y-3">
-              <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
+            <div className="space-y-4">
+              <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.65rem]">
                 Find the work <br />
                 that{' '}
                 <span className="relative inline-block">
                   <span className="text-gradient-brand">moves you</span>
-                  {/* Radial decorative splash accents matching reference */}
+                  {/* Subtle decorative splash accents */}
                   <svg
                     viewBox="0 0 38 42"
                     fill="none"
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-5 -right-8 hidden h-9 w-8 sm:block"
+                    className="pointer-events-none absolute -top-4 -right-7 hidden h-8 w-7 opacity-85 sm:block"
                   >
-                    <path d="M8 22 L18 6" stroke="#F472B6" strokeWidth="4" strokeLinecap="round" />
-                    <path d="M18 28 L31 18" stroke="#A855F7" strokeWidth="4" strokeLinecap="round" />
-                    <path d="M18 36 L33 34" stroke="#38BDF8" strokeWidth="3.5" strokeLinecap="round" />
+                    <path d="M8 22 L18 6" stroke="#F472B6" strokeWidth="3.5" strokeLinecap="round" />
+                    <path d="M18 28 L31 18" stroke="#A855F7" strokeWidth="3.5" strokeLinecap="round" />
+                    <path d="M18 36 L33 34" stroke="#38BDF8" strokeWidth="3" strokeLinecap="round" />
                   </svg>
                   <svg
                     viewBox="0 0 240 16"
@@ -179,47 +179,47 @@ export function HomePage({
                   >
                     <defs>
                       <linearGradient id="winora-underline" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#38BDF8" />
+                        <stop offset="0%" stopColor="#60A5FA" />
                         <stop offset="55%" stopColor="#8B5CF6" />
-                        <stop offset="100%" stopColor="#EC4899" />
+                        <stop offset="100%" stopColor="#E879F9" />
                       </linearGradient>
                     </defs>
                     <path
                       d="M4 11 C75 2, 165 2, 236 10"
                       stroke="url(#winora-underline)"
-                      strokeWidth="4"
+                      strokeWidth="3.5"
                       strokeLinecap="round"
                     />
                   </svg>
                 </span>
               </h1>
-              <p className="max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="max-w-[46ch] text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Discover trusted jobs and internships from real companies — matched to your skills, goals and location.
               </p>
             </div>
 
-            {/* 4 Circular Neon Trust Badges */}
-            <div className="grid grid-cols-2 gap-4 pt-1 sm:grid-cols-4 sm:gap-3">
+            {/* 4 Circular Trust Badges */}
+            <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4 sm:gap-3.5">
               {[
                 {
                   icon: Star,
                   label: 'Verified companies',
-                  ring: 'bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-[0_0_24px_-2px_rgba(168,85,247,0.75)]',
+                  ring: 'border border-violet-400/50 bg-violet-500/20 text-violet-200',
                 },
                 {
                   icon: ShieldCheck,
                   label: 'Safe & transparent',
-                  ring: 'border border-indigo-400/70 bg-indigo-500/20 text-indigo-300 shadow-[0_0_20px_-4px_rgba(99,102,241,0.55)]',
+                  ring: 'border border-indigo-400/50 bg-indigo-500/15 text-indigo-300',
                 },
                 {
                   icon: Users,
                   label: 'Opportunities for everyone',
-                  ring: 'border border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-300 shadow-[0_0_20px_-4px_rgba(217,70,239,0.55)]',
+                  ring: 'border border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-300',
                 },
                 {
                   icon: Zap,
                   label: 'Faster applications',
-                  ring: 'border border-sky-400/70 bg-sky-500/20 text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.6)]',
+                  ring: 'border border-sky-400/50 bg-sky-500/15 text-sky-300',
                 },
               ].map(({ icon: Icon, label, ring }) => (
                 <div key={label} className="flex items-center gap-2.5">
@@ -467,19 +467,19 @@ export function HomePage({
         </form>
 
         {/* ARCHED BOTTOM VALUE BAR */}
-        <div className="mt-7 rounded-t-[2.25rem] border border-b-0 border-violet-500/30 bg-[#090b1b]/95 px-6 py-6 shadow-[0_-12px_40px_-20px_rgba(124,58,237,0.45)] sm:px-8">
+        <div className="mt-7 rounded-t-3xl border border-b-0 border-violet-500/25 bg-[#090b1b]/95 px-6 py-6 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button
                 type="button"
                 onClick={() => onNavigate('jobs')}
-                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90"
+                className="flex items-center gap-3.5 text-left transition-colors hover:text-white"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-sky-400/80 bg-sky-500/15 text-sky-400 shadow-[0_0_24px_-2px_rgba(56,189,248,0.65)]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/15 text-sky-400">
                   <Zap className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-sm font-bold text-white">Real opportunities</h2>
+                  <h2 className="font-display text-sm font-semibold text-white">Real opportunities</h2>
                   <p className="text-xs text-slate-300">
                     {activeRoles.length} verified jobs &amp; internships live.
                   </p>
@@ -489,13 +489,13 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('career-tools')}
-                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90 md:pl-6"
+                className="flex items-center gap-3.5 text-left transition-colors hover:text-white md:pl-6"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-emerald-400/80 bg-emerald-500/15 text-emerald-400 shadow-[0_0_24px_-2px_rgba(52,211,153,0.65)]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/15 text-emerald-400">
                   <Target className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-sm font-bold text-white">Personalized for you</h2>
+                  <h2 className="font-display text-sm font-semibold text-white">Personalized for you</h2>
                   <p className="text-xs text-slate-300">
                     Get matched based on your skills and goals.
                   </p>
@@ -505,13 +505,13 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('companies')}
-                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90 md:pl-6"
+                className="flex items-center gap-3.5 text-left transition-colors hover:text-white md:pl-6"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-pink-400/80 bg-pink-500/15 text-pink-400 shadow-[0_0_24px_-2px_rgba(236,72,153,0.65)]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-pink-400/60 bg-pink-500/15 text-pink-400">
                   <Heart className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-sm font-bold text-white">Make an impact</h2>
+                  <h2 className="font-display text-sm font-semibold text-white">Make an impact</h2>
                   <p className="text-xs text-slate-300">
                     Work with {trustedCompanies.length} verified teams &amp; grow fast.
                   </p>
@@ -536,7 +536,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
   return (
     <article
       onClick={() => onOpen(job)}
-      className="card-interactive flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 hover:border-[var(--accent)]"
+      className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 hover:border-[var(--accent)]"
     >
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-2">
@@ -596,7 +596,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
               onToggleSave(job.job_id);
             }}
             aria-label="Save opportunity"
-            className={`rounded-xl border p-2.5 transition-colors ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
               isSaved
                 ? 'border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
                 : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -610,7 +610,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
               e.stopPropagation();
               onOpen(job);
             }}
-            className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+            className="inline-flex h-9 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
           >
             Details
           </button>
@@ -624,7 +624,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
                 e.stopPropagation();
                 onApply(job);
               }}
-              className="btn-accent btn-press flex-1 rounded-xl py-2 text-xs font-bold disabled:opacity-50"
+              className="btn-accent btn-press inline-flex h-9 flex-1 items-center justify-center rounded-xl text-xs font-bold disabled:opacity-50"
             >
               {job.expired ? 'Expired' : 'Apply Now'}
             </button>
@@ -1029,7 +1029,7 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
               key={c.company_id}
               type="button"
               onClick={() => onOpenCompany(c.company_id)}
-              className="card-interactive flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
+              className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
@@ -1315,7 +1315,7 @@ export function OpportunityDetailsPage({
         </div>
 
         {/* Right: Eligibility, Skill Gap, Company Info & Apply */}
-        <aside className="space-y-5">
+        <aside className="space-y-5 lg:sticky lg:top-24">
           <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
             {job.evaluation ? (
               <>
@@ -1526,14 +1526,14 @@ export function CareerToolsPage({ onNavigate, session }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {features.map(({ icon: Icon, title, desc, target }) => (
           <div
             key={title}
-            className="flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
+            className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 hover:border-[var(--accent)]"
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]">
                 <Icon className="h-5 w-5" />
               </div>
               <h2 className="mt-4 font-display text-base font-bold text-[var(--text-main)]">{title}</h2>

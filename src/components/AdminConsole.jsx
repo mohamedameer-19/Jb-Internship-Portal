@@ -121,8 +121,8 @@ export default function AdminConsole({
               { label: 'Pending Verifications', val: metrics.pending, accent: true },
               { label: 'Expired Unarchived', val: metrics.expiredUnarchived, danger: true },
             ].map((k) => (
-              <div key={k.label} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                <p className="text-xs text-[var(--text-secondary)]">{k.label}</p>
+              <div key={k.label} className="h-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
+                <p className="text-xs font-medium text-[var(--text-secondary)]">{k.label}</p>
                 <p
                   className={`font-mono-num mt-1 font-display text-2xl font-extrabold ${
                     k.accent
@@ -142,7 +142,7 @@ export default function AdminConsole({
             <button
               type="button"
               onClick={() => setActiveTab('verify-companies')}
-              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+              className="card-interactive h-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
             >
               <p className="text-xs font-bold uppercase text-[var(--accent-text)]">Action Needed</p>
               <p className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">
