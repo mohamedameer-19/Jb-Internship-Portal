@@ -139,13 +139,6 @@ export function HomePage({
     });
   };
 
-  const heroCardTop = featured[0] || latestJobs[0] || activeRoles[0];
-  const heroCardMid =
-    latestInternships.find((i) => i.job_id !== heroCardTop?.job_id) ||
-    activeRoles.find((r) => r.job_id !== heroCardTop?.job_id) ||
-    latestInternships[0] ||
-    heroCardTop;
-
   return (
     <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
@@ -283,79 +276,13 @@ export function HomePage({
             </div>
 
             {/* Handwritten Callout Script */}
-            <div className="font-script pointer-events-none absolute bottom-14 left-4 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-20 sm:left-20 sm:text-3xl">
+            <div className="font-script pointer-events-none absolute bottom-14 left-4 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-20 sm:left-10 sm:text-3xl">
               Your Next Step
               <br />
               Starts Here ↗
             </div>
 
-            {/* Floating Card 1: Top Pick */}
-            {heroCardTop && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardTop)}
-                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[235px] -rotate-3 rounded-2xl p-3.5 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[260px]"
-              >
-                <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
-                  <Star className="h-2.5 w-2.5" /> Top Pick
-                </span>
-                <div className="flex items-center gap-2.5">
-                  <CompanyLogo company={heroCardTop.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white sm:text-sm">
-                      {heroCardTop.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
-                      {heroCardTop.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2.5 flex items-center gap-3 text-[11px] text-slate-300">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-slate-300" /> {heroCardTop.work_mode}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Briefcase className="h-3 w-3 text-slate-300" /> {heroCardTop.duration}
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {/* Floating Card 2: Internship New */}
-            {heroCardMid && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardMid)}
-                className="glass-panel card-interactive absolute top-32 left-2 z-20 hidden w-[235px] rounded-2xl p-3 text-left sm:block"
-              >
-                <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
-                  New
-                </span>
-                <div className="flex items-center gap-2.5">
-                  <CompanyLogo company={heroCardMid.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white">
-                      {heroCardMid.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
-                      {heroCardMid.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3" /> {heroCardMid.work_mode}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Briefcase className="h-3 w-3" /> Internship
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {/* Floating Card 4: Grow your career CTA */}
+            {/* Grow your career CTA */}
             <button
               type="button"
               onClick={() => onNavigate('career-tools')}
