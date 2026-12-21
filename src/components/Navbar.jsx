@@ -97,7 +97,7 @@ export default function Navbar({
             </nav>
           </div>
 
-          {/* Right Actions: For Employers, Sign in, Create profile */}
+          {/* Right Actions: Search, Login, Sign Up / Portal */}
           <div className="flex items-center gap-3">
             {currentPage !== 'home' && (
               <button
@@ -137,13 +137,6 @@ export default function Navbar({
               </div>
             ) : (
               <div className="hidden items-center gap-3.5 sm:flex">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('login')}
-                  className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-[13px]"
-                >
-                  For Employers
-                </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
