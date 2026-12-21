@@ -146,10 +146,10 @@ export function HomePage({
   return (
     <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
-      <section className="panel-enter relative overflow-hidden pt-2 sm:pt-4">
-        <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_1fr] lg:items-end">
+      <section className="panel-enter relative overflow-hidden">
+        <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Neon Trust Badges */}
-          <div className="relative z-20 space-y-6 pb-4 lg:pb-12">
+          <div className="relative z-20 flex flex-col justify-center space-y-6 py-4 lg:py-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
@@ -251,7 +251,7 @@ export function HomePage({
           </div>
 
           {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative mx-auto flex min-h-[370px] w-full max-w-[560px] items-end justify-end sm:min-h-[430px]">
+          <div className="relative flex min-h-[380px] w-full items-end justify-end sm:min-h-[450px]">
             {/* Paper airplane + dashed trail top-right */}
             <svg
               viewBox="0 0 110 85"
@@ -270,18 +270,18 @@ export function HomePage({
             </svg>
 
             {/* Portrait Image blended seamlessly behind search dock */}
-            <div className="relative h-[360px] w-[90%] overflow-hidden rounded-t-3xl sm:h-[430px]">
+            <div className="relative h-[380px] w-full overflow-hidden rounded-t-3xl sm:h-[450px]">
               <img
                 src="/images/hero-midnight.jpg"
                 alt="Thiran X candidate looking toward verified opportunities"
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full object-cover object-[72%_top]"
               />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.4) 30%, rgba(7,8,18,0) 60%), linear-gradient(0deg, #070812 0%, rgba(7,8,18,0.18) 28%, rgba(7,8,18,0) 58%)',
+                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.28) 20%, rgba(7,8,18,0) 48%), linear-gradient(0deg, #070812 0%, rgba(7,8,18,0.12) 20%, rgba(7,8,18,0) 45%)',
                 }}
               />
             </div>
