@@ -143,7 +143,7 @@ export default function AdminConsole({
             <button
               type="button"
               onClick={() => setActiveTab('verify-companies')}
-              className="neon-card card-interactive h-full rounded-2xl p-6 text-left hover:border-[#00BFFF]"
+              className="neon-card card-interactive h-full rounded-2xl p-6 text-left"
             >
               <p className="text-xs font-bold uppercase text-[var(--accent-text)]">Action Needed</p>
               <p className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">

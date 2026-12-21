@@ -619,7 +619,7 @@ export function HomePage({
                     key={cat.category_id}
                     type="button"
                     onClick={() => onLaunchSearch({ query: '', location: '', category: cat.name })}
-                    className="btn-press inline-flex items-center gap-2 rounded-full border border-[#812BFF]/35 bg-[#101027]/90 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#E02BFF] hover:bg-[#812BFF]/25"
+                    className="neon-pill btn-press inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white"
                   >
                     <span>{cat.name}</span>
                     <span className="font-mono-num rounded-full bg-[#1677FF]/25 px-2 py-0.5 text-[10px] font-bold text-[#93C5FD]">
@@ -637,7 +637,7 @@ export function HomePage({
       {featured[0] && (
         <section
           onClick={() => onOpenOpportunity(featured[0])}
-          className="glass-panel card-interactive relative grid cursor-pointer grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center hover:border-[#E02BFF]/60"
+          className="glass-panel card-interactive relative grid cursor-pointer grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center"
         >
           <div
             aria-hidden="true"
@@ -2093,7 +2093,7 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
                   key={comp.company_id}
                   type="button"
                   onClick={() => onOpenCompany(comp.company_id)}
-                  className="neon-card card-interactive flex h-full flex-col justify-between rounded-3xl p-6 text-left hover:border-[#00BFFF]/60"
+                  className="neon-card card-interactive flex h-full flex-col justify-between rounded-3xl p-6 text-left"
                 >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-3">

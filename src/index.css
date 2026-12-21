@@ -112,161 +112,138 @@
     color: transparent;
   }
 
-  .glass-panel:where(:not(.absolute):not(.sticky):not(.fixed)),
-  .glow-search-dock:where(:not(.absolute):not(.sticky):not(.fixed)),
-  .neon-field:where(:not(.absolute):not(.sticky):not(.fixed)),
-  .neon-pill:where(:not(.absolute):not(.sticky):not(.fixed)),
-  .btn-secondary:where(:not(.absolute):not(.sticky):not(.fixed)),
-  .neon-card:where(:not(.absolute):not(.sticky):not(.fixed)) {
-    position: relative;
-  }
-
-  .glass-panel {
-    background: linear-gradient(155deg, rgba(23, 21, 46, 0.86) 0%, rgba(16, 16, 39, 0.9) 100%);
-    box-shadow:
-      0 14px 34px -16px rgba(4, 6, 18, 0.9),
-      0 0 24px -10px rgba(129, 43, 255, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .glass-panel::before,
-  .glow-search-dock::before,
-  .neon-field::before,
-  .neon-pill::before,
-  .btn-secondary::before,
-  .neon-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-  }
-
-  .glass-panel::before {
-    background: linear-gradient(135deg, rgba(0, 191, 255, 0.6) 0%, rgba(129, 43, 255, 0.68) 52%, rgba(224, 43, 255, 0.58) 100%);
-  }
-
-  .glow-search-dock {
-    background: linear-gradient(180deg, rgba(16, 16, 39, 0.94) 0%, rgba(10, 10, 28, 0.96) 100%);
-    box-shadow:
-      0 0 42px -8px rgba(129, 43, 255, 0.72),
-      0 0 24px -6px rgba(0, 191, 255, 0.48),
-      0 20px 44px -18px rgba(4, 6, 18, 0.95),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-
-  .glow-search-dock::before {
-    padding: 1.5px;
-    background: linear-gradient(135deg, #00bfff 0%, #1677ff 28%, #812bff 65%, #e02bff 100%);
-  }
-
-  .neon-field {
-    background: rgba(11, 12, 32, 0.88);
-    transition: box-shadow 180ms ease, background-color 180ms ease;
-  }
-
-  .neon-field::before {
-    background: linear-gradient(135deg, rgba(0, 191, 255, 0.48) 0%, rgba(129, 43, 255, 0.55) 55%, rgba(224, 43, 255, 0.44) 100%);
-  }
-
-  .neon-field:focus-within {
-    background: rgba(15, 16, 40, 0.95);
-    box-shadow: 0 0 18px -6px rgba(0, 191, 255, 0.58);
-  }
-
-  .neon-field:focus-within::before {
-    padding: 1.5px;
-    background: linear-gradient(135deg, #00bfff 0%, #812bff 55%, #e02bff 100%);
-  }
-
-  .neon-pill {
-    background: rgba(14, 14, 36, 0.82);
-    box-shadow: 0 0 16px -6px rgba(129, 43, 255, 0.48);
-    transition: background-color 160ms ease, box-shadow 160ms ease;
-  }
-
-  .neon-pill::before {
-    background: linear-gradient(135deg, rgba(0, 191, 255, 0.62) 0%, rgba(129, 43, 255, 0.7) 52%, rgba(224, 43, 255, 0.62) 100%);
-  }
-
-  .neon-pill:hover {
-    background: rgba(23, 21, 46, 0.92);
-    box-shadow: 0 0 20px -4px rgba(0, 191, 255, 0.52);
-  }
-
   .font-mono-num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Primary accent button with neon gradient elevation */
-.btn-accent {
-  background: var(--accent-gradient);
-  color: var(--accent-ink);
-  border: 1px solid rgba(224, 43, 255, 0.5);
-  box-shadow: 0 6px 22px -6px rgba(129, 43, 255, 0.6), 0 0 14px -4px rgba(22, 119, 255, 0.4);
-  transition: transform 150ms var(--ease-out-expo), filter 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
-}
+/* Neon dark glass containers & pill borders (opaque padding-box + gradient border-box) */
+@layer components {
+  .glass-panel {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(155deg, #16142c 0%, #0f1024 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.72) 0%, rgba(22, 119, 255, 0.68) 28%, rgba(129, 43, 255, 0.84) 66%, rgba(224, 43, 255, 0.74) 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      0 14px 34px -16px rgba(4, 6, 18, 0.92),
+      0 0 24px -10px rgba(129, 43, 255, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
 
-.btn-accent:hover:not(:disabled) {
-  background: var(--accent-gradient-hover);
-  box-shadow: 0 8px 26px -4px rgba(224, 43, 255, 0.64), 0 0 18px -4px rgba(0, 191, 255, 0.48);
-}
+  .glass-panel.card-interactive:hover {
+    background-image:
+      linear-gradient(155deg, #191734 0%, #11122a 100%),
+      linear-gradient(135deg, #00bfff 0%, #1677ff 28%, #812bff 66%, #e02bff 100%);
+  }
 
-.btn-accent:active:not(:disabled) {
-  transform: scale(0.97);
-}
+  .glow-search-dock {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(180deg, #11122b 0%, #0a0b1e 100%),
+      linear-gradient(135deg, #00bfff 0%, #1677ff 28%, #812bff 65%, #e02bff 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      0 0 42px -8px rgba(129, 43, 255, 0.75),
+      0 0 24px -6px rgba(0, 191, 255, 0.52),
+      0 20px 44px -18px rgba(4, 6, 18, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
 
-/* Secondary neon dark translucent button */
-.btn-secondary {
-  background: rgba(16, 16, 39, 0.8);
-  color: #ffffff;
-  transition: transform 150ms var(--ease-out-expo), box-shadow 150ms ease, background-color 150ms ease;
-}
+  .neon-field {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(180deg, #0c0d22 0%, #090a1b 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.58) 0%, rgba(129, 43, 255, 0.68) 55%, rgba(224, 43, 255, 0.54) 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    transition: box-shadow 180ms ease, background-image 180ms ease;
+  }
 
-.btn-secondary::before {
-  background: linear-gradient(135deg, rgba(0, 191, 255, 0.58) 0%, rgba(129, 43, 255, 0.64) 52%, rgba(224, 43, 255, 0.55) 100%);
-}
+  .neon-field:focus-within {
+    background-image:
+      linear-gradient(180deg, #11132e 0%, #0d0e24 100%),
+      linear-gradient(135deg, #00bfff 0%, #812bff 55%, #e02bff 100%);
+    box-shadow: 0 0 20px -5px rgba(0, 191, 255, 0.65);
+  }
 
-.btn-secondary:hover:not(:disabled) {
-  background: rgba(23, 21, 46, 0.94);
-  box-shadow: 0 0 18px -4px rgba(0, 191, 255, 0.48), 0 0 12px -4px rgba(129, 43, 255, 0.42);
-}
+  .neon-pill {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(180deg, #0f1026 0%, #0b0c1e 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.75) 0%, rgba(22, 119, 255, 0.72) 30%, rgba(129, 43, 255, 0.88) 68%, rgba(224, 43, 255, 0.78) 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 16px -6px rgba(129, 43, 255, 0.52);
+    transition: box-shadow 160ms ease, transform 150ms var(--ease-out-expo), background-image 160ms ease;
+  }
 
-.btn-secondary:hover:not(:disabled)::before {
-  background: linear-gradient(135deg, #00bfff 0%, #812bff 52%, #e02bff 100%);
-}
+  .neon-pill:hover {
+    background-image:
+      linear-gradient(180deg, #171636 0%, #11122b 100%),
+      linear-gradient(135deg, #00bfff 0%, #1677ff 30%, #812bff 68%, #e02bff 100%);
+    box-shadow: 0 0 22px -4px rgba(0, 191, 255, 0.65), 0 0 14px -4px rgba(224, 43, 255, 0.48);
+  }
 
-/* Neon surface glass card utility */
-.neon-card {
-  background: linear-gradient(155deg, rgba(23, 21, 46, 0.88) 0%, rgba(16, 16, 39, 0.92) 100%);
-  box-shadow:
-    0 10px 26px -14px rgba(4, 6, 18, 0.9),
-    0 0 18px -10px rgba(129, 43, 255, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
+  /* Primary accent button with neon gradient elevation */
+  .btn-accent {
+    background: var(--accent-gradient);
+    color: var(--accent-ink);
+    border: 1px solid rgba(224, 43, 255, 0.55);
+    box-shadow: 0 6px 22px -6px rgba(129, 43, 255, 0.62), 0 0 14px -4px rgba(0, 191, 255, 0.42);
+    transition: transform 150ms var(--ease-out-expo), filter 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+  }
 
-.neon-card::before {
-  background: linear-gradient(135deg, rgba(0, 191, 255, 0.45) 0%, rgba(129, 43, 255, 0.52) 52%, rgba(224, 43, 255, 0.42) 100%);
-}
+  .btn-accent:hover:not(:disabled) {
+    background: var(--accent-gradient-hover);
+    box-shadow: 0 8px 26px -4px rgba(224, 43, 255, 0.66), 0 0 18px -4px rgba(0, 191, 255, 0.52);
+  }
 
-.neon-card:hover {
-  background: linear-gradient(155deg, rgba(27, 25, 56, 0.94) 0%, rgba(18, 18, 44, 0.96) 100%);
-}
+  .btn-accent:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 
-.neon-card:hover::before {
-  padding: 1.5px;
-  background: linear-gradient(135deg, rgba(0, 191, 255, 0.78) 0%, rgba(129, 43, 255, 0.84) 52%, rgba(224, 43, 255, 0.72) 100%);
+  /* Secondary neon dark button */
+  .btn-secondary {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(180deg, #11122c 0%, #0c0d22 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.68) 0%, rgba(129, 43, 255, 0.78) 52%, rgba(224, 43, 255, 0.68) 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    color: #ffffff;
+    transition: transform 150ms var(--ease-out-expo), box-shadow 150ms ease, background-image 150ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-image:
+      linear-gradient(180deg, #18163a 0%, #12122e 100%),
+      linear-gradient(135deg, #00bfff 0%, #812bff 52%, #e02bff 100%);
+    box-shadow: 0 0 20px -4px rgba(0, 191, 255, 0.55), 0 0 14px -4px rgba(129, 43, 255, 0.48);
+  }
+
+  /* Neon surface glass card utility */
+  .neon-card {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(155deg, #16142d 0%, #0f1024 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.6) 0%, rgba(22, 119, 255, 0.58) 28%, rgba(129, 43, 255, 0.72) 66%, rgba(224, 43, 255, 0.62) 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      0 10px 26px -14px rgba(4, 6, 18, 0.92),
+      0 0 18px -10px rgba(129, 43, 255, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .neon-card:hover {
+    background-image:
+      linear-gradient(155deg, #1a1836 0%, #12132c 100%),
+      linear-gradient(135deg, #00bfff 0%, #1677ff 28%, #812bff 66%, #e02bff 100%);
+  }
 }
 
 /* Tactile button response per design engineering craft */
@@ -439,9 +416,11 @@
   .card-interactive {
     transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
+  .card-interactive:where(:not(.neon-card):not(.glass-panel)):hover {
+    border-color: rgba(0, 191, 255, 0.52);
+  }
   .card-interactive:hover {
     transform: translateY(-2px);
-    border-color: rgba(0, 191, 255, 0.52);
     box-shadow: var(--card-hover-shadow);
   }
 }
