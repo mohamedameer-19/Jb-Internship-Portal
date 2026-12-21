@@ -157,16 +157,28 @@
       inset 0 0 30px -10px rgba(129, 43, 255, 0.42);
   }
 
+  .glass-panel.splash-card-frosted {
+    background-image:
+      radial-gradient(ellipse 85% 75% at 6% 0%, rgba(0, 191, 255, 0.14), transparent 58%),
+      radial-gradient(ellipse 85% 75% at 94% 100%, rgba(224, 43, 255, 0.13), transparent 58%),
+      linear-gradient(155deg, rgba(22, 20, 51, 0.72) 0%, rgba(11, 12, 32, 0.78) 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.78) 0%, rgba(22, 119, 255, 0.74) 28%, rgba(129, 43, 255, 0.88) 66%, rgba(224, 43, 255, 0.78) 100%);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
   /* Hero floating card accent variants matching reference screenshot */
   .hero-card-violet {
     border: 1.25px solid transparent;
     background-image:
-      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(129, 43, 255, 0.24), transparent 60%),
-      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(224, 43, 255, 0.2), transparent 60%),
-      linear-gradient(155deg, #18143a 0%, #0d0d26 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(129, 43, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(224, 43, 255, 0.18), transparent 60%),
+      linear-gradient(155deg, rgba(24, 20, 58, 0.84) 0%, rgba(13, 13, 38, 0.88) 100%),
       linear-gradient(135deg, #38bdf8 0%, #812bff 48%, #e02bff 100%);
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
       0 0 28px -6px rgba(129, 43, 255, 0.72),
@@ -178,12 +190,14 @@
   .hero-card-emerald {
     border: 1.25px solid transparent;
     background-image:
-      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(52, 211, 153, 0.2), transparent 60%),
-      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(0, 191, 255, 0.18), transparent 60%),
-      linear-gradient(155deg, #0f1d32 0%, #0a1225 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(52, 211, 153, 0.18), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(0, 191, 255, 0.16), transparent 60%),
+      linear-gradient(155deg, rgba(15, 29, 50, 0.84) 0%, rgba(10, 18, 37, 0.88) 100%),
       linear-gradient(135deg, #34d399 0%, #00bfff 50%, #1677ff 100%);
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
       0 0 26px -6px rgba(0, 191, 255, 0.58),
@@ -195,12 +209,14 @@
   .hero-card-cyan {
     border: 1.25px solid transparent;
     background-image:
-      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(0, 191, 255, 0.22), transparent 60%),
-      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(129, 43, 255, 0.2), transparent 60%),
-      linear-gradient(155deg, #11183b 0%, #0b0e26 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(0, 191, 255, 0.2), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(129, 43, 255, 0.18), transparent 60%),
+      linear-gradient(155deg, rgba(17, 24, 59, 0.84) 0%, rgba(11, 14, 38, 0.88) 100%),
       linear-gradient(135deg, #00bfff 0%, #1677ff 48%, #812bff 100%);
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
       0 0 26px -6px rgba(0, 191, 255, 0.62),
@@ -212,12 +228,14 @@
   .glow-search-dock {
     border: 1.5px solid transparent;
     background-image:
-      radial-gradient(ellipse 55% 90% at 8% 15%, rgba(0, 191, 255, 0.16), transparent 55%),
-      radial-gradient(ellipse 55% 90% at 92% 85%, rgba(224, 43, 255, 0.16), transparent 55%),
-      linear-gradient(180deg, #121332 0%, #090a1d 100%),
+      radial-gradient(ellipse 55% 90% at 8% 15%, rgba(0, 191, 255, 0.14), transparent 55%),
+      radial-gradient(ellipse 55% 90% at 92% 85%, rgba(224, 43, 255, 0.14), transparent 55%),
+      linear-gradient(180deg, rgba(18, 19, 50, 0.86) 0%, rgba(9, 10, 29, 0.9) 100%),
       linear-gradient(135deg, #00d4ff 0%, #1677ff 28%, #812bff 65%, #e02bff 100%);
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     box-shadow:
       0 0 46px -6px rgba(129, 43, 255, 0.78),
       0 0 26px -4px rgba(0, 191, 255, 0.55),

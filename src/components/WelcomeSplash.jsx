@@ -36,12 +36,14 @@ export default function WelcomeSplash({ onEnter }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Thiran X"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg-main)] px-6 text-[var(--text-main)] transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080817]/68 px-6 text-[var(--text-main)] backdrop-blur-xl transition-opacity duration-400 ${
         phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{
+        backdropFilter: 'blur(22px) saturate(140%)',
+        WebkitBackdropFilter: 'blur(22px) saturate(140%)',
         backgroundImage:
-          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(59, 130, 246, 0.2), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(168, 85, 247, 0.22), transparent 60%)',
+          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(59, 130, 246, 0.22), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(168, 85, 247, 0.24), transparent 60%)',
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
@@ -82,11 +84,15 @@ export default function WelcomeSplash({ onEnter }) {
             return (
               <div
                 key={card.id}
-                className={`${card.delayClass} glass-panel group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-300 ${
+                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-300 ${
                   isHighlighted
-                    ? '-translate-y-1.5 border-violet-400/60 shadow-[var(--card-hover-shadow)]'
-                    : 'hover:-translate-y-1 hover:border-violet-400/50'
+                    ? '-translate-y-1.5 shadow-[var(--card-hover-shadow)]'
+                    : 'hover:-translate-y-1'
                 }`}
+                style={{
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+                }}
               >
                 <div className={`flex h-12 w-12 items-center justify-center rounded-full border ${card.ring}`}>
                   <Icon className="h-6 w-6" />
@@ -114,7 +120,7 @@ export default function WelcomeSplash({ onEnter }) {
           <button
             type="button"
             onClick={handleEnterNow}
-            className={`btn-accent group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide text-white transition-all duration-300 ${
+            className={`btn-accent-rim btn-press group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide text-white transition-all duration-300 ${
               isHighlighted
                 ? 'scale-[1.02] ring-2 ring-violet-400/35'
                 : 'hover:scale-[1.01]'
