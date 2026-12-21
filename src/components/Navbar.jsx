@@ -49,7 +49,7 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-color)]/60 bg-[var(--bg-header)] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#812BFF]/40 bg-[var(--bg-header)] shadow-[0_1px_24px_-6px_rgba(0,191,255,0.28)] backdrop-blur-md">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-[72px] items-center justify-between gap-6">
           <div className="flex items-center gap-8 lg:gap-10">
@@ -196,7 +196,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
-                  className="btn-accent btn-press inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E02BFF]/55 px-5 text-xs font-semibold text-white shadow-[0_0_20px_-4px_rgba(129,43,255,0.65)] xl:text-[13px]"
+                  className="btn-accent-rim btn-press inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-xs font-semibold text-white xl:text-[13px]"
                 >
                   Create Profile <ArrowRight className="h-3.5 w-3.5" />
                 </button>

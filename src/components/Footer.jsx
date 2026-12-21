@@ -3,7 +3,7 @@ import { ArrowUpRight, Github, Globe, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer({ onNavigate, companiesCount, activeRolesCount }) {
   return (
-    <footer className="mt-12 border-t border-[var(--border-color)] bg-[#101027]/95">
+    <footer className="mt-12 border-t border-[#812BFF]/45 bg-[#0e0e24]/95 shadow-[0_-14px_40px_-20px_rgba(129,43,255,0.42)]">
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}

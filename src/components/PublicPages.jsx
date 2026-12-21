@@ -301,7 +301,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardTop)}
-                className="glass-panel hero-float-a card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
+                className="glass-panel hero-card-violet hero-float-a card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
               >
                 <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#812BFF] to-[#E02BFF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   <Star className="h-2.5 w-2.5" /> Top Pick
@@ -334,7 +334,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardMid)}
-                className="glass-panel hero-float-b card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
+                className="glass-panel hero-card-emerald hero-float-b card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
               >
                 <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
                   New
@@ -367,7 +367,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardRight)}
-                className="glass-panel hero-float-a card-interactive absolute top-20 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
+                className="glass-panel hero-card-cyan hero-float-a card-interactive absolute top-20 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
               >
                 <span className="absolute -top-2.5 right-3 rounded-full bg-[#1677FF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   Trending
@@ -396,16 +396,16 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onNavigate('career-tools')}
-              className="btn-accent btn-press absolute right-2 bottom-12 z-20 flex -rotate-2 items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white transition-transform hover:rotate-0"
+              className="glass-panel hero-card-violet card-interactive btn-press absolute right-2 bottom-12 z-20 flex -rotate-2 items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white transition-transform hover:rotate-0"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#812BFF] to-[#E02BFF] shadow-[0_0_14px_rgba(224,43,255,0.6)]">
                 <TrendingUp className="h-4 w-4 text-white" />
               </div>
               <div className="leading-tight">
                 <span className="block">Grow your</span>
                 <span className="block">career</span>
               </div>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-violet-200" />
             </button>
           </div>
         </div>
@@ -464,7 +464,7 @@ export function HomePage({
 
             <button
               type="submit"
-              className="btn-accent btn-press inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-extrabold text-white"
+              className="btn-accent-rim btn-press inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-extrabold text-white"
             >
               Search opportunities <ArrowRight className="h-4 w-4" />
             </button>
@@ -486,7 +486,7 @@ export function HomePage({
         </form>
 
         {/* ARCHED BOTTOM VALUE BAR */}
-        <div className="glass-panel mt-7 rounded-t-[36px] rounded-b-none border-b-0 px-6 py-6 sm:px-8">
+        <div className="hero-horizon-bar mt-7 px-6 py-6 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button
@@ -1228,7 +1228,7 @@ function CompactRowCard({ job, onOpen, onApply }) {
   return (
     <div
       onClick={() => onOpen(job)}
-      className="card-interactive flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent)]"
+      className="neon-card card-interactive flex cursor-pointer items-center justify-between gap-3 rounded-2xl p-4"
     >
       <div className="flex min-w-0 items-center gap-3">
         <CompanyLogo company={job.company} />
