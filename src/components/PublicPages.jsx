@@ -147,9 +147,13 @@ export function HomePage({
     <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
       <section className="panel-enter relative overflow-hidden">
-        <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr] lg:items-stretch lg:gap-0">
-          {/* Left Typography + 4 Neon Trust Badges */}
-          <div className="relative z-20 flex flex-col justify-center space-y-6 py-4 lg:py-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 left-1/3 h-[340px] w-[540px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-violet-600/20 to-fuchsia-600/15 blur-3xl"
+        />
+        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[1.06fr_1fr] lg:items-end lg:gap-0">
+          {/* Left Typography + 4 Glowing Trust Rings */}
+          <div className="relative z-20 flex flex-col justify-center space-y-6 pt-2 pb-4 lg:pt-4 lg:pb-12">
             <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
@@ -196,46 +200,30 @@ export function HomePage({
               <p className="max-w-[46ch] text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Discover trusted jobs and internships from real companies — matched to your skills, goals and location.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('jobs')}
-                  className="btn-accent btn-press inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-bold text-white"
-                >
-                  <Briefcase className="h-3.5 w-3.5" /> Browse Jobs
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('internships')}
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/90 px-6 text-xs font-semibold text-white transition-colors hover:border-[var(--accent)]"
-                >
-                  <GraduationCap className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Explore Internships
-                </button>
-              </div>
             </div>
 
-            {/* 4 Circular Trust Badges */}
+            {/* 4 Glowing Circular Trust Rings */}
             <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4 sm:gap-3.5">
               {[
                 {
                   icon: Star,
                   label: 'Verified companies',
-                  ring: 'border border-violet-400/50 bg-violet-500/20 text-violet-200',
+                  ring: 'border border-violet-400/70 bg-violet-500/20 text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.45)]',
                 },
                 {
                   icon: ShieldCheck,
                   label: 'Safe & transparent',
-                  ring: 'border border-indigo-400/50 bg-indigo-500/15 text-indigo-300',
+                  ring: 'border border-indigo-400/70 bg-indigo-500/15 text-indigo-300 shadow-[0_0_18px_rgba(99,102,241,0.4)]',
                 },
                 {
                   icon: Users,
                   label: 'Opportunities for everyone',
-                  ring: 'border border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-300',
+                  ring: 'border border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-300 shadow-[0_0_18px_rgba(232,121,249,0.4)]',
                 },
                 {
                   icon: Zap,
                   label: 'Faster applications',
-                  ring: 'border border-sky-400/50 bg-sky-500/15 text-sky-300',
+                  ring: 'border border-sky-400/70 bg-sky-500/15 text-sky-300 shadow-[0_0_18px_rgba(56,189,248,0.45)]',
                 },
               ].map(({ icon: Icon, label, ring }) => (
                 <div key={label} className="flex items-center gap-2.5">
@@ -251,7 +239,12 @@ export function HomePage({
           </div>
 
           {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative flex min-h-[380px] w-full items-end justify-end sm:min-h-[450px]">
+          <div className="relative flex min-h-[380px] w-full items-end justify-end sm:min-h-[455px]">
+            {/* Ambient Electric Blue & Violet Aura Behind Portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 right-6 h-[340px] w-[360px] rounded-full bg-gradient-to-tr from-blue-600/25 via-violet-600/30 to-fuchsia-500/20 blur-3xl"
+            />
             {/* Paper airplane + dashed trail top-right */}
             <svg
               viewBox="0 0 110 85"
@@ -269,20 +262,20 @@ export function HomePage({
               <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#EC4899" />
             </svg>
 
-            {/* Portrait Image blended seamlessly behind search dock */}
-            <div className="relative h-[380px] w-full overflow-hidden rounded-t-3xl sm:h-[450px]">
+            {/* Portrait Image blended seamlessly with radial edge mask (zero rectangular gaps) */}
+            <div
+              className="relative h-[380px] w-full overflow-hidden sm:h-[455px]"
+              style={{
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 84% 92% at 62% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(ellipse 84% 92% at 62% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
+              }}
+            >
               <img
                 src="/images/hero-midnight.jpg"
                 alt="Thiran X candidate looking toward verified opportunities"
-                className="h-full w-full object-cover object-[72%_top]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.28) 20%, rgba(7,8,18,0) 48%), linear-gradient(0deg, #070812 0%, rgba(7,8,18,0.12) 20%, rgba(7,8,18,0) 45%)',
-                }}
+                className="h-full w-full object-cover object-[74%_top]"
               />
             </div>
 
@@ -483,7 +476,7 @@ export function HomePage({
         </form>
 
         {/* ARCHED BOTTOM VALUE BAR */}
-        <div className="mt-7 rounded-t-3xl border border-b-0 border-violet-500/25 bg-[#090b1b]/95 px-6 py-6 sm:px-8">
+        <div className="mt-7 rounded-t-[36px] border border-b-0 border-violet-400/35 bg-[#080a1c]/95 px-6 py-6 shadow-[0_-12px_32px_-16px_rgba(139,92,246,0.38)] sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button
@@ -491,13 +484,13 @@ export function HomePage({
                 onClick={() => onNavigate('jobs')}
                 className="flex items-center gap-3.5 text-left transition-colors hover:text-white"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/15 text-sky-400">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sky-400/75 bg-sky-500/15 text-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.4)]">
                   <Zap className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="font-display text-sm font-semibold text-white">Real opportunities</h2>
                   <p className="text-xs text-slate-300">
-                    {activeRoles.length} verified jobs &amp; internships live.
+                    Jobs and internships updated daily ({activeRoles.length} live).
                   </p>
                 </div>
               </button>
@@ -507,7 +500,7 @@ export function HomePage({
                 onClick={() => onNavigate('career-tools')}
                 className="flex items-center gap-3.5 text-left transition-colors hover:text-white md:pl-6"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/15 text-emerald-400">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-400/75 bg-emerald-500/15 text-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.4)]">
                   <Target className="h-5 w-5" />
                 </div>
                 <div>
@@ -523,22 +516,22 @@ export function HomePage({
                 onClick={() => onNavigate('companies')}
                 className="flex items-center gap-3.5 text-left transition-colors hover:text-white md:pl-6"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-pink-400/60 bg-pink-500/15 text-pink-400">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-pink-400/75 bg-pink-500/15 text-pink-400 shadow-[0_0_16px_rgba(244,114,182,0.4)]">
                   <Heart className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="font-display text-sm font-semibold text-white">Make an impact</h2>
                   <p className="text-xs text-slate-300">
-                    Work with {trustedCompanies.length} verified teams &amp; grow fast.
+                    Work with amazing verified teams and build a better future.
                   </p>
                 </div>
               </button>
             </div>
 
             <div className="font-script hidden shrink-0 -rotate-6 text-right text-2xl font-bold leading-none text-violet-200 lg:block">
-              Your Success
+              A brighter
               <br />
-              Starts Here
+              tomorrow together
             </div>
           </div>
         </div>
@@ -2480,7 +2473,7 @@ export function AboutUsPage({ onNavigate }) {
             'Zero registration-fee or deposit-seeking scams',
             'Automatic deadline closure on expired roles',
             'Explicit stipend vs unpaid internship labeling',
-            'Real-time 6-stage candidate status visibility',
+            'Real-time 5-stage candidate status visibility',
           ].map((item) => (
             <div key={item} className="flex items-start gap-2.5 text-xs text-slate-200">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
@@ -2542,7 +2535,7 @@ export function AboutUsPage({ onNavigate }) {
             { step: '01', title: 'Build Profile', desc: 'Add CGPA, graduation batch, city, and core technical skills.' },
             { step: '02', title: 'Verify Match', desc: 'See 0–100% skill compatibility & instant eligibility status.' },
             { step: '03', title: 'Apply Safely', desc: 'Apply only to verified, active, deadline-checked roles.' },
-            { step: '04', title: 'Track Live', desc: 'Follow updates from Applied through Interview and Selected.' },
+            { step: '04', title: 'Track Live', desc: 'Follow updates from Applied through Interview and Offer.' },
           ].map((s) => (
             <div
               key={s.step}
@@ -2595,8 +2588,8 @@ export function CareerToolsPage({ onNavigate, session }) {
     {
       icon: TrendingUp,
       title: '4. Real-Time Application Tracker',
-      tag: '6 Live Stages',
-      desc: 'Follow every application across Applied, Under Review, Shortlisted, Interview, Selected, and Rejected.',
+      tag: '5 Live Stages',
+      desc: 'Follow every application across Applied, Shortlisted, Interview, Offer, and Rejected.',
       target: session?.role === 'student' ? 'student-portal' : 'login',
       span: 'md:col-span-2',
       ring: 'border-violet-400/50 bg-violet-500/15 text-violet-300',

@@ -130,19 +130,27 @@ export default function AuthViews({
 
   return (
     <div className="mx-auto max-w-5xl py-6">
-      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div className="glass-panel grid grid-cols-1 gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         {/* Left Brand Context */}
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+          <div className="status-accent inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider">
             <ShieldCheck className="h-3.5 w-3.5" /> Role-Based Portal Access
           </div>
           <div className="space-y-2">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
-              {mode === 'login'
-                ? 'Welcome Back to Thiran X'
-                : mode === 'signup'
-                  ? 'Create Your Thiran X Account'
-                  : 'Reset Account Password'}
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {mode === 'login' ? (
+                <>
+                  Welcome Back to <span className="text-gradient-brand">Thiran X</span>
+                </>
+              ) : mode === 'signup' ? (
+                <>
+                  Join <span className="text-gradient-brand">Thiran X</span>
+                </>
+              ) : (
+                <>
+                  Reset <span className="text-gradient-brand">Password</span>
+                </>
+              )}
             </h1>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {mode === 'login'

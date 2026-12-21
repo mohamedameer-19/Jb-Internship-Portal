@@ -141,7 +141,7 @@ export default function StudentDashboard({
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
           {/* Welcome Banner + Profile Completion */}
-          <section className="grid grid-cols-1 gap-5 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+          <section className="glass-panel grid grid-cols-1 gap-5 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
             <div className="space-y-2">
               <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase">
                 <Sparkles className="h-3.5 w-3.5" /> Student Career Dashboard

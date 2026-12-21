@@ -245,7 +245,7 @@ export default function RecruiterWorkspace({
       {/* 1. DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="glass-panel flex flex-col justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
               <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)] sm:text-3xl">
                 Recruiter <span className="text-[var(--accent-text)]">Dashboard</span>

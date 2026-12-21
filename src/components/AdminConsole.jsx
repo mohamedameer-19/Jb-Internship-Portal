@@ -103,7 +103,7 @@ export default function AdminConsole({
       {/* 1. DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
-          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
+          <div className="glass-panel rounded-3xl p-6 sm:p-8">
             <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase">
               <ShieldCheck className="h-3.5 w-3.5" /> Platform Governance Overview
             </span>

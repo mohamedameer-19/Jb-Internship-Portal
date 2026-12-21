@@ -762,7 +762,11 @@ export default function App() {
         onQuickSearch={handleQuickSearch}
       />
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">
+      <main
+        className={`mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-10 ${
+          page === 'home' ? 'pt-2' : 'pt-6'
+        }`}
+      >
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
