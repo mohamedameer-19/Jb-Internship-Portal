@@ -100,7 +100,7 @@ export default function WelcomeSplash({ onEnter }) {
                     className={`h-1.5 w-16 rounded-full transition-colors duration-500 ${
                       isHighlighted
                         ? 'bg-gradient-to-r from-sky-400 via-violet-400 to-fuchsia-400'
-                        : 'bg-slate-700'
+                        : 'bg-[#812BFF]/20'
                     }`}
                   />
                 </div>

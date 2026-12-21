@@ -282,7 +282,7 @@ export default function RecruiterWorkspace({
                 val: applications.filter((a) => ['Offer', 'Selected'].includes(a.status)).length,
               },
             ].map((k) => (
-              <div key={k.label} className="h-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
+              <div key={k.label} className="neon-card card-interactive h-full rounded-2xl p-5">
                 <p className="text-xs font-medium text-[var(--text-secondary)]">{k.label}</p>
                 <p
                   className={`font-mono-num mt-1 font-display text-2xl font-extrabold ${
@@ -306,14 +306,14 @@ export default function RecruiterWorkspace({
             <button
               type="button"
               onClick={() => startPostForm(true)}
-              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-5 py-2.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+              className="btn-secondary rounded-xl px-5 py-2.5 text-xs font-semibold"
             >
               + Post an Internship
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('manage-applications')}
-              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-5 py-2.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+              className="btn-secondary rounded-xl px-5 py-2.5 text-xs font-semibold"
             >
               Review Applicants ({applications.length})
             </button>
@@ -834,10 +834,10 @@ export default function RecruiterWorkspace({
                           onClick={() =>
                             onUpdateApplicationStatus(app.application_id, stage, draftNote)
                           }
-                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                             app.status === stage
-                              ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                              : 'border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
+                              ? 'btn-accent text-white'
+                              : 'btn-secondary text-[var(--text-secondary)] hover:text-white'
                           }`}
                         >
                           {stage}
@@ -859,7 +859,7 @@ export default function RecruiterWorkspace({
             e.preventDefault();
             onUpdateCompany(recruiterCompany.company_id, companyForm);
           }}
-          className="max-w-3xl space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
+          className="glass-panel max-w-3xl space-y-4 rounded-3xl p-6"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
             <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
@@ -923,9 +923,9 @@ export default function RecruiterWorkspace({
       {/* 7. ANALYTICS */}
       {activeTab === 'analytics' && (
         <div className="space-y-5">
-          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+          <div className="glass-panel rounded-3xl p-6">
             <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-              Opportunity Performance Analytics
+              Opportunity Performance <span className="text-gradient-brand">Analytics</span>
             </h1>
             <p className="text-xs text-[var(--text-secondary)]">
               Applicant volume and interview conversion breakdown per listing.
@@ -939,15 +939,18 @@ export default function RecruiterWorkspace({
               ).length;
               const pct = jApps.length ? Math.round((advanced / jApps.length) * 100) : 0;
               return (
-                <div key={j.job_id} className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
+                <div key={j.job_id} className="neon-card rounded-2xl p-5">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-sm text-[var(--text-main)]">{j.title}</span>
-                    <span className="text-[var(--accent-text)]">
-                      {jApps.length} applicants · {advanced} shortlisted/selected ({pct}%)
+                    <span className="text-[#00BFFF]">
+                      {jApps.length} applicants · {advanced} shortlisted/offered ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-                    <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.max(8, pct)}%` }} />
+                  <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#101027]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${Math.max(8, pct)}%`, background: 'var(--accent-gradient)' }}
+                    />
                   </div>
                 </div>
               );

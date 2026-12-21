@@ -27,7 +27,7 @@ export default function PortalShell({
   return (
     <div className="flex min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-[var(--border-color)] bg-[#101027]/95 p-4 backdrop-blur-md lg:flex">
         <div className="space-y-5 overflow-y-auto">
           <div className="flex items-center justify-between px-2 pt-1">
             <button
@@ -59,7 +59,7 @@ export default function PortalShell({
             </button>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-3">
+          <div className="glass-panel rounded-2xl p-3">
             <p className="truncate font-display text-sm font-bold text-[var(--text-main)]">
               {userName}
             </p>
@@ -75,12 +75,12 @@ export default function PortalShell({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all ${
                     item.id === 'logout'
                       ? 'mt-2 text-red-400 hover:bg-red-500/10'
                       : isActive
-                        ? 'bg-[var(--accent)] font-bold text-[var(--accent-ink)] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-main)]'
+                        ? 'btn-accent font-bold text-white'
+                        : 'text-[var(--text-secondary)] hover:bg-[#17152e] hover:text-white'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -108,9 +108,9 @@ export default function PortalShell({
           <button
             type="button"
             onClick={onGoPublicHome}
-            className="flex w-full items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+            className="btn-secondary flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
           >
-            <Globe className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Public Website
+            <Globe className="h-3.5 w-3.5 text-[#00BFFF]" /> Public Website
           </button>
         </div>
       </aside>
@@ -180,8 +180,8 @@ export default function PortalShell({
                         onClick={() => handleNavClick(item.id)}
                         className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold ${
                           isActive
-                            ? 'bg-[var(--accent)] font-bold text-[var(--accent-ink)]'
-                            : 'text-[var(--text-secondary)]'
+                            ? 'btn-accent font-bold text-white'
+                            : 'text-[var(--text-secondary)] hover:text-white'
                         }`}
                       >
                         <Icon className="h-4 w-4" />

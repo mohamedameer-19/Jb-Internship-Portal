@@ -159,10 +159,10 @@ export default function StudentDashboard({
                 <span className="text-[var(--text-main)]">Profile Completion</span>
                 <span className="font-mono-num text-[var(--accent-text)]">{profileCompletion}%</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#101027]">
                 <div
-                  className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
-                  style={{ width: `${profileCompletion}%` }}
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{ width: `${profileCompletion}%`, background: 'var(--accent-gradient)' }}
                 />
               </div>
               <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
@@ -196,7 +196,7 @@ export default function StudentDashboard({
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="h-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+                className="neon-card card-interactive h-full rounded-2xl p-5"
               >
                 <p className="text-xs font-medium text-[var(--text-secondary)]">{stat.label}</p>
                 <p

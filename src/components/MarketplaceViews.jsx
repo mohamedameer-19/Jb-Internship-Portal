@@ -116,17 +116,17 @@ export function InternshipFinderView({
   return (
     <div className="space-y-6 pb-8">
       {/* Header Banner */}
-      <section className="panel-enter relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+      <section className="panel-enter glass-panel relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.6fr_1fr] lg:items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#1677FF]/20 blur-3xl"
         />
         <div className="relative space-y-2.5">
           <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <GraduationCap className="h-3.5 w-3.5" /> Internship Transparency Standard
+            <GraduationCap className="h-3.5 w-3.5 text-[#00BFFF]" /> Internship Transparency Standard
           </span>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
-            Internship <span className="text-[var(--accent-text)]">Finder</span>
+            Internship <span className="text-gradient-brand">Finder</span>
           </h1>
           <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
             Every internship card highlights upfront stipend, exact duration, named mentor cadence, and real-time skill match before you apply.
@@ -774,17 +774,17 @@ export function LocalOpportunityFinderView({
 
   return (
     <div className="space-y-6 pb-8">
-      <section className="panel-enter relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:flex-row sm:items-center sm:p-8">
+      <section className="panel-enter glass-panel relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#00BFFF]/15 blur-3xl"
         />
         <div className="relative">
           <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <Radar className="h-3.5 w-3.5" /> Local Opportunity Radar · {student.district}
+            <Radar className="h-3.5 w-3.5 text-[#00BFFF]" /> Local Opportunity Radar · {student.district}
           </span>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)]">
-            Local Opportunity <span className="text-[var(--accent-text)]">Finder</span>
+            Local Opportunity <span className="text-gradient-brand">Finder</span>
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Explore on-site and hybrid roles near your district ({student.district}), plus remote-friendly openings.
@@ -867,7 +867,7 @@ export function LocalOpportunityFinderView({
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {isSameDistrict && (
-                          <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[var(--accent-ink)]">
+                          <span className="btn-accent rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
                             Near You
                           </span>
                         )}

@@ -313,7 +313,7 @@ export default function App() {
           company_id: targetCompanyId,
           name: extra.newCompanyName,
           domain: cleanDomain,
-          logo_bg: '#262626',
+          logo_bg: '#17152e',
           verified_status: 'pending',
           verified_at: null,
           verified_by: null,

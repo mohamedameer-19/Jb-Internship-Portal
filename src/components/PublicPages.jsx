@@ -2087,7 +2087,7 @@ export function CompanyProfilePage({
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Companies
       </button>
 
-      <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
+      <div className="glass-panel rounded-3xl p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-color)] pb-6">
           <div className="flex items-start gap-4">
             <CompanyLogo company={company} size="lg" />
@@ -2209,7 +2209,7 @@ export function OpportunityDetailsPage({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         {/* Left: Complete Role Information */}
-        <div className="space-y-6 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
+        <div className="glass-panel space-y-6 rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-color)] pb-5">
             <div className="flex items-start gap-4">
               <CompanyLogo company={job.company} size="lg" />
@@ -2317,7 +2317,7 @@ export function OpportunityDetailsPage({
 
         {/* Right: Eligibility, Skill Gap, Company Info & Apply */}
         <aside className="space-y-5 lg:sticky lg:top-24">
-          <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+          <div className="glass-panel space-y-4 rounded-3xl p-6">
             {job.evaluation ? (
               <>
                 <div className="flex items-center justify-between gap-3">

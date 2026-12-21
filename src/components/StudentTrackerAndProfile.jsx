@@ -62,18 +62,18 @@ export function StudentApplicationTracker({
   return (
     <div className="space-y-6 pb-8">
       {/* Editorial Banner + Pipeline Metrics */}
-      <section className="panel-enter relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+      <section className="panel-enter glass-panel relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#1677FF]/20 blur-3xl"
         />
         <div className="relative space-y-2.5">
           <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <Clock className="h-3.5 w-3.5" /> Real-Time Candidate Pipeline
+            <Clock className="h-3.5 w-3.5 text-[#00BFFF]" /> Real-Time Candidate Pipeline
           </span>
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             <span className="text-[var(--text-main)]">Application </span>
-            <span className="text-[var(--accent-text)]">Tracker</span>
+            <span className="text-gradient-brand">Tracker</span>
           </h1>
           <p className="max-w-xl text-sm text-[var(--text-secondary)]">
             Track live recruitment stage updates across Applied, Shortlisted, Interview, Offer, and Rejected with recruiter notes.
@@ -122,10 +122,10 @@ export function StudentApplicationTracker({
               key={stage}
               type="button"
               onClick={() => setStageFilter(stage)}
-              className={`btn-press rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`btn-press rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 stageFilter === stage
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-input)] hover:text-[var(--text-main)]'
+                  ? 'btn-accent text-white'
+                  : 'btn-secondary text-[var(--text-secondary)] hover:text-white'
               }`}
             >
               {stage}
@@ -326,18 +326,18 @@ export function StudentProfileLab({ student, onUpdateStudent, jobs, companies, o
 
   return (
     <div className="space-y-6 pb-8">
-      <section className="panel-enter relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+      <section className="panel-enter glass-panel relative grid grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[var(--accent-soft-bg)] blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#812BFF]/20 blur-3xl"
         />
         <div className="relative space-y-2.5">
           <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5" /> Interactive Skill &amp; Resume Optimizer
+            <Sparkles className="h-3.5 w-3.5 text-[#00BFFF]" /> Interactive Skill &amp; Resume Optimizer
           </span>
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             <span className="text-[var(--text-main)]">Skill Gap &amp; </span>
-            <span className="text-[var(--accent-text)]">Profile Lab</span>
+            <span className="text-gradient-brand">Profile Lab</span>
           </h1>
           <p className="max-w-xl text-sm text-[var(--text-secondary)]">
             Compare your skills against target roles, get micro-learning recommendations, and tune your CGPA or batch live.
