@@ -228,11 +228,29 @@ export default function AdminConsole({
       {/* 3. MANAGE RECRUITERS */}
       {activeTab === 'manage-recruiters' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-            Manage Recruiters ({recruiters.length})
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              Manage Recruiters ({recruiters.length})
+            </h1>
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Filter recruiters by name, email, company..."
+              className="w-full max-w-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
           <div className="space-y-3">
-            {recruiters.map((rec) => {
+            {recruiters
+              .filter((rec) => {
+                const q = searchTerm.trim().toLowerCase();
+                if (!q) return true;
+                const comp = companyMap[rec.company_id];
+                return `${rec.name} ${rec.email} ${rec.title} ${comp?.name || ''}`
+                  .toLowerCase()
+                  .includes(q);
+              })
+              .map((rec) => {
               const comp = companyMap[rec.company_id];
               return (
                 <div
@@ -339,11 +357,29 @@ export default function AdminConsole({
       {/* 6. MANAGE OPPORTUNITIES */}
       {activeTab === 'manage-opportunities' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-            Manage All Opportunities ({jobs.length})
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              Manage All Opportunities ({jobs.length})
+            </h1>
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Filter listings by title, company, city..."
+              className="w-full max-w-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
           <div className="space-y-3">
-            {jobs.map((job) => {
+            {jobs
+              .filter((job) => {
+                const q = searchTerm.trim().toLowerCase();
+                if (!q) return true;
+                const comp = companyMap[job.company_id];
+                return `${job.title} ${comp?.name || ''} ${job.city} ${job.work_mode}`
+                  .toLowerCase()
+                  .includes(q);
+              })
+              .map((job) => {
               const comp = companyMap[job.company_id];
               const expired = isJobExpired(job.expiry_date);
               return (

@@ -764,6 +764,104 @@ export function HomePage({
         </div>
       </section>
 
+      {/* SEVEN ADVANCED FEATURES */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+              Integrated Intelligence Suite
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Seven Advanced Features
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('career-tools')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)] hover:underline"
+          >
+            Open Career Tools <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              num: '01',
+              title: 'Verified Opportunities & Company Trust',
+              desc: 'Corporate domain auditing and trust metrics on every hiring partner.',
+              icon: ShieldCheck,
+              target: 'companies',
+            },
+            {
+              num: '02',
+              title: 'Expired Job Detection',
+              desc: 'Automatic deadline sweeps isolate closed roles and block stale applies.',
+              icon: CalendarClock,
+              target: 'jobs',
+            },
+            {
+              num: '03',
+              title: 'Eligibility Checker & Smart Match',
+              desc: 'Live 0–100% CGPA, batch, and skill fit score before you apply.',
+              icon: Target,
+              target: 'jobs',
+            },
+            {
+              num: '04',
+              title: 'Real-Time Application Tracker',
+              desc: 'Track progress across Applied, Shortlisted, Interview, Offer, and Rejected.',
+              icon: Sparkles,
+              target: 'career-tools',
+            },
+            {
+              num: '05',
+              title: 'Internship Transparency',
+              desc: 'Upfront stipend, unpaid labels, duration, work mode, and mentor cadence.',
+              icon: GraduationCap,
+              target: 'internships',
+            },
+            {
+              num: '06',
+              title: 'Skill Gap Analyzer & Resume Lab',
+              desc: 'Identify missing role skills, micro-learning paths, and ATS keywords.',
+              icon: BookOpen,
+              target: 'career-tools',
+            },
+            {
+              num: '07',
+              title: 'Local Opportunity Finder',
+              desc: 'Pinpoint opportunities by city, district, Remote, Hybrid, or On-site.',
+              icon: Radar,
+              target: 'career-tools',
+            },
+          ].map(({ num, title, desc, icon: Icon, target }) => (
+            <button
+              key={num}
+              type="button"
+              onClick={() => onNavigate(target)}
+              className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft-bg)] text-[var(--accent-text)]">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <span className="font-mono-num text-[11px] font-bold text-[var(--text-secondary)]">
+                    #{num}
+                  </span>
+                </div>
+                <h3 className="font-display text-sm font-bold text-white">{title}</h3>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{desc}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-text)]">
+                Explore module <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* TRUSTED COMPANIES */}
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -845,30 +943,32 @@ export function HomePage({
 
 /* Reusable Rich Card */
 function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
+  const extraSkillCount = Math.max(0, (job.skills_required?.length || 0) - 3);
   return (
     <article
       onClick={() => onOpen(job)}
-      className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 hover:border-[var(--accent)]"
+      className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 sm:p-6 hover:border-[var(--accent)]"
     >
-      <div className="space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-start gap-3">
+      <div className="space-y-3.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             <CompanyLogo company={job.company} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="status-accent rounded px-2 py-0.5 text-[10px] font-bold uppercase">
                   {job.is_internship ? 'Internship' : 'Full-Time'}
                 </span>
+                <WorkModeBadge mode={job.work_mode} />
                 {job.is_unpaid && (
                   <span className="status-amber rounded px-2 py-0.5 text-[10px] font-bold uppercase">
                     Unpaid
                   </span>
                 )}
               </div>
-              <h3 className="mt-1 line-clamp-1 font-display text-base font-bold text-[var(--text-main)]">
+              <h3 className="mt-1.5 line-clamp-1 font-display text-base font-bold text-[var(--text-main)]">
                 {job.title}
               </h3>
-              <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
                 <span className="truncate font-medium text-[var(--text-main)]">
                   {job.company?.name}
                 </span>
@@ -876,23 +976,44 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
               </div>
             </div>
           </div>
-          {job.evaluation && <MatchRing percentage={job.evaluation.matchPercentage} size={40} />}
+          {job.evaluation && <MatchRing percentage={job.evaluation.matchPercentage} size={42} />}
         </div>
 
-        <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+        <p className="line-clamp-2 min-h-[2.45rem] text-xs leading-relaxed text-[var(--text-secondary)]">
           {job.description}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-          <span>{job.experience_level || (job.is_internship ? job.duration : '0–2 yrs')}</span>
-          <span>·</span>
-          <span>
-            Min {job.eligibility_criteria?.min_cgpa ?? 6.0} CGPA · Batch{' '}
-            {job.eligibility_criteria?.eligible_batches?.slice(0, 2).join('/')}
-          </span>
+        {/* Structured Transparency / Criteria Strip */}
+        <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-2.5 text-[11px]">
+          <div className="min-w-0">
+            <span className="block text-[10px] uppercase text-[var(--text-secondary)]">
+              {job.is_internship ? 'Stipend' : 'Package'}
+            </span>
+            <span className="block truncate font-bold text-[var(--text-main)]">{job.stipend}</span>
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[10px] uppercase text-[var(--text-secondary)]">
+              {job.is_internship ? 'Duration' : 'Experience'}
+            </span>
+            <span className="block truncate font-semibold text-[var(--text-main)]">
+              {job.is_internship ? job.duration : job.experience_level || '0–2 yrs'}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[10px] uppercase text-[var(--text-secondary)]">
+              {job.is_internship ? 'Mentorship' : 'Min CGPA'}
+            </span>
+            <span className="block truncate font-semibold text-[var(--text-main)]">
+              {job.is_internship
+                ? job.mentorship?.available
+                  ? job.mentorship.mentor_role
+                  : 'Onboarding'
+                : `${job.eligibility_criteria?.min_cgpa ?? 6.0}+ · ${(job.eligibility_criteria?.eligible_batches || [2026])[0]}`}
+            </span>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {job.skills_required.slice(0, 3).map((sk) => (
             <span
               key={sk}
@@ -901,22 +1022,24 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
               {sk}
             </span>
           ))}
+          {extraSkillCount > 0 && (
+            <span className="px-1 text-[11px] font-semibold text-[var(--text-secondary)]">
+              +{extraSkillCount} more
+            </span>
+          )}
         </div>
       </div>
 
       <div className="mt-4 space-y-3 border-t border-[var(--border-color)] pt-3">
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[var(--text-main)]">{job.stipend}</span>
-          <div className="flex items-center gap-2">
-            <span
-              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                job.expired ? 'status-red' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
-              }`}
-            >
-              {job.expired ? `Expired ${job.expiry_date}` : `Due ${job.expiry_date}`}
-            </span>
-            <LocationChip city={job.city} district={job.district} />
-          </div>
+          <LocationChip city={job.city} district={job.district} />
+          <span
+            className={`font-mono-num rounded px-2 py-0.5 text-[10px] font-bold ${
+              job.expired ? 'status-red' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
+            }`}
+          >
+            {job.expired ? `Expired ${job.expiry_date}` : `Due ${job.expiry_date}`}
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -942,7 +1065,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
             }}
             className="inline-flex h-9 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
           >
-            Details
+            View Details
           </button>
           {job.application ? (
             <ApplicationStatusPill status={job.application.status} />

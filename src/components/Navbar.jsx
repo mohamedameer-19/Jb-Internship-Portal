@@ -44,10 +44,10 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-color)]/50 bg-transparent">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-color)]/60 bg-[var(--bg-header)] backdrop-blur-md">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex h-[72px] items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
+        <div className="flex h-[72px] items-center justify-between gap-6">
+          <div className="flex items-center gap-8 lg:gap-10">
             {/* Thiran X Logo */}
             <button
               type="button"
@@ -76,7 +76,7 @@ export default function Navbar({
             </button>
 
             {/* Desktop Public Navigation Links */}
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Public navigation">
+            <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Public navigation">
               {PUBLIC_NAV_LINKS.map((link) => {
                 const isActive = currentPage === link.id;
                 return (
@@ -84,10 +84,10 @@ export default function Navbar({
                     key={link.id}
                     type="button"
                     onClick={() => onNavigate(link.id)}
-                    className={`rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-sm ${
+                    className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-[13px] ${
                       isActive
-                        ? 'text-white underline decoration-violet-400 decoration-2 underline-offset-8'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-violet-500/15 font-semibold text-white ring-1 ring-inset ring-violet-400/35'
+                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     {link.label}
@@ -136,27 +136,27 @@ export default function Navbar({
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-4 sm:flex">
+              <div className="hidden items-center gap-3.5 sm:flex">
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-sm"
+                  className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-[13px]"
                 >
                   For Employers
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-sm"
+                  className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)]/80 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[var(--accent)] xl:text-[13px]"
                 >
-                  Sign in
+                  Login
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
                   className="btn-accent btn-press inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-xs font-semibold xl:text-[13px]"
                 >
-                  Create profile <ArrowRight className="h-3.5 w-3.5" />
+                  Sign Up <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}

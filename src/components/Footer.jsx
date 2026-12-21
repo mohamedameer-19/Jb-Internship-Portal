@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github, Globe, Linkedin, ShieldCheck, Twitter } from 'lucide-react';
+import { ArrowUpRight, Github, Globe, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer({ onNavigate, companiesCount, activeRolesCount }) {
   return (
@@ -11,13 +11,23 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2.5 text-left"
+              className="btn-press flex items-center gap-2.5 text-left"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
+              <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
+                <defs>
+                  <linearGradient id="thiranx-footer-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#38BDF8" />
+                    <stop offset="52%" stopColor="#8B5CF6" />
+                    <stop offset="100%" stopColor="#EC4899" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
+                  fill="url(#thiranx-footer-mark)"
+                />
+              </svg>
               <div>
-                <span className="font-display text-lg font-bold tracking-tight text-[var(--text-main)]">
+                <span className="font-display text-lg font-bold tracking-[0.03em] text-[var(--text-main)]">
                   Thiran <span className="text-gradient-brand">X</span>
                 </span>
                 <p className="text-[11px] font-semibold text-[var(--accent-text)]">

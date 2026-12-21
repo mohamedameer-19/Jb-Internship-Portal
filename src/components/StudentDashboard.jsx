@@ -183,16 +183,16 @@ export default function StudentDashboard({
             {[
               { label: 'Total Applied', val: myApplications.length, highlight: true },
               {
-                label: 'Under Review / Shortlisted',
-                val: myApplications.filter((a) =>
-                  ['Under Review', 'Shortlisted'].includes(a.status)
-                ).length,
+                label: 'Shortlisted',
+                val: myApplications.filter((a) => a.status === 'Shortlisted').length,
               },
               {
-                label: 'Interviews',
-                val: myApplications.filter((a) => a.status === 'Interview').length,
+                label: 'Interview / Offer',
+                val: myApplications.filter((a) =>
+                  ['Interview', 'Offer', 'Selected'].includes(a.status)
+                ).length,
               },
-              { label: 'Saved Jobs', val: savedJobsList.length },
+              { label: 'Saved Roles', val: savedJobsList.length },
             ].map((stat) => (
               <div
                 key={stat.label}
