@@ -361,7 +361,7 @@ export default function App() {
       applied_date: today,
       updated_date: today,
       match_percentage: evalResult.matchPercentage,
-      recruiter_note: 'Submitted via WINORA portal. Initial screening pending.',
+      recruiter_note: 'Submitted via thiranX portal. Initial screening pending.',
       timeline: [{ stage: 'Applied', date: today, completed: true }],
     };
 
@@ -421,7 +421,7 @@ export default function App() {
     const nextJobs = [newJob, ...jobs];
     setJobs(nextJobs);
     saveJobs(nextJobs, newJob);
-    notify(`Published "${newJob.title}" to WINORA portal.`);
+    notify(`Published "${newJob.title}" to thiranX portal.`);
   };
 
   const handleUpdateJob = (jobId, patch) => {
@@ -463,7 +463,7 @@ export default function App() {
           ...c,
           verified_status: verifiedStatus,
           verified_at: verifiedStatus === 'verified' ? today : c.verified_at,
-          verified_by: verifiedStatus === 'verified' ? session?.name || 'WINORA Trust Desk' : null,
+          verified_by: verifiedStatus === 'verified' ? session?.name || 'thiranX Trust Desk' : null,
         };
         return updatedCompany;
       }

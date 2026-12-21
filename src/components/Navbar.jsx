@@ -48,7 +48,7 @@ export default function Navbar({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-[72px] items-center justify-between gap-4">
           <div className="flex items-center gap-8">
-            {/* WINORA Logo */}
+            {/* thiranX Logo */}
             <button
               type="button"
               onClick={() => {
@@ -59,19 +59,19 @@ export default function Navbar({
             >
               <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
                 <defs>
-                  <linearGradient id="winora-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="thiranx-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#38BDF8" />
                     <stop offset="52%" stopColor="#8B5CF6" />
                     <stop offset="100%" stopColor="#EC4899" />
                   </linearGradient>
                 </defs>
                 <path
-                  d="M4 8 L10 28 L16 14 L22 28 L28 8 L33 8 L25 30 L19 30 L16 21 L13 30 L7 30 L1 8 Z"
-                  fill="url(#winora-mark)"
+                  d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
+                  fill="url(#thiranx-mark)"
                 />
               </svg>
-              <span className="font-display text-lg font-extrabold tracking-[0.16em] text-white sm:text-xl">
-                WINORA
+              <span className="font-display text-lg font-bold tracking-[0.06em] text-white sm:text-xl">
+                thiran<span className="text-gradient-brand">X</span>
               </span>
             </button>
 

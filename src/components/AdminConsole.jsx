@@ -91,8 +91,8 @@ export default function AdminConsole({
     <PortalShell
       portalTitle="Admin Portal"
       portalBadge="Admin Console"
-      userName={session?.name || 'WINORA Trust Admin'}
-      userSubtitle={session?.email || 'admin@winora.in'}
+      userName={session?.name || 'thiranX Trust Admin'}
+      userSubtitle={session?.email || 'admin@thiranx.in'}
       navItems={navItems}
       activeItem={activeTab}
       onSelectItem={setActiveTab}
@@ -107,7 +107,7 @@ export default function AdminConsole({
               <ShieldCheck className="h-3.5 w-3.5" /> Platform Governance Overview
             </span>
             <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-main)] sm:text-3xl">
-              WINORA <span className="text-[var(--accent-text)]">Admin Control Center</span>
+              thiranX <span className="text-[var(--accent-text)]">Admin Control Center</span>
             </h1>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Monitor students, recruiters, company trust approvals, expired postings, and category taxonomy.

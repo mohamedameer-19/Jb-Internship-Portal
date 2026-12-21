@@ -1,7 +1,7 @@
 // Role-based Authentication & Secure Salted Password Handling (WebCrypto SHA-256 + Session Store)
 
-const AUTH_USERS_KEY = 'winora_auth_users_v1';
-const AUTH_SESSION_KEY = 'winora_auth_session_v1';
+const AUTH_USERS_KEY = 'thiranx_auth_users_v1';
+const AUTH_SESSION_KEY = 'thiranx_auth_session_v1';
 
 async function sha256Hex(input) {
   if (typeof crypto !== 'undefined' && crypto.subtle) {
@@ -48,8 +48,8 @@ const DEFAULT_DEMO_ACCOUNTS = [
     user_id: 'usr-adm-001',
     role: 'admin',
     profile_id: 'adm-001',
-    name: 'WINORA Trust Admin',
-    email: 'admin@winora.in',
+    name: 'thiranX Trust Admin',
+    email: 'admin@thiranx.in',
     salt: 'salt-adm-001',
     plainSeed: 'Admin@123',
   },

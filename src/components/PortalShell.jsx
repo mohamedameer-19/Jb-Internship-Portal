@@ -39,8 +39,8 @@ export default function PortalShell({
                 <ShieldCheck className="h-4.5 w-4.5" />
               </div>
               <div>
-                <span className="font-display text-lg font-extrabold tracking-tight">
-                  WIN<span className="text-[var(--accent-text)]">ORA</span>
+                <span className="font-display text-lg font-bold tracking-tight">
+                  thiran<span className="text-gradient-brand">X</span>
                 </span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
                   {portalBadge}
@@ -148,8 +148,8 @@ export default function PortalShell({
             >
               <div className="space-y-4 overflow-y-auto">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-lg font-extrabold">
-                    WIN<span className="text-[var(--accent-text)]">ORA</span>
+                  <span className="font-display text-lg font-bold">
+                    thiran<span className="text-gradient-brand">X</span>
                   </span>
                   <button
                     type="button"

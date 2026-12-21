@@ -23,7 +23,7 @@ import {
 const ROLE_OPTIONS = [
   { id: 'student', label: 'Student', icon: GraduationCap, demoEmail: 'meera.subramanian@mitindia.edu', demoPass: 'Student@123' },
   { id: 'recruiter', label: 'Recruiter', icon: Briefcase, demoEmail: 'arjun.rao@noviqai.com', demoPass: 'Recruiter@123' },
-  { id: 'admin', label: 'Admin', icon: ShieldAlert, demoEmail: 'admin@winora.in', demoPass: 'Admin@123' },
+  { id: 'admin', label: 'Admin', icon: ShieldAlert, demoEmail: 'admin@thiranx.in', demoPass: 'Admin@123' },
 ];
 
 export default function AuthViews({
@@ -139,9 +139,9 @@ export default function AuthViews({
           <div className="space-y-2">
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
               {mode === 'login'
-                ? 'Welcome Back to WINORA'
+                ? 'Welcome Back to thiranX'
                 : mode === 'signup'
-                  ? 'Create Your WINORA Account'
+                  ? 'Create Your thiranX Account'
                   : 'Reset Account Password'}
             </h1>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -291,7 +291,7 @@ export default function AuthViews({
               </button>
 
               <p className="pt-2 text-center text-xs text-[var(--text-secondary)]">
-                New to WINORA?{' '}
+                New to thiranX?{' '}
                 <button
                   type="button"
                   onClick={() => {

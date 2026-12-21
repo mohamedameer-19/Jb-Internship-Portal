@@ -178,7 +178,7 @@ export function HomePage({
                     className="mt-0.5 h-3 w-full"
                   >
                     <defs>
-                      <linearGradient id="winora-underline" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                      <linearGradient id="thiranx-underline" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stopColor="#60A5FA" />
                         <stop offset="55%" stopColor="#8B5CF6" />
                         <stop offset="100%" stopColor="#E879F9" />
@@ -186,7 +186,7 @@ export function HomePage({
                     </defs>
                     <path
                       d="M4 11 C75 2, 165 2, 236 10"
-                      stroke="url(#winora-underline)"
+                      stroke="url(#thiranx-underline)"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                     />
@@ -257,7 +257,7 @@ export function HomePage({
             <div className="relative h-[360px] w-[90%] overflow-hidden rounded-t-3xl sm:h-[430px]">
               <img
                 src="/images/hero-midnight.jpg"
-                alt="WINORA candidate looking toward verified opportunities"
+                alt="thiranX candidate looking toward verified opportunities"
                 className="h-full w-full object-cover object-top"
               />
               <div
@@ -1449,13 +1449,13 @@ export function AboutUsPage({ onNavigate }) {
     <div className="space-y-8 pb-10">
       <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 sm:p-10">
         <span className="status-accent rounded-full px-3 py-1 text-xs font-bold uppercase">
-          About WINORA
+          About thiranX
         </span>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
           Your Success <span className="text-[var(--accent-text)]">Starts Here.</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          WINORA was built to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—connecting students, freshers, recruiters, and administrators inside one verified marketplace.
+          thiranX was built to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—connecting students, freshers, recruiters, and administrators inside one verified marketplace.
         </p>
       </section>
 
@@ -1522,7 +1522,7 @@ export function CareerToolsPage({ onNavigate, session }) {
           Seven Smart <span className="text-[var(--accent-text)]">Career Tools</span>
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Every core transparency and career-readiness workflow integrated into WINORA.
+          Every core transparency and career-readiness workflow integrated into thiranX.
         </p>
       </div>
 
@@ -1581,7 +1581,7 @@ export function ContactUsPage({ onSubmitContact }) {
     <div className="mx-auto max-w-3xl space-y-6 pb-10">
       <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
         <h1 className="font-display text-3xl font-extrabold text-[var(--text-main)]">
-          Contact <span className="text-[var(--accent-text)]">WINORA</span>
+          Contact <span className="text-[var(--accent-text)]">thiranX</span>
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Questions about company verification, student accounts, or recruiter onboarding? Reach our support desk.
@@ -1656,12 +1656,12 @@ export function LegalPage({ type }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
       <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-        {isPrivacy ? 'WINORA Privacy Policy' : 'WINORA Terms and Conditions'}
+        {isPrivacy ? 'thiranX Privacy Policy' : 'thiranX Terms and Conditions'}
       </h1>
       <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
         {isPrivacy
-          ? 'WINORA collects only academic profile, skill, and application data explicitly shared by candidates for eligibility checks and employer matching. Passwords are stored using salted cryptographic hashes, and unverified third-party domains are screened before publication.'
-          : 'All recruiters publishing openings on WINORA must represent genuine corporate domains, disclose accurate stipend or unpaid internship conditions, and honor posted deadlines. Fraudulent or deposit-seeking postings are immediately suspended by Admin moderation.'}
+          ? 'thiranX collects only academic profile, skill, and application data explicitly shared by candidates for eligibility checks and employer matching. Passwords are stored using salted cryptographic hashes, and unverified third-party domains are screened before publication.'
+          : 'All recruiters publishing openings on thiranX must represent genuine corporate domains, disclose accurate stipend or unpaid internship conditions, and honor posted deadlines. Fraudulent or deposit-seeking postings are immediately suspended by Admin moderation.'}
       </p>
     </div>
   );

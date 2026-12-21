@@ -17,8 +17,8 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-main)]">
-                  WINORA
+                <span className="font-display text-lg font-bold tracking-tight text-[var(--text-main)]">
+                  thiran<span className="text-gradient-brand">X</span>
                 </span>
                 <p className="text-[11px] font-semibold text-[var(--accent-text)]">
                   Your Success Starts Here.
@@ -134,7 +134,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-color)] pt-6 text-[11px] text-[var(--text-secondary)] sm:flex-row sm:items-center">
-          <p>© 2026 WINORA — Your Success Starts Here.</p>
+          <p>© 2026 thiranX — Your Success Starts Here.</p>
           <p>Built with React.js, Tailwind CSS, and Role-Based Portal Architecture.</p>
         </div>
       </div>
