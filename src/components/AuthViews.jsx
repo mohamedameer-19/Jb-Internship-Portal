@@ -177,7 +177,9 @@ export default function AuthViews({
                   }}
                   className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-left text-xs transition-colors hover:border-[var(--accent)]"
                 >
-                  <p className="font-bold text-[var(--accent-text)]">{r.label}</p>
+                  <p className="font-bold text-[var(--accent-text)]">
+                    {r.id === 'recruiter' ? 'For Employers' : r.label}
+                  </p>
                   <p className="mt-0.5 truncate text-[10px] text-[var(--text-secondary)]">
                     {r.demoEmail}
                   </p>
@@ -294,11 +296,35 @@ export default function AuthViews({
                 disabled={loading}
                 className="btn-accent btn-press flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold"
               >
-                <span>{loading ? 'Signing in...' : `Sign In as ${role.charAt(0).toUpperCase() + role.slice(1)}`}</span>
+                <span>
+                  {loading
+                    ? 'Signing in...'
+                    : role === 'recruiter'
+                      ? 'Sign In — For Employers'
+                      : `Sign In as ${role.charAt(0).toUpperCase() + role.slice(1)}`}
+                </span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
-              <p className="pt-2 text-center text-xs text-[var(--text-secondary)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-500/30 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                  <Briefcase className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+                  <span>Hiring talent or posting roles?</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRole('recruiter');
+                    setError('');
+                    onNotify?.('Switched to Employer / Recruiter login.');
+                  }}
+                  className="font-bold text-[var(--accent-text)] hover:underline"
+                >
+                  For Employers →
+                </button>
+              </div>
+
+              <p className="pt-1 text-center text-xs text-[var(--text-secondary)]">
                 New to Thiran X?{' '}
                 <button
                   type="button"
