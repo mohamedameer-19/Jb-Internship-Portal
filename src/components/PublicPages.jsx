@@ -551,51 +551,184 @@ export function HomePage({
         </div>
       </section>
 
-      {/* PLATFORM METRICS STRIP */}
-      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          {
-            label: 'Active Verified Roles',
-            value: activeRoles.length,
-            sub: 'Deadline-checked openings',
-            icon: Briefcase,
-          },
-          {
-            label: 'Verified Companies',
-            value: trustedCompanies.length,
-            sub: 'Domain trust audited',
-            icon: ShieldCheck,
-          },
-          {
-            label: 'Transparent Internships',
-            value: activeRoles.filter((r) => r.is_internship).length,
-            sub: 'Clear stipend & mentor terms',
-            icon: GraduationCap,
-          },
-          {
-            label: 'Smart Eligibility Fit',
-            value: student ? `${recommended[0]?.evaluation?.matchPercentage || 92}%` : '7 Tools',
-            sub: student ? 'Top role skill match' : 'Integrated career intelligence',
-            icon: Sparkles,
-          },
-        ].map(({ label, value, sub, icon: Icon }) => (
-          <div
-            key={label}
-            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                {label}
-              </span>
-              <Icon className="h-4 w-4 text-[var(--accent-text)]" />
+      {/* PLATFORM METRICS STRIP (NEON GLASS) */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[
+            {
+              label: 'Active Verified Roles',
+              value: activeRoles.length,
+              sub: 'Deadline-checked openings',
+              icon: Briefcase,
+              ring: 'border-[#1677FF]/60 bg-[#1677FF]/15 text-[#60A5FA] shadow-[0_0_16px_rgba(22,119,255,0.35)]',
+            },
+            {
+              label: 'Verified Companies',
+              value: trustedCompanies.length,
+              sub: 'Domain trust audited',
+              icon: ShieldCheck,
+              ring: 'border-emerald-400/60 bg-emerald-500/15 text-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.35)]',
+            },
+            {
+              label: 'Transparent Internships',
+              value: activeRoles.filter((r) => r.is_internship).length,
+              sub: 'Clear stipend & mentor terms',
+              icon: GraduationCap,
+              ring: 'border-[#812BFF]/60 bg-[#812BFF]/15 text-[#C7B8FF] shadow-[0_0_16px_rgba(129,43,255,0.35)]',
+            },
+            {
+              label: 'Smart Eligibility Fit',
+              value: student ? `${recommended[0]?.evaluation?.matchPercentage || 92}%` : '7 Tools',
+              sub: student ? 'Top role skill match' : 'Integrated career intelligence',
+              icon: Sparkles,
+              ring: 'border-[#E02BFF]/60 bg-[#E02BFF]/15 text-[#F0ABFC] shadow-[0_0_16px_rgba(224,43,255,0.35)]',
+            },
+          ].map(({ label, value, sub, icon: Icon, ring }) => (
+            <div
+              key={label}
+              className="glass-panel card-interactive rounded-2xl p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  {label}
+                </span>
+                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${ring}`}>
+                  <Icon className="h-4 w-4" />
+                </div>
+              </div>
+              <p className="font-mono-num mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
+                {value}
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">{sub}</p>
             </div>
-            <p className="font-mono-num mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
-              {value}
-            </p>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">{sub}</p>
+          ))}
+        </div>
+
+        {/* Interactive Career Track Selector */}
+        {categories.length > 0 && (
+          <div className="glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                Browse By Discipline
+              </span>
+              <h2 className="font-display text-base font-bold text-white">
+                Popular Career Tracks
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const count = activeRoles.filter((r) => r.category === cat.name).length;
+                return (
+                  <button
+                    key={cat.category_id}
+                    type="button"
+                    onClick={() => onLaunchSearch({ query: '', location: '', category: cat.name })}
+                    className="btn-press inline-flex items-center gap-2 rounded-full border border-[#812BFF]/35 bg-[#101027]/90 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#E02BFF] hover:bg-[#812BFF]/25"
+                  >
+                    <span>{cat.name}</span>
+                    <span className="font-mono-num rounded-full bg-[#1677FF]/25 px-2 py-0.5 text-[10px] font-bold text-[#93C5FD]">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        ))}
+        )}
       </section>
+
+      {/* ASYMMETRIC FEATURED SPOTLIGHT SHOWCASE */}
+      {featured[0] && (
+        <section
+          onClick={() => onOpenOpportunity(featured[0])}
+          className="glass-panel card-interactive relative grid cursor-pointer grid-cols-1 gap-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center hover:border-[#E02BFF]/60"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-gradient-to-br from-[#1677FF]/25 via-[#812BFF]/20 to-[#E02BFF]/20 blur-3xl"
+          />
+          <div className="relative space-y-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1677FF] via-[#812BFF] to-[#E02BFF] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
+                <Sparkles className="h-3 w-3" /> Verified Spotlight Opportunity
+              </span>
+              <WorkModeBadge mode={featured[0].work_mode} />
+              <CompanyVerificationBadge status={featured[0].company?.verified_status} compact />
+            </div>
+            <div className="flex items-start gap-3.5">
+              <CompanyLogo company={featured[0].company} size="lg" />
+              <div>
+                <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                  {featured[0].title}
+                </h2>
+                <p className="mt-1 text-xs font-semibold text-[var(--accent-text)]">
+                  {featured[0].company?.name} · {featured[0].city}, {featured[0].district} · {featured[0].duration}
+                </p>
+              </div>
+            </div>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              {featured[0].description}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {featured[0].skills_required.slice(0, 5).map((sk) => (
+                <span
+                  key={sk}
+                  className="rounded-lg border border-[#812BFF]/30 bg-[#101027] px-2.5 py-1 text-xs font-medium text-white"
+                >
+                  {sk}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative space-y-4 rounded-2xl border border-[#812BFF]/35 bg-[#101027]/90 p-5">
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Compensation</p>
+                <p className="mt-0.5 font-display text-base font-bold text-white">
+                  {featured[0].stipend}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Min Eligibility</p>
+                <p className="mt-0.5 font-semibold text-white">
+                  {featured[0].eligibility_criteria?.min_cgpa}+ CGPA · Batch{' '}
+                  {(featured[0].eligibility_criteria?.eligible_batches || [2026]).join('/')}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-xs">
+              <span className="text-[var(--text-secondary)]">Application Deadline</span>
+              <span className="font-mono-num font-bold text-emerald-400">
+                Due {featured[0].expiry_date} ({featured[0].daysLeft}d left)
+              </span>
+            </div>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenOpportunity(featured[0]);
+                }}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-semibold text-white hover:border-[var(--accent)]"
+              >
+                View Details
+              </button>
+              <button
+                type="button"
+                disabled={featured[0].expired}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onApply(featured[0]);
+                }}
+                className="btn-accent btn-press inline-flex h-10 flex-1 items-center justify-center rounded-xl text-xs font-bold disabled:opacity-50"
+              >
+                Apply Now
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FEATURED JOB OPPORTUNITIES */}
       <section className="space-y-5">
@@ -671,7 +804,7 @@ export function HomePage({
               4-Step Placement Workflow
             </span>
             <h2 className="mt-1 font-display text-2xl font-bold text-white">
-              How Thiran X Works
+              How THIRANX Works
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -720,7 +853,7 @@ export function HomePage({
                 Built For Freshers &amp; Students
               </span>
               <h2 className="mt-1 font-display text-2xl font-bold text-white">
-                Why Choose Thiran X
+                Why Choose THIRANX
               </h2>
             </div>
             <button
