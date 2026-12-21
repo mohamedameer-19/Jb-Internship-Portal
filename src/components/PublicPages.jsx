@@ -140,8 +140,11 @@ export function HomePage({
   };
 
   const heroCardTop = featured[0] || latestJobs[0] || activeRoles[0];
-  const heroCardMid = latestInternships[0] || activeRoles[1] || heroCardTop;
-  const heroCardRight = latestJobs[1] || activeRoles[2] || heroCardTop;
+  const heroCardMid =
+    latestInternships.find((i) => i.job_id !== heroCardTop?.job_id) ||
+    activeRoles.find((r) => r.job_id !== heroCardTop?.job_id) ||
+    latestInternships[0] ||
+    heroCardTop;
 
   return (
     <div className="space-y-14 pb-12">
@@ -348,36 +351,6 @@ export function HomePage({
                   <span className="inline-flex items-center gap-1">
                     <Briefcase className="h-3 w-3" /> Internship
                   </span>
-                </div>
-              </button>
-            )}
-
-            {/* Floating Card 3: Trending */}
-            {heroCardRight && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardRight)}
-                className="glass-panel card-interactive absolute top-24 right-0 z-20 hidden w-[210px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 md:block"
-              >
-                <span className="absolute -top-2.5 right-3 rounded-full bg-sky-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
-                  Trending
-                </span>
-                <div className="flex items-center gap-2">
-                  <CompanyLogo company={heroCardRight.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white">
-                      {heroCardRight.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
-                      {heroCardRight.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
-                  <span>{heroCardRight.city}</span>
-                  <span>·</span>
-                  <span>{heroCardRight.duration}</span>
                 </div>
               </button>
             )}
