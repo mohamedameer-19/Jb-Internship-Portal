@@ -115,7 +115,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                 { label: 'GitHub', href: 'https://github.com/mohamedameer-19/Jb-Internship-Portal', Icon: Github },
                 { label: 'LinkedIn', href: 'https://www.linkedin.com', Icon: Linkedin },
                 { label: 'X / Twitter', href: 'https://x.com', Icon: Twitter },
-                { label: 'Website', href: 'https://winora-job-internship-portal.vercel.app', Icon: Globe },
+                { label: 'Website', href: 'https://thiran-x-job-internship-portal.vercel.app', Icon: Globe },
               ].map(({ label, href, Icon }) => (
                 <a
                   key={label}
