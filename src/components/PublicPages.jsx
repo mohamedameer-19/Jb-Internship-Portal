@@ -139,24 +139,6 @@ export function HomePage({
     });
   };
 
-  const heroCardTop = featured[0] || latestJobs[0] || activeRoles[0];
-  const heroCardMid =
-    latestInternships.find((i) => i.company_id !== heroCardTop?.company_id) ||
-    activeRoles.find((r) => r.job_id !== heroCardTop?.job_id) ||
-    latestInternships[0] ||
-    heroCardTop;
-  const heroCardRight =
-    activeRoles.find(
-      (r) =>
-        r.job_id !== heroCardTop?.job_id &&
-        r.job_id !== heroCardMid?.job_id &&
-        r.company_id !== heroCardTop?.company_id &&
-        r.company_id !== heroCardMid?.company_id
-    ) ||
-    latestJobs[1] ||
-    activeRoles[2] ||
-    heroCardTop;
-
   return (
     <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
@@ -252,165 +234,49 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative flex min-h-[370px] w-full items-stretch justify-end sm:min-h-[420px]">
-            {/* Ambient Electric Blue & Violet Aura Behind Portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-12 h-[350px] w-[380px] rounded-full bg-gradient-to-tr from-[#1677FF]/25 via-[#812BFF]/30 to-[#E02BFF]/20 blur-3xl"
-            />
-            {/* Paper airplane + dashed trail top-right */}
-            <svg
-              viewBox="0 0 110 85"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute top-2 right-2 z-20 hidden h-20 w-24 sm:block"
-            >
-              <path
-                d="M12 64 C28 60, 42 52, 46 38 C50 24, 34 26, 36 38 C38 50, 62 38, 76 24"
-                stroke="rgba(226,232,240,0.65)"
-                strokeWidth="1.8"
-                strokeDasharray="4 4"
-                strokeLinecap="round"
-              />
-              <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#E02BFF" />
-            </svg>
-
-            {/* Portrait Image blended seamlessly with radial edge mask (man sits at ~61% horizontal, leaving clean space on left & right for floating cards) */}
-            <div
-              className="relative h-[370px] w-full overflow-hidden sm:h-[420px]"
-              style={{
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 88% 95% at 58% 48%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)',
-                maskImage:
-                  'radial-gradient(ellipse 88% 95% at 58% 48%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)',
-              }}
-            >
+          {/* Right Candidate & Opportunities Composition (Direct Matched Showcase) */}
+          <div className="relative flex min-h-[360px] w-full items-stretch justify-end sm:min-h-[430px]">
+            <div className="relative h-[360px] w-full overflow-hidden sm:h-[430px]">
               <img
                 src="/images/hero-thiranx-portrait.jpg"
-                alt="THIRANX candidate seated at laptop looking toward verified opportunities"
-                className="h-full w-full scale-[1.06] object-cover object-[52%_20%]"
+                alt="THIRANX candidate surrounded by live job, internship, and career growth cards"
+                className="h-full w-full object-cover object-center sm:object-[62%_top]"
+              />
+              {/* Seamless edge blend removing any cropped edge seam or partial lower-left corner fragment */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 20% 24% at 5% 88%, #080817 42%, rgba(8,8,23,0) 100%), linear-gradient(90deg, #080817 0%, rgba(8,8,23,0) 10%), linear-gradient(270deg, #080817 0%, rgba(8,8,23,0) 5%), linear-gradient(0deg, #080817 0%, rgba(8,8,23,0) 10%), linear-gradient(180deg, #080817 0%, rgba(8,8,23,0) 6%)',
+                }}
+              />
+              {/* Accessible Interactive Hotspots matching the visual cards */}
+              <button
+                type="button"
+                aria-label="Explore Top Pick Role"
+                onClick={() => onNavigate('jobs')}
+                className="absolute top-[6%] left-[4%] h-[28%] w-[36%] cursor-pointer rounded-2xl focus-visible:outline-2"
+              />
+              <button
+                type="button"
+                aria-label="Explore Internship Opportunities"
+                onClick={() => onNavigate('internships')}
+                className="absolute top-[36%] left-[8%] h-[26%] w-[32%] cursor-pointer rounded-2xl focus-visible:outline-2"
+              />
+              <button
+                type="button"
+                aria-label="Explore Trending Opportunities"
+                onClick={() => onNavigate('jobs')}
+                className="absolute top-[22%] right-[3%] h-[25%] w-[28%] cursor-pointer rounded-2xl focus-visible:outline-2"
+              />
+              <button
+                type="button"
+                aria-label="Grow your career with Career Tools"
+                onClick={() => onNavigate('career-tools')}
+                className="absolute right-[4%] bottom-[16%] h-[20%] w-[26%] cursor-pointer rounded-full focus-visible:outline-2"
               />
             </div>
-
-            {/* Handwritten Callout Script */}
-            <div className="font-script pointer-events-none absolute bottom-14 left-3 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-16 sm:left-6 sm:text-3xl">
-              Your Next Step
-              <br />
-              Starts Here ↗
-            </div>
-
-            {/* Floating Card 1: Top Pick (Open Dark Zone Left of Portrait) */}
-            {heroCardTop && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardTop)}
-                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
-              >
-                <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#812BFF] to-[#E02BFF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
-                  <Star className="h-2.5 w-2.5" /> Top Pick
-                </span>
-                <div className="flex items-center gap-2">
-                  <CompanyLogo company={heroCardTop.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white">
-                      {heroCardTop.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
-                      {heroCardTop.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-[#B9B8D5]">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3" /> {heroCardTop.work_mode}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Briefcase className="h-3 w-3" /> {heroCardTop.duration}
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {/* Floating Card 2: Internship New (Open Dark Zone Left of Shoulder) */}
-            {heroCardMid && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardMid)}
-                className="glass-panel card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
-              >
-                <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
-                  New
-                </span>
-                <div className="flex items-center gap-2">
-                  <CompanyLogo company={heroCardMid.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white">
-                      {heroCardMid.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
-                      {heroCardMid.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-[#B9B8D5]">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3" /> {heroCardMid.work_mode}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Briefcase className="h-3 w-3" /> Internship
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {/* Floating Card 3: Trending (Clean Right Margin beside Shoulder, never touching face) */}
-            {heroCardRight && (
-              <button
-                type="button"
-                onClick={() => onOpenOpportunity(heroCardRight)}
-                className="glass-panel card-interactive absolute top-24 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
-              >
-                <span className="absolute -top-2.5 right-3 rounded-full bg-[#1677FF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
-                  Trending
-                </span>
-                <div className="flex items-center gap-2">
-                  <CompanyLogo company={heroCardRight.company} size="md" />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-bold text-white">
-                      {heroCardRight.title}
-                    </p>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
-                      {heroCardRight.company?.name}
-                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-2.5 text-[11px] text-[#B9B8D5]">
-                  <span className="truncate">{heroCardRight.city}</span>
-                  <span>·</span>
-                  <span>{heroCardRight.work_mode}</span>
-                </div>
-              </button>
-            )}
-
-            {/* Grow your career CTA */}
-            <button
-              type="button"
-              onClick={() => onNavigate('career-tools')}
-              className="btn-accent btn-press absolute right-2 bottom-10 z-20 flex -rotate-2 items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white transition-transform hover:rotate-0"
-            >
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15">
-                <TrendingUp className="h-4 w-4 text-white" />
-              </div>
-              <div className="leading-tight">
-                <span className="block">Grow your</span>
-                <span className="block">career</span>
-              </div>
-              <ArrowRight className="h-4 w-4" />
-            </button>
           </div>
         </div>
 
