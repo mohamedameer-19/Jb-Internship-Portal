@@ -144,22 +144,33 @@ export function HomePage({
   const heroCardRight = latestJobs[1] || activeRoles[2] || heroCardTop;
 
   return (
-    <div className="space-y-12 pb-10">
-      {/* HERO SECTION (Midnight Space + Floating Cards + Glowing Search Dock) */}
-      <section className="panel-enter relative overflow-hidden pt-2 pb-4 sm:pt-4">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+    <div className="pb-4">
+      {/* FULL-HERO LANDING COMPOSITION */}
+      <section className="panel-enter relative overflow-hidden pt-2 sm:pt-4">
+        <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_1fr] lg:items-end">
           {/* Left Typography + 4 Neon Trust Badges */}
-          <div className="relative z-10 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-violet-200">
+          <div className="relative z-20 space-y-6 pb-4 lg:pb-12">
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
 
-            <div className="space-y-2">
-              <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+            <div className="space-y-3">
+              <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
                 Find the work <br />
                 that{' '}
                 <span className="relative inline-block">
                   <span className="text-gradient-brand">moves you</span>
+                  {/* Radial decorative splash accents matching reference */}
+                  <svg
+                    viewBox="0 0 38 42"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-5 -right-8 hidden h-9 w-8 sm:block"
+                  >
+                    <path d="M8 22 L18 6" stroke="#F472B6" strokeWidth="4" strokeLinecap="round" />
+                    <path d="M18 28 L31 18" stroke="#A855F7" strokeWidth="4" strokeLinecap="round" />
+                    <path d="M18 36 L33 34" stroke="#38BDF8" strokeWidth="3.5" strokeLinecap="round" />
+                  </svg>
                   <svg
                     viewBox="0 0 240 16"
                     fill="none"
@@ -182,8 +193,8 @@ export function HomePage({
                   </svg>
                 </span>
               </h1>
-              <p className="max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Discover trusted jobs and internships from verified companies — matched to your skills, CGPA, and location. <strong className="font-semibold text-white">Your Success Starts Here.</strong>
+              <p className="max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+                Discover trusted jobs and internships from real companies — matched to your skills, goals and location.
               </p>
             </div>
 
@@ -193,26 +204,26 @@ export function HomePage({
                 {
                   icon: Star,
                   label: 'Verified companies',
-                  ring: 'border-violet-400/70 bg-violet-500/20 text-violet-300 shadow-[0_0_20px_-4px_rgba(168,85,247,0.6)]',
+                  ring: 'bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-[0_0_24px_-2px_rgba(168,85,247,0.75)]',
                 },
                 {
                   icon: ShieldCheck,
                   label: 'Safe & transparent',
-                  ring: 'border-indigo-400/70 bg-indigo-500/20 text-indigo-300 shadow-[0_0_20px_-4px_rgba(99,102,241,0.55)]',
+                  ring: 'border border-indigo-400/70 bg-indigo-500/20 text-indigo-300 shadow-[0_0_20px_-4px_rgba(99,102,241,0.55)]',
                 },
                 {
                   icon: Users,
-                  label: 'Smart skill matching',
-                  ring: 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-300 shadow-[0_0_20px_-4px_rgba(217,70,239,0.55)]',
+                  label: 'Opportunities for everyone',
+                  ring: 'border border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-300 shadow-[0_0_20px_-4px_rgba(217,70,239,0.55)]',
                 },
                 {
                   icon: Zap,
                   label: 'Faster applications',
-                  ring: 'border-sky-400/70 bg-sky-500/20 text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.6)]',
+                  ring: 'border border-sky-400/70 bg-sky-500/20 text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.6)]',
                 },
               ].map(({ icon: Icon, label, ring }) => (
                 <div key={label} className="flex items-center gap-2.5">
-                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${ring}`}>
+                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${ring}`}>
                     <Icon className="h-4 w-4" />
                   </div>
                   <span className="text-[11px] font-semibold leading-tight text-slate-200">
@@ -223,13 +234,30 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Right Portrait Showcase + Floating Interactive Job Cards */}
-          <div className="relative mx-auto flex min-h-[370px] w-full max-w-[540px] items-end justify-end sm:min-h-[420px]">
-            {/* Portrait Image blended seamlessly into midnight background */}
-            <div className="relative h-[360px] w-[88%] overflow-hidden rounded-3xl sm:h-[410px]">
+          {/* Right Portrait Showcase + Floating Interactive Cards */}
+          <div className="relative mx-auto flex min-h-[370px] w-full max-w-[560px] items-end justify-end sm:min-h-[430px]">
+            {/* Paper airplane + dashed trail top-right */}
+            <svg
+              viewBox="0 0 110 85"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-2 z-20 hidden h-20 w-24 sm:block"
+            >
+              <path
+                d="M12 64 C28 60, 42 52, 46 38 C50 24, 34 26, 36 38 C38 50, 62 38, 76 24"
+                stroke="rgba(226,232,240,0.65)"
+                strokeWidth="1.8"
+                strokeDasharray="4 4"
+                strokeLinecap="round"
+              />
+              <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#EC4899" />
+            </svg>
+
+            {/* Portrait Image blended seamlessly behind search dock */}
+            <div className="relative h-[360px] w-[90%] overflow-hidden rounded-t-3xl sm:h-[430px]">
               <img
                 src="/images/hero-midnight.jpg"
-                alt="WINORA career talent looking toward verified opportunities"
+                alt="WINORA candidate looking toward verified opportunities"
                 className="h-full w-full object-cover object-top"
               />
               <div
@@ -237,13 +265,13 @@ export function HomePage({
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.45) 28%, rgba(7,8,18,0) 58%), linear-gradient(0deg, #070812 2%, rgba(7,8,18,0.2) 32%, rgba(7,8,18,0) 65%)',
+                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.4) 30%, rgba(7,8,18,0) 60%), linear-gradient(0deg, #070812 0%, rgba(7,8,18,0.18) 28%, rgba(7,8,18,0) 58%)',
                 }}
               />
             </div>
 
             {/* Handwritten Callout Script */}
-            <div className="font-script pointer-events-none absolute bottom-16 left-2 z-20 -rotate-6 text-xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-24 sm:left-16 sm:text-2xl">
+            <div className="font-script pointer-events-none absolute bottom-14 left-4 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-20 sm:left-20 sm:text-3xl">
               Your Next Step
               <br />
               Starts Here ↗
@@ -254,31 +282,29 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardTop)}
-                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[235px] -rotate-2 rounded-2xl p-3.5 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[255px]"
+                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[235px] -rotate-3 rounded-2xl p-3.5 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[260px]"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <CompanyLogo company={heroCardTop.company} size="md" />
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-xs font-bold text-white sm:text-sm">
-                        {heroCardTop.title}
-                      </p>
-                      <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
-                        {heroCardTop.company?.name}
-                        <CheckCircle2 className="h-3 w-3 text-sky-400" />
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   <Star className="h-2.5 w-2.5" /> Top Pick
                 </span>
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
+                <div className="flex items-center gap-2.5">
+                  <CompanyLogo company={heroCardTop.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white sm:text-sm">
+                      {heroCardTop.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
+                      {heroCardTop.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center gap-3 text-[11px] text-slate-300">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-sky-400" /> {heroCardTop.work_mode}
+                    <MapPin className="h-3 w-3 text-slate-300" /> {heroCardTop.work_mode}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Briefcase className="h-3 w-3 text-violet-300" /> {heroCardTop.duration}
+                    <Briefcase className="h-3 w-3 text-slate-300" /> {heroCardTop.duration}
                   </span>
                 </div>
               </button>
@@ -289,29 +315,30 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardMid)}
-                className="glass-panel card-interactive absolute top-36 left-2 z-20 hidden w-[230px] rounded-2xl p-3 text-left sm:block"
+                className="glass-panel card-interactive absolute top-32 left-2 z-20 hidden w-[235px] rounded-2xl p-3 text-left sm:block"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <CompanyLogo company={heroCardMid.company} size="md" />
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-xs font-bold text-white">
-                        {heroCardMid.title}
-                      </p>
-                      <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
-                        {heroCardMid.company?.name}
-                        <CheckCircle2 className="h-3 w-3 text-sky-400" />
-                      </p>
-                    </div>
+                <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
+                  New
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <CompanyLogo company={heroCardMid.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white">
+                      {heroCardMid.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
+                      {heroCardMid.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
+                    </p>
                   </div>
-                  <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-slate-950">
-                    New
-                  </span>
                 </div>
                 <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
-                  <span>{heroCardMid.work_mode}</span>
-                  <span>·</span>
-                  <span className="font-semibold text-emerald-300">{heroCardMid.stipend}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> {heroCardMid.work_mode}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Briefcase className="h-3 w-3" /> Internship
+                  </span>
                 </div>
               </button>
             )}
@@ -321,19 +348,28 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardRight)}
-                className="glass-panel card-interactive absolute top-28 right-0 z-20 hidden w-[205px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 md:block"
+                className="glass-panel card-interactive absolute top-24 right-0 z-20 hidden w-[210px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 md:block"
               >
-                <div className="flex items-center justify-between gap-1.5">
-                  <p className="truncate font-display text-xs font-bold text-white">
-                    {heroCardRight.title}
-                  </p>
-                  <span className="shrink-0 rounded-full bg-sky-500/20 px-2 py-0.5 text-[9px] font-bold text-sky-300 ring-1 ring-sky-400/40">
-                    Trending
-                  </span>
+                <span className="absolute -top-2.5 right-3 rounded-full bg-sky-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
+                  Trending
+                </span>
+                <div className="flex items-center gap-2">
+                  <CompanyLogo company={heroCardRight.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white">
+                      {heroCardRight.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
+                      {heroCardRight.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-sky-400" />
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-1 truncate text-[11px] text-slate-300">
-                  {heroCardRight.company?.name} · {heroCardRight.city}
-                </p>
+                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
+                  <span>{heroCardRight.city}</span>
+                  <span>·</span>
+                  <span>{heroCardRight.duration}</span>
+                </div>
               </button>
             )}
 
@@ -341,23 +377,28 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onNavigate('career-tools')}
-              className="btn-accent btn-press absolute right-2 bottom-4 z-20 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white"
+              className="btn-accent btn-press absolute right-2 bottom-10 z-20 flex -rotate-2 items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white transition-transform hover:rotate-0"
             >
-              <TrendingUp className="h-4 w-4 text-sky-200" />
-              <span>Grow your career</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15">
+                <TrendingUp className="h-4 w-4 text-white" />
+              </div>
+              <div className="leading-tight">
+                <span className="block">Grow your</span>
+                <span className="block">career</span>
+              </div>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* FULL-WIDTH GLOWING SEARCH DOCK */}
+        {/* FULL-WIDTH GLOWING SEARCH DOCK (Overlapping Portrait Base) */}
         <form
           onSubmit={handleHeroSearch}
-          className="glow-search-dock relative z-20 mt-4 rounded-3xl p-4 sm:p-5"
+          className="glow-search-dock relative z-30 -mt-3 rounded-3xl p-4 sm:-mt-5 sm:p-5"
         >
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.45fr_1.05fr_0.9fr_auto] lg:items-center">
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
-              <Search className="h-5 w-5 shrink-0 text-sky-400" />
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+              <Search className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">
                   Job title, skill or keyword
@@ -372,8 +413,8 @@ export function HomePage({
               </div>
             </label>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
-              <MapPin className="h-5 w-5 shrink-0 text-violet-400" />
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+              <MapPin className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">Location</span>
                 <input
@@ -386,8 +427,8 @@ export function HomePage({
               </div>
             </label>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
-              <Briefcase className="h-5 w-5 shrink-0 text-fuchsia-400" />
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+              <Briefcase className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">Job type</span>
                 <select
@@ -411,13 +452,13 @@ export function HomePage({
           </div>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-            <span className="mr-1 font-medium text-slate-400">Popular searches:</span>
+            <span className="mr-1 font-medium text-slate-300">Popular searches:</span>
             {['Remote', 'AI & ML', 'Full-Stack', 'Cybersecurity', 'Data', 'UI/UX'].map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => onLaunchSearch({ query: tag, location: '', category: 'all' })}
-                className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[11px] font-semibold text-violet-100 transition-colors hover:border-sky-400 hover:bg-violet-500/25"
+                className="rounded-full border border-violet-500/35 bg-violet-500/10 px-3.5 py-1 text-[11px] font-semibold text-violet-100 transition-colors hover:border-sky-400 hover:bg-violet-500/25"
               >
                 {tag}
               </button>
@@ -425,256 +466,65 @@ export function HomePage({
           </div>
         </form>
 
-        {/* 3-COLUMN VALUE PROPOSITION STRIP */}
-        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl border border-violet-500/20 bg-[var(--bg-secondary)]/85 p-5 sm:grid-cols-3 sm:p-6">
-          {[
-            {
-              icon: Zap,
-              title: 'Real opportunities',
-              desc: `${activeRoles.length} verified jobs & internships active with deadline checks.`,
-              ring: 'border-sky-400/70 bg-sky-500/15 text-sky-400 shadow-[0_0_24px_-4px_rgba(56,189,248,0.55)]',
-            },
-            {
-              icon: Target,
-              title: 'Personalized for you',
-              desc: 'Get smart CGPA, batch & skill gap matching before applying.',
-              ring: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-400 shadow-[0_0_24px_-4px_rgba(52,211,153,0.55)]',
-            },
-            {
-              icon: Heart,
-              title: 'Make an impact',
-              desc: `${trustedCompanies.length} verified employers with live status tracking.`,
-              ring: 'border-pink-400/70 bg-pink-500/15 text-pink-400 shadow-[0_0_24px_-4px_rgba(236,72,153,0.55)]',
-            },
-          ].map(({ icon: Icon, title, desc, ring }) => (
-            <div key={title} className="flex items-center gap-3.5">
-              <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${ring}`}>
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="font-display text-sm font-bold text-white">{title}</h2>
-                <p className="text-xs text-[var(--text-secondary)]">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* POPULAR CATEGORIES */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-              Popular Categories
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Jump straight into curated openings by domain.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('jobs')}
-            className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-          >
-            All Categories →
-          </button>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => {
-            const count = activeRoles.filter((j) => j.category === cat.name).length;
-            return (
+        {/* ARCHED BOTTOM VALUE BAR */}
+        <div className="mt-7 rounded-t-[2.25rem] border border-b-0 border-violet-500/30 bg-[#090b1b]/95 px-6 py-6 shadow-[0_-12px_40px_-20px_rgba(124,58,237,0.45)] sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button
-                key={cat.category_id}
                 type="button"
-                onClick={() => onLaunchSearch({ query: '', location: '', category: cat.name })}
-                className="card-interactive flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+                onClick={() => onNavigate('jobs')}
+                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90"
               >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-sky-400/80 bg-sky-500/15 text-sky-400 shadow-[0_0_24px_-2px_rgba(56,189,248,0.65)]">
+                  <Zap className="h-5 w-5" />
+                </div>
                 <div>
-                  <h3 className="font-display text-base font-bold text-[var(--text-main)]">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">{cat.description}</p>
+                  <h2 className="font-display text-sm font-bold text-white">Real opportunities</h2>
+                  <p className="text-xs text-slate-300">
+                    {activeRoles.length} verified jobs &amp; internships live.
+                  </p>
                 </div>
-                <span className="status-accent shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold">
-                  {count} roles
-                </span>
               </button>
-            );
-          })}
-        </div>
-      </section>
 
-      {/* FEATURED OPPORTUNITIES */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-              Featured Opportunities
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Hand-picked verified openings with strong compensation and mentorship.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('jobs')}
-            className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-          >
-            Explore All →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {featured.map((job) => (
-            <OpportunityCard
-              key={job.job_id}
-              job={job}
-              isSaved={savedIds.includes(job.job_id)}
-              onToggleSave={onToggleSave}
-              onOpen={onOpenOpportunity}
-              onApply={onApply}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* LATEST JOBS & LATEST INTERNSHIPS */}
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {/* Latest Jobs */}
-        <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-extrabold text-[var(--text-main)]">
-              Latest Jobs
-            </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('jobs')}
-              className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-            >
-              View All Jobs →
-            </button>
-          </div>
-          <div className="space-y-3">
-            {latestJobs.map((job) => (
-              <CompactRowCard
-                key={job.job_id}
-                job={job}
-                onOpen={onOpenOpportunity}
-                onApply={onApply}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Latest Internships */}
-        <div className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-extrabold text-[var(--text-main)]">
-              Latest Internships
-            </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('internships')}
-              className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-            >
-              View All Internships →
-            </button>
-          </div>
-          <div className="space-y-3">
-            {latestInternships.map((job) => (
-              <CompactRowCard
-                key={job.job_id}
-                job={job}
-                onOpen={onOpenOpportunity}
-                onApply={onApply}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* RECOMMENDED OPPORTUNITIES */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
-              Smart Matching Engine
-            </p>
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-              Recommended Opportunities
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('career-tools')}
-            className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-          >
-            See How Matching Works →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {recommended.map((job) => (
-            <OpportunityCard
-              key={job.job_id}
-              job={job}
-              isSaved={savedIds.includes(job.job_id)}
-              onToggleSave={onToggleSave}
-              onOpen={onOpenOpportunity}
-              onApply={onApply}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* TRUSTED COMPANIES */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-              Trusted Companies
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Verified domains, fast recruiter response rates, and transparent hiring records.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('companies')}
-            className="text-xs font-bold text-[var(--accent-text)] hover:underline"
-          >
-            All Companies →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {trustedCompanies.map((comp) => {
-            const count = activeRoles.filter((j) => j.company_id === comp.company_id).length;
-            return (
               <button
-                key={comp.company_id}
                 type="button"
-                onClick={() => onOpenCompany(comp.company_id)}
-                className="card-interactive flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 text-left hover:border-[var(--accent)]"
+                onClick={() => onNavigate('career-tools')}
+                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90 md:pl-6"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <CompanyLogo company={comp} />
-                    <CompanyVerificationBadge status={comp.verified_status} compact />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-bold text-[var(--text-main)]">
-                      {comp.name}
-                    </h3>
-                    <p className="text-xs text-[var(--text-secondary)]">{comp.industry}</p>
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-emerald-400/80 bg-emerald-500/15 text-emerald-400 shadow-[0_0_24px_-2px_rgba(52,211,153,0.65)]">
+                  <Target className="h-5 w-5" />
                 </div>
-                <p className="mt-4 border-t border-[var(--border-color)] pt-3 text-xs font-bold text-[var(--accent-text)]">
-                  {count} Active Role{count === 1 ? '' : 's'} →
-                </p>
+                <div>
+                  <h2 className="font-display text-sm font-bold text-white">Personalized for you</h2>
+                  <p className="text-xs text-slate-300">
+                    Get matched based on your skills and goals.
+                  </p>
+                </div>
               </button>
-            );
-          })}
+
+              <button
+                type="button"
+                onClick={() => onNavigate('companies')}
+                className="flex items-center gap-3.5 text-left transition-opacity hover:opacity-90 md:pl-6"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-pink-400/80 bg-pink-500/15 text-pink-400 shadow-[0_0_24px_-2px_rgba(236,72,153,0.65)]">
+                  <Heart className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-sm font-bold text-white">Make an impact</h2>
+                  <p className="text-xs text-slate-300">
+                    Work with {trustedCompanies.length} verified teams &amp; grow fast.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <div className="font-script hidden shrink-0 -rotate-6 text-right text-2xl font-bold leading-none text-violet-200 lg:block">
+              Your Success
+              <br />
+              Starts Here
+            </div>
+          </div>
         </div>
       </section>
     </div>

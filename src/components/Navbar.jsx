@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 
 const PUBLIC_NAV_LINKS = [
-  { id: 'home', label: 'Home' },
   { id: 'jobs', label: 'Jobs' },
   { id: 'internships', label: 'Internships' },
   { id: 'companies', label: 'Companies' },
@@ -48,61 +47,73 @@ export default function Navbar({
     <header className="sticky top-0 z-40 border-b border-[var(--border-color)]/50 bg-transparent">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-16 items-center justify-between gap-4">
-          {/* WINORA Logo */}
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('home');
-              setMobileMenuOpen(false);
-            }}
-            className="btn-press flex items-center gap-2.5 text-left"
-          >
-            <div className="btn-accent flex h-9 w-9 items-center justify-center rounded-xl text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white sm:text-xl">
-                WINORA
-              </span>
-            </div>
-          </button>
-
-          {/* Desktop Public Navigation Links */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Public navigation">
-            {PUBLIC_NAV_LINKS.map((link) => {
-              const isActive = currentPage === link.id;
-              return (
-                <button
-                  key={link.id}
-                  type="button"
-                  onClick={() => onNavigate(link.id)}
-                  className={`rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors xl:text-sm ${
-                    isActive
-                      ? 'bg-[var(--bg-card)] text-[var(--accent-text)] ring-1 ring-[var(--border-color)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)]/60 hover:text-[var(--text-main)]'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right Actions: Search Icon, Theme, Login / Sign Up or Dashboard */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8">
+            {/* WINORA Logo */}
             <button
               type="button"
-              onClick={() => setSearchOpen((prev) => !prev)}
-              aria-label="Quick search opportunities"
-              title="Search Jobs & Internships"
-              className={`btn-press flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
-                searchOpen
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
-                  : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent)]'
-              }`}
+              onClick={() => {
+                onNavigate('home');
+                setMobileMenuOpen(false);
+              }}
+              className="btn-press flex items-center gap-2.5 text-left"
             >
-              {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+              <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+                <defs>
+                  <linearGradient id="winora-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#38BDF8" />
+                    <stop offset="52%" stopColor="#8B5CF6" />
+                    <stop offset="100%" stopColor="#EC4899" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M4 8 L10 28 L16 14 L22 28 L28 8 L33 8 L25 30 L19 30 L16 21 L13 30 L7 30 L1 8 Z"
+                  fill="url(#winora-mark)"
+                />
+              </svg>
+              <span className="font-display text-lg font-extrabold tracking-[0.16em] text-white sm:text-xl">
+                WINORA
+              </span>
             </button>
+
+            {/* Desktop Public Navigation Links */}
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Public navigation">
+              {PUBLIC_NAV_LINKS.map((link) => {
+                const isActive = currentPage === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => onNavigate(link.id)}
+                    className={`rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-sm ${
+                      isActive
+                        ? 'text-white underline decoration-violet-400 decoration-2 underline-offset-8'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Right Actions: For Employers, Sign in, Create profile */}
+          <div className="flex items-center gap-3">
+            {currentPage !== 'home' && (
+              <button
+                type="button"
+                onClick={() => setSearchOpen((prev) => !prev)}
+                aria-label="Quick search opportunities"
+                title="Search Jobs & Internships"
+                className={`btn-press flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                  searchOpen
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
+                    : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent)]'
+                }`}
+              >
+                {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+              </button>
+            )}
 
             {session ? (
               <div className="hidden items-center gap-2 sm:flex">
@@ -125,18 +136,25 @@ export default function Navbar({
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-2 sm:flex">
+              <div className="hidden items-center gap-4 sm:flex">
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-white"
+                  className="text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-sm"
+                >
+                  For Employers
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('login')}
+                  className="text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-sm"
                 >
                   Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
-                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold"
+                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold xl:text-sm"
                 >
                   Create profile <ArrowRight className="h-3.5 w-3.5" />
                 </button>
