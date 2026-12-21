@@ -168,8 +168,8 @@ export function HomePage({
         <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[0.92fr_1.18fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Glowing Trust Rings */}
           <div className="relative z-20 flex flex-col items-start justify-start space-y-5 pt-3 pb-4 lg:pt-5 lg:pb-14">
-            <span className="inline-flex self-start items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
-              <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
+            <span className="neon-pill inline-flex self-start items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-100">
+              <Users className="h-3.5 w-3.5 text-[#00BFFF]" /> Opportunities for Everyone
             </span>
 
             <div className="space-y-4">
@@ -416,7 +416,7 @@ export function HomePage({
           className="glow-search-dock relative z-30 -mt-7 rounded-3xl p-4 sm:-mt-10 sm:p-5"
         >
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.45fr_1.05fr_0.9fr_auto] lg:items-center">
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+            <label className="neon-field flex items-center gap-3 rounded-2xl px-4 py-3">
               <Search className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">
@@ -432,7 +432,7 @@ export function HomePage({
               </div>
             </label>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+            <label className="neon-field flex items-center gap-3 rounded-2xl px-4 py-3">
               <MapPin className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">Location</span>
@@ -446,7 +446,7 @@ export function HomePage({
               </div>
             </label>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-4 py-3 focus-within:border-sky-400">
+            <label className="neon-field flex items-center gap-3 rounded-2xl px-4 py-3">
               <Briefcase className="h-5 w-5 shrink-0 text-white" />
               <div className="min-w-0 flex-1">
                 <span className="block text-xs font-bold text-white">Job type</span>
@@ -477,7 +477,7 @@ export function HomePage({
                 key={tag}
                 type="button"
                 onClick={() => onLaunchSearch({ query: tag, location: '', category: 'all' })}
-                className="rounded-full border border-violet-500/35 bg-violet-500/10 px-3.5 py-1 text-[11px] font-semibold text-violet-100 transition-colors hover:border-sky-400 hover:bg-violet-500/25"
+                className="neon-pill btn-press rounded-full px-3.5 py-1 text-[11px] font-semibold text-white transition-all hover:brightness-125"
               >
                 {tag}
               </button>
@@ -486,7 +486,7 @@ export function HomePage({
         </form>
 
         {/* ARCHED BOTTOM VALUE BAR */}
-        <div className="mt-7 rounded-t-[36px] border border-b-0 border-[#812BFF]/40 bg-[#101027]/95 px-6 py-6 shadow-[0_-12px_32px_-16px_rgba(129,43,255,0.4)] sm:px-8">
+        <div className="glass-panel mt-7 rounded-t-[36px] rounded-b-none border-b-0 px-6 py-6 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button
@@ -1083,7 +1083,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
   return (
     <article
       onClick={() => onOpen(job)}
-      className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 sm:p-6 hover:border-[var(--accent)]"
+      className="neon-card card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 sm:p-6"
     >
       <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-3">
