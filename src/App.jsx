@@ -711,6 +711,7 @@ export default function App() {
             jobs={jobs}
             applications={applications}
             savedIds={savedIds}
+            initialFilters={publicSearchFilters}
             onToggleSave={handleToggleSave}
             onOpenOpportunity={handleOpenOpportunity}
             onApply={handleApply}

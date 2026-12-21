@@ -501,7 +501,7 @@ export default function AdminConsole({
           <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
             <span className="font-semibold">Brand Theme</span>
             <span className="status-accent rounded-lg px-3 py-1 font-bold">
-              Graphite + Neon Yellow
+              Midnight Obsidian + Violet
             </span>
           </div>
         </div>

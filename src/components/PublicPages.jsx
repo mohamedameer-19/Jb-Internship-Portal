@@ -15,6 +15,7 @@ import {
   Flag,
   Globe,
   GraduationCap,
+  Heart,
   IndianRupee,
   Layers,
   Mail,
@@ -25,9 +26,11 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  Star,
   Target,
   TrendingUp,
   Users,
+  Zap,
 } from 'lucide-react';
 import {
   ApplicationStatusPill,
@@ -101,6 +104,7 @@ export function HomePage({
 }) {
   const [query, setQuery] = useState('');
   const [locationFilter, setLocationFilter] = useState('');
+  const [opportunityType, setOpportunityType] = useState('all');
 
   const enriched = useEnriched(jobs, companies, applications, student);
   const activeRoles = useMemo(() => enriched.filter((j) => !j.expired), [enriched]);
@@ -127,115 +131,332 @@ export function HomePage({
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
-    onLaunchSearch({ query, location: locationFilter, category: 'all' });
+    onLaunchSearch({
+      query,
+      location: locationFilter,
+      category: 'all',
+      type: opportunityType,
+    });
   };
+
+  const heroCardTop = featured[0] || latestJobs[0] || activeRoles[0];
+  const heroCardMid = latestInternships[0] || activeRoles[1] || heroCardTop;
+  const heroCardRight = latestJobs[1] || activeRoles[2] || heroCardTop;
 
   return (
     <div className="space-y-12 pb-10">
-      {/* HERO SECTION */}
-      <section className="panel-enter relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-10 lg:p-12">
-
-        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div className="space-y-6">
-            <span className="status-accent inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="h-3.5 w-3.5" /> Verified Career Marketplace
+      {/* HERO SECTION (Midnight Space + Floating Cards + Glowing Search Dock) */}
+      <section className="panel-enter relative overflow-hidden pt-2 pb-4 sm:pt-4">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          {/* Left Typography + 4 Neon Trust Badges */}
+          <div className="relative z-10 space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-violet-200">
+              <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
-            <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--text-main)] sm:text-5xl lg:text-6xl">
-              Your Success <span className="text-[var(--accent-text)]">Starts Here.</span>
-            </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Discover the best jobs, internships and career opportunities from top companies, all in one place.
-            </p>
 
-            {/* LARGE SEARCH BAR */}
-            <form
-              onSubmit={handleHeroSearch}
-              className="grid grid-cols-1 gap-2.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-2.5 shadow-lg sm:grid-cols-[1.5fr_1fr_auto]"
-            >
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Role, skills, or company..."
-                  className="w-full rounded-xl border border-transparent bg-[var(--bg-input)] py-3 pr-3 pl-10 text-sm text-[var(--text-main)] placeholder-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
-                />
-              </div>
-              <div className="relative">
-                <MapPin className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
-                <input
-                  type="text"
-                  value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                  placeholder="City or district..."
-                  className="w-full rounded-xl border border-transparent bg-[var(--bg-input)] py-3 pr-3 pl-10 text-sm text-[var(--text-main)] placeholder-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn-accent btn-press inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
-              >
-                Search <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
+            <div className="space-y-2">
+              <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+                Find the work <br />
+                that{' '}
+                <span className="relative inline-block">
+                  <span className="text-gradient-brand">moves you</span>
+                  <svg
+                    viewBox="0 0 240 16"
+                    fill="none"
+                    aria-hidden="true"
+                    className="mt-0.5 h-3 w-full"
+                  >
+                    <defs>
+                      <linearGradient id="winora-underline" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#38BDF8" />
+                        <stop offset="55%" stopColor="#8B5CF6" />
+                        <stop offset="100%" stopColor="#EC4899" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M4 11 C75 2, 165 2, 236 10"
+                      stroke="url(#winora-underline)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
+              <p className="max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                Discover trusted jobs and internships from verified companies — matched to your skills, CGPA, and location. <strong className="font-semibold text-white">Your Success Starts Here.</strong>
+              </p>
+            </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-              <span>Popular:</span>
-              {['Python', 'React.js', 'AI & ML', 'Bengaluru', 'Remote'].map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => onLaunchSearch({ query: tag, location: '', category: 'all' })}
-                  className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1 font-medium text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
-                >
-                  {tag}
-                </button>
+            {/* 4 Circular Neon Trust Badges */}
+            <div className="grid grid-cols-2 gap-4 pt-1 sm:grid-cols-4 sm:gap-3">
+              {[
+                {
+                  icon: Star,
+                  label: 'Verified companies',
+                  ring: 'border-violet-400/70 bg-violet-500/20 text-violet-300 shadow-[0_0_20px_-4px_rgba(168,85,247,0.6)]',
+                },
+                {
+                  icon: ShieldCheck,
+                  label: 'Safe & transparent',
+                  ring: 'border-indigo-400/70 bg-indigo-500/20 text-indigo-300 shadow-[0_0_20px_-4px_rgba(99,102,241,0.55)]',
+                },
+                {
+                  icon: Users,
+                  label: 'Smart skill matching',
+                  ring: 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-300 shadow-[0_0_20px_-4px_rgba(217,70,239,0.55)]',
+                },
+                {
+                  icon: Zap,
+                  label: 'Faster applications',
+                  ring: 'border-sky-400/70 bg-sky-500/20 text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.6)]',
+                },
+              ].map(({ icon: Icon, label, ring }) => (
+                <div key={label} className="flex items-center gap-2.5">
+                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${ring}`}>
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <span className="text-[11px] font-semibold leading-tight text-slate-200">
+                    {label}
+                  </span>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Right Highlight Summary + Statistics */}
-          <div className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 shadow-md">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
-                Smart Opportunity Matching
-              </p>
-              <h2 className="mt-1 font-display text-lg font-bold text-[var(--text-main)]">
-                Built for Genuine Hiring
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Verified employers, transparent stipends, auto-archived expired posts.
-              </p>
+          {/* Right Portrait Showcase + Floating Interactive Job Cards */}
+          <div className="relative mx-auto flex min-h-[370px] w-full max-w-[540px] items-end justify-end sm:min-h-[420px]">
+            {/* Portrait Image blended seamlessly into midnight background */}
+            <div className="relative h-[360px] w-[88%] overflow-hidden rounded-3xl sm:h-[410px]">
+              <img
+                src="/images/hero-midnight.jpg"
+                alt="WINORA career talent looking toward verified opportunities"
+                className="h-full w-full object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #070812 0%, rgba(7,8,18,0.45) 28%, rgba(7,8,18,0) 58%), linear-gradient(0deg, #070812 2%, rgba(7,8,18,0.2) 32%, rgba(7,8,18,0) 65%)',
+                }}
+              />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 border-t border-[var(--border-color)] pt-4">
-              <div className="rounded-xl bg-[var(--bg-secondary)] p-3.5">
-                <p className="font-mono-num font-display text-2xl font-extrabold text-[var(--accent-text)]">
-                  {activeRoles.length}
+            {/* Handwritten Callout Script */}
+            <div className="font-script pointer-events-none absolute bottom-16 left-2 z-20 -rotate-6 text-xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-24 sm:left-16 sm:text-2xl">
+              Your Next Step
+              <br />
+              Starts Here ↗
+            </div>
+
+            {/* Floating Card 1: Top Pick */}
+            {heroCardTop && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardTop)}
+                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[235px] -rotate-2 rounded-2xl p-3.5 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[255px]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <CompanyLogo company={heroCardTop.company} size="md" />
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-xs font-bold text-white sm:text-sm">
+                        {heroCardTop.title}
+                      </p>
+                      <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
+                        {heroCardTop.company?.name}
+                        <CheckCircle2 className="h-3 w-3 text-sky-400" />
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                  <Star className="h-2.5 w-2.5" /> Top Pick
+                </span>
+                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3 text-sky-400" /> {heroCardTop.work_mode}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Briefcase className="h-3 w-3 text-violet-300" /> {heroCardTop.duration}
+                  </span>
+                </div>
+              </button>
+            )}
+
+            {/* Floating Card 2: Internship New */}
+            {heroCardMid && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardMid)}
+                className="glass-panel card-interactive absolute top-36 left-2 z-20 hidden w-[230px] rounded-2xl p-3 text-left sm:block"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <CompanyLogo company={heroCardMid.company} size="md" />
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-xs font-bold text-white">
+                        {heroCardMid.title}
+                      </p>
+                      <p className="flex items-center gap-1 truncate text-[11px] text-slate-300">
+                        {heroCardMid.company?.name}
+                        <CheckCircle2 className="h-3 w-3 text-sky-400" />
+                      </p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-slate-950">
+                    New
+                  </span>
+                </div>
+                <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-300">
+                  <span>{heroCardMid.work_mode}</span>
+                  <span>·</span>
+                  <span className="font-semibold text-emerald-300">{heroCardMid.stipend}</span>
+                </div>
+              </button>
+            )}
+
+            {/* Floating Card 3: Trending */}
+            {heroCardRight && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardRight)}
+                className="glass-panel card-interactive absolute top-28 right-0 z-20 hidden w-[205px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 md:block"
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <p className="truncate font-display text-xs font-bold text-white">
+                    {heroCardRight.title}
+                  </p>
+                  <span className="shrink-0 rounded-full bg-sky-500/20 px-2 py-0.5 text-[9px] font-bold text-sky-300 ring-1 ring-sky-400/40">
+                    Trending
+                  </span>
+                </div>
+                <p className="mt-1 truncate text-[11px] text-slate-300">
+                  {heroCardRight.company?.name} · {heroCardRight.city}
                 </p>
-                <p className="text-xs text-[var(--text-secondary)]">Active Roles</p>
+              </button>
+            )}
+
+            {/* Floating Card 4: Grow your career CTA */}
+            <button
+              type="button"
+              onClick={() => onNavigate('career-tools')}
+              className="btn-accent btn-press absolute right-2 bottom-4 z-20 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-xs font-bold text-white"
+            >
+              <TrendingUp className="h-4 w-4 text-sky-200" />
+              <span>Grow your career</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* FULL-WIDTH GLOWING SEARCH DOCK */}
+        <form
+          onSubmit={handleHeroSearch}
+          className="glow-search-dock relative z-20 mt-4 rounded-3xl p-4 sm:p-5"
+        >
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.45fr_1.05fr_0.9fr_auto] lg:items-center">
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
+              <Search className="h-5 w-5 shrink-0 text-sky-400" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-xs font-bold text-white">
+                  Job title, skill or keyword
+                </span>
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="e.g. React, AI, Analyst"
+                  className="w-full bg-transparent text-xs text-slate-200 placeholder-slate-400 focus:outline-none"
+                />
               </div>
-              <div className="rounded-xl bg-[var(--bg-secondary)] p-3.5">
-                <p className="font-mono-num font-display text-2xl font-extrabold text-[var(--text-main)]">
-                  {trustedCompanies.length}
-                </p>
-                <p className="text-xs text-[var(--text-secondary)]">Verified Companies</p>
+            </label>
+
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
+              <MapPin className="h-5 w-5 shrink-0 text-violet-400" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-xs font-bold text-white">Location</span>
+                <input
+                  type="text"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                  placeholder="e.g. Bengaluru, Remote"
+                  className="w-full bg-transparent text-xs text-slate-200 placeholder-slate-400 focus:outline-none"
+                />
               </div>
-              <div className="rounded-xl bg-[var(--bg-secondary)] p-3.5">
-                <p className="font-mono-num font-display text-2xl font-extrabold text-[var(--text-main)]">
-                  {activeRoles.filter((j) => j.is_internship).length}
-                </p>
-                <p className="text-xs text-[var(--text-secondary)]">Internships Live</p>
+            </label>
+
+            <label className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-[var(--bg-input)] px-3.5 py-2.5 focus-within:border-sky-400">
+              <Briefcase className="h-5 w-5 shrink-0 text-fuchsia-400" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-xs font-bold text-white">Job type</span>
+                <select
+                  value={opportunityType}
+                  onChange={(e) => setOpportunityType(e.target.value)}
+                  className="w-full bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+                >
+                  <option value="all" className="bg-[#0e1024] text-white">Any</option>
+                  <option value="job" className="bg-[#0e1024] text-white">Full-Time Jobs</option>
+                  <option value="internship" className="bg-[#0e1024] text-white">Internships</option>
+                </select>
               </div>
-              <div className="rounded-xl bg-[var(--bg-secondary)] p-3.5">
-                <p className="font-mono-num font-display text-2xl font-extrabold text-[var(--text-main)]">
-                  7
-                </p>
-                <p className="text-xs text-[var(--text-secondary)]">Smart Career Tools</p>
+            </label>
+
+            <button
+              type="submit"
+              className="btn-accent btn-press inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-extrabold text-white"
+            >
+              Search opportunities <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+            <span className="mr-1 font-medium text-slate-400">Popular searches:</span>
+            {['Remote', 'AI & ML', 'Full-Stack', 'Cybersecurity', 'Data', 'UI/UX'].map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => onLaunchSearch({ query: tag, location: '', category: 'all' })}
+                className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[11px] font-semibold text-violet-100 transition-colors hover:border-sky-400 hover:bg-violet-500/25"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </form>
+
+        {/* 3-COLUMN VALUE PROPOSITION STRIP */}
+        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl border border-violet-500/20 bg-[var(--bg-secondary)]/85 p-5 sm:grid-cols-3 sm:p-6">
+          {[
+            {
+              icon: Zap,
+              title: 'Real opportunities',
+              desc: `${activeRoles.length} verified jobs & internships active with deadline checks.`,
+              ring: 'border-sky-400/70 bg-sky-500/15 text-sky-400 shadow-[0_0_24px_-4px_rgba(56,189,248,0.55)]',
+            },
+            {
+              icon: Target,
+              title: 'Personalized for you',
+              desc: 'Get smart CGPA, batch & skill gap matching before applying.',
+              ring: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-400 shadow-[0_0_24px_-4px_rgba(52,211,153,0.55)]',
+            },
+            {
+              icon: Heart,
+              title: 'Make an impact',
+              desc: `${trustedCompanies.length} verified employers with live status tracking.`,
+              ring: 'border-pink-400/70 bg-pink-500/15 text-pink-400 shadow-[0_0_24px_-4px_rgba(236,72,153,0.55)]',
+            },
+          ].map(({ icon: Icon, title, desc, ring }) => (
+            <div key={title} className="flex items-center gap-3.5">
+              <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${ring}`}>
+                <Icon className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-sm font-bold text-white">{title}</h2>
+                <p className="text-xs text-[var(--text-secondary)]">{desc}</p>
               </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -646,7 +867,15 @@ export function ExploreJobsPage({
         if (workModeFilter !== 'all' && j.work_mode !== workModeFilter) return false;
         if (loc && !`${j.city} ${j.district}`.toLowerCase().includes(loc)) return false;
         if (q) {
-          const hay = [j.title, j.description, j.company?.name, ...j.skills_required]
+          const hay = [
+            j.title,
+            j.description,
+            j.company?.name,
+            j.category,
+            j.work_mode,
+            j.city,
+            ...(j.skills_required || []),
+          ]
             .filter(Boolean)
             .join(' ')
             .toLowerCase();
@@ -781,14 +1010,20 @@ export function ExploreInternshipsPage({
   jobs,
   applications,
   savedIds,
+  initialFilters,
   onToggleSave,
   onOpenOpportunity,
   onApply,
 }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialFilters?.query || '');
   const [stipendType, setStipendType] = useState('all'); // all | paid | unpaid
   const [workMode, setWorkMode] = useState('all');
   const [hideExpired, setHideExpired] = useState(true);
+
+  useEffect(() => {
+    if (!initialFilters) return;
+    setQuery(initialFilters.query || '');
+  }, [initialFilters]);
 
   const enriched = useEnriched(jobs, companies, applications, student);
   const internships = useMemo(() => {
@@ -801,7 +1036,14 @@ export function ExploreInternshipsPage({
         if (stipendType === 'unpaid' && !j.is_unpaid) return false;
         if (workMode !== 'all' && j.work_mode !== workMode) return false;
         if (q) {
-          const hay = [j.title, j.company?.name, j.city, ...j.skills_required]
+          const hay = [
+            j.title,
+            j.company?.name,
+            j.city,
+            j.work_mode,
+            j.category,
+            ...(j.skills_required || []),
+          ]
             .filter(Boolean)
             .join(' ')
             .toLowerCase();

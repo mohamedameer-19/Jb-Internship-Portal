@@ -57,13 +57,12 @@ export default function Navbar({
             }}
             className="btn-press flex items-center gap-2.5 text-left"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs">
+            <div className="btn-accent flex h-9 w-9 items-center justify-center rounded-xl text-white">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">
-                <span className="text-[var(--text-main)]">WIN</span>
-                <span className="text-[var(--accent-text)]">ORA</span>
+              <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white sm:text-xl">
+                WINORA
               </span>
             </div>
           </button>
@@ -110,7 +109,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={goDashboard}
-                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
+                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span className="capitalize">{session.role} Portal</span>
@@ -119,7 +118,7 @@ export default function Navbar({
                   type="button"
                   onClick={onLogout}
                   title="Logout"
-                  className="btn-press inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
+                  className="btn-press inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span className="hidden xl:inline">Logout</span>
@@ -130,20 +129,16 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className={`btn-press rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    currentPage === 'login'
-                      ? 'border-[var(--accent)] text-[var(--accent-text)]'
-                      : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent)]'
-                  }`}
+                  className="px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-white"
                 >
-                  Login
+                  Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
-                  className="btn-accent btn-press rounded-xl px-4 py-2 text-xs font-bold"
+                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold"
                 >
-                  Sign Up
+                  Create profile <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}

@@ -5,51 +5,54 @@
   [data-theme='dark'] {
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-display: 'Manrope', 'Inter', sans-serif;
+    --font-script: 'Caveat', cursive;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Graphite + Neon Yellow + Soft White */
-    --bg-main: #171717;
-    --bg-secondary: #202020;
-    --bg-header: rgba(32, 32, 32, 0.96);
-    --bg-card: #262626;
-    --bg-card-hover: #2c2c2c;
-    --bg-input: #303030;
-    --border-color: #383838;
+    /* Midnight Obsidian + Electric Blue / Violet / Magenta */
+    --bg-main: #070812;
+    --bg-secondary: #0e1024;
+    --bg-header: rgba(7, 8, 18, 0.72);
+    --bg-card: #131630;
+    --bg-card-hover: #191d3f;
+    --bg-input: #0b0d1e;
+    --border-color: rgba(139, 92, 246, 0.24);
 
-    --accent: #d9ff43;
-    --accent-hover: #c4eb32;
-    --accent-ink: #171717;
-    --accent-text: #d9ff43;
-    --accent-soft-bg: rgba(217, 255, 67, 0.14);
-    --accent-soft-border: rgba(217, 255, 67, 0.35);
-    --accent-soft-text: #d9ff43;
+    --accent: #8b5cf6;
+    --accent-hover: #a855f7;
+    --accent-ink: #ffffff;
+    --accent-text: #c084fc;
+    --accent-soft-bg: rgba(139, 92, 246, 0.16);
+    --accent-soft-border: rgba(168, 85, 247, 0.42);
+    --accent-soft-text: #e9d5ff;
+    --accent-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 52%, #d946ef 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
 
-    --text-main: #f5f5f5;
-    --text-secondary: #a3a3a3;
+    --text-main: #f8fafc;
+    --text-secondary: #94a3b8;
 
     /* Semantic Status Tokens */
-    --badge-emerald-bg: rgba(16, 185, 129, 0.15);
+    --badge-emerald-bg: rgba(16, 185, 129, 0.16);
     --badge-emerald-text: #34d399;
-    --badge-emerald-border: rgba(16, 185, 129, 0.3);
+    --badge-emerald-border: rgba(52, 211, 153, 0.35);
 
-    --badge-amber-bg: rgba(245, 158, 11, 0.15);
+    --badge-amber-bg: rgba(245, 158, 11, 0.16);
     --badge-amber-text: #fbbf24;
-    --badge-amber-border: rgba(245, 158, 11, 0.3);
+    --badge-amber-border: rgba(251, 191, 36, 0.35);
 
-    --badge-red-bg: rgba(239, 68, 68, 0.15);
+    --badge-red-bg: rgba(239, 68, 68, 0.16);
     --badge-red-text: #f87171;
-    --badge-red-border: rgba(239, 68, 68, 0.3);
+    --badge-red-border: rgba(248, 113, 113, 0.35);
 
-    --badge-sky-bg: rgba(14, 165, 233, 0.15);
+    --badge-sky-bg: rgba(56, 189, 248, 0.16);
     --badge-sky-text: #38bdf8;
-    --badge-sky-border: rgba(14, 165, 233, 0.3);
+    --badge-sky-border: rgba(56, 189, 248, 0.35);
 
-    --toast-bg: #262626;
-    --toast-text: #f5f5f5;
-    --modal-backdrop: rgba(0, 0, 0, 0.75);
-    --card-hover-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
-    --scrollbar-thumb: #383838;
-    --scrollbar-thumb-hover: #525252;
+    --toast-bg: #131630;
+    --toast-text: #f8fafc;
+    --modal-backdrop: rgba(4, 5, 12, 0.8);
+    --card-hover-shadow: 0 12px 32px -12px rgba(124, 58, 237, 0.35);
+    --scrollbar-thumb: #2b2f5c;
+    --scrollbar-thumb-hover: #7c3aed;
 
     --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
@@ -59,6 +62,10 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-main);
+    background-image:
+      radial-gradient(ellipse 65% 45% at 15% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 5%, rgba(168, 85, 247, 0.16), transparent 60%);
+    background-attachment: fixed;
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -75,21 +82,46 @@
     letter-spacing: -0.02em;
   }
 
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(95deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: rgba(17, 20, 44, 0.78);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    box-shadow: 0 12px 36px -14px rgba(15, 23, 42, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glow-search-dock {
+    background: rgba(14, 17, 38, 0.88);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    box-shadow: 0 0 38px -10px rgba(124, 58, 237, 0.45), 0 0 22px -12px rgba(56, 189, 248, 0.35);
+  }
+
   .font-mono-num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Primary accent button with consistent dark ink contrast */
+/* Primary gradient accent button with crisp white contrast */
 .btn-accent {
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--accent-ink);
-  transition: transform 150ms var(--ease-out-expo), background-color 150ms ease, opacity 150ms ease;
+  box-shadow: 0 6px 22px -6px rgba(124, 58, 237, 0.6);
+  transition: transform 150ms var(--ease-out-expo), filter 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
 }
 
 .btn-accent:hover:not(:disabled) {
-  background-color: var(--accent-hover);
+  background: var(--accent-gradient-hover);
+  box-shadow: 0 8px 26px -4px rgba(168, 85, 247, 0.68);
 }
 
 .btn-accent:active:not(:disabled) {

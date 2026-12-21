@@ -8,9 +8,9 @@ import {
 } from 'lucide-react';
 
 const INTRO_CARDS = [
-  { id: 'jobs', label: 'JOBS', icon: Briefcase, delayClass: 'splash-card-1' },
-  { id: 'internships', label: 'INTERNSHIPS', icon: GraduationCap, delayClass: 'splash-card-2' },
-  { id: 'companies', label: 'COMPANIES', icon: Building2, delayClass: 'splash-card-3' },
+  { id: 'jobs', label: 'JOBS', icon: Briefcase, delayClass: 'splash-card-1', ring: 'border-sky-400/50 bg-sky-500/15 text-sky-400' },
+  { id: 'internships', label: 'INTERNSHIPS', icon: GraduationCap, delayClass: 'splash-card-2', ring: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-400' },
+  { id: 'companies', label: 'COMPANIES', icon: Building2, delayClass: 'splash-card-3', ring: 'border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-400' },
 ];
 
 export default function WelcomeSplash({ onEnter }) {
@@ -40,26 +40,29 @@ export default function WelcomeSplash({ onEnter }) {
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg-main)] px-6 text-[var(--text-main)] transition-opacity duration-400 ${
         phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(59, 130, 246, 0.2), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(168, 85, 247, 0.22), transparent 60%)',
+      }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         {/* Frame 2: WINORA Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-md">
+          <div className="btn-accent flex h-11 w-11 items-center justify-center rounded-xl text-white">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <span className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-            <span className="text-[var(--text-main)]">WIN</span>
-            <span className="text-[var(--accent-text)]">ORA</span>
+          <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-white sm:text-3xl">
+            WINORA
           </span>
         </div>
 
         {/* Frame 3: Headline */}
         <div className="space-y-1.5">
-          <h1 className="splash-h1 font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-5xl lg:text-[3.35rem]">
-            FIND OPPORTUNITIES.
+          <h1 className="splash-h1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+            FIND THE WORK THAT
           </h1>
-          <p className="splash-h2 font-display text-3xl font-extrabold tracking-tight text-[var(--accent-text)] sm:text-5xl lg:text-[3.35rem]">
-            BUILD YOUR FUTURE.
+          <p className="splash-h2 text-gradient-brand font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            MOVES YOU.
           </p>
         </div>
 
@@ -70,25 +73,25 @@ export default function WelcomeSplash({ onEnter }) {
             return (
               <div
                 key={card.id}
-                className={`${card.delayClass} group flex flex-col items-center justify-center rounded-2xl border bg-[var(--bg-card)] px-6 py-8 shadow-sm transition-all duration-500 ${
+                className={`${card.delayClass} glass-panel group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-500 ${
                   isHighlighted
-                    ? '-translate-y-2 border-[var(--accent)] shadow-[var(--card-hover-shadow)]'
-                    : 'border-[var(--border-color)] hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[var(--card-hover-shadow)]'
+                    ? '-translate-y-2 border-violet-400/70 shadow-[0_12px_36px_-8px_rgba(139,92,246,0.45)]'
+                    : 'hover:-translate-y-1.5 hover:border-violet-400/60'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--accent-text)]">
+                <div className={`flex h-12 w-12 items-center justify-center rounded-full border ${card.ring}`}>
                   <Icon className="h-6 w-6" />
                 </div>
-                <span className="mt-4 font-display text-lg font-extrabold tracking-wide text-[var(--text-main)]">
+                <span className="mt-4 font-display text-lg font-extrabold tracking-wide text-white">
                   {card.label}
                 </span>
                 <div className="mt-4 flex flex-col items-center gap-1.5">
-                  <span className="h-1.5 w-28 rounded-full bg-[var(--border-color)]" />
+                  <span className="h-1.5 w-28 rounded-full bg-violet-500/25" />
                   <span
                     className={`h-1.5 w-16 rounded-full transition-colors duration-500 ${
                       isHighlighted
-                        ? 'bg-[var(--accent)]'
-                        : 'bg-[var(--bg-input)] group-hover:bg-[var(--accent)]'
+                        ? 'bg-gradient-to-r from-sky-400 via-violet-400 to-fuchsia-400'
+                        : 'bg-slate-700'
                     }`}
                   />
                 </div>
@@ -97,15 +100,15 @@ export default function WelcomeSplash({ onEnter }) {
           })}
         </div>
 
-        {/* Frame 5 & 6: Prominent Button with Gentle Hover Highlight */}
+        {/* Frame 5 & 6: Prominent Gradient Pill CTA */}
         <div className="splash-btn mt-10">
           <button
             type="button"
             onClick={handleEnterNow}
-            className={`btn-accent group inline-flex items-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-extrabold tracking-wide transition-all duration-500 ${
+            className={`btn-accent group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-extrabold tracking-wide text-white transition-all duration-500 ${
               isHighlighted
-                ? 'scale-[1.03] bg-[var(--accent-hover)] ring-4 ring-[var(--accent-soft-bg)]'
-                : 'shadow-lg hover:scale-[1.02] hover:bg-[var(--accent-hover)]'
+                ? 'scale-[1.04] ring-4 ring-violet-500/35'
+                : 'hover:scale-[1.02]'
             }`}
           >
             <span>EXPLORE WINORA</span>
