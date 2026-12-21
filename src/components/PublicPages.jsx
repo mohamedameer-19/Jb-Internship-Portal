@@ -696,6 +696,8 @@ export function ExploreJobsPage({
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [hideExpired, setHideExpired] = useState(true);
 
+  const [selectedPreviewId, setSelectedPreviewId] = useState(null);
+
   useEffect(() => {
     if (!initialFilters) return;
     setQuery(initialFilters.query || '');
@@ -735,22 +737,51 @@ export function ExploreJobsPage({
       });
   }, [enriched, query, locationFilter, categoryFilter, workModeFilter, verifiedOnly, hideExpired]);
 
-  return (
-    <div className="space-y-6 pb-10">
-      <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-        <h1 className="font-display text-3xl font-extrabold text-[var(--text-main)]">
-          Explore <span className="text-[var(--accent-text)]">Jobs</span>
-        </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Full-time graduate and early-career engineering roles with verified companies and salary clarity.
-        </p>
-      </div>
+  const previewJob = useMemo(
+    () => filtered.find((j) => j.job_id === selectedPreviewId) || filtered[0] || null,
+    [filtered, selectedPreviewId]
+  );
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[270px_1fr] lg:items-start">
-        <aside className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 lg:sticky lg:top-20">
-          <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[var(--text-main)]">
-              <Filter className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Filters
+  return (
+    <div className="space-y-8 pb-12">
+      {/* Split Editorial Jobs Header */}
+      <section className="glass-panel flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
+        <div className="space-y-2">
+          <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <Briefcase className="h-3.5 w-3.5" /> Opportunity-First Jobs Marketplace
+          </span>
+          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            Explore <span className="text-gradient-brand">Graduate Jobs</span>
+          </h1>
+          <p className="max-w-xl text-sm text-[var(--text-secondary)]">
+            Full-time engineering, AI, cloud, and product roles from verified companies with transparent compensation and deadline protection.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {['all', 'Remote', 'Hybrid', 'On-site'].map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => setWorkModeFilter(mode)}
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                workModeFilter === mode
+                  ? 'btn-accent text-white'
+                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-white'
+              }`}
+            >
+              {mode === 'all' ? 'All Modes' : mode}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 3-Column Layout: Sticky Filters | Job Feed | Live Preview Inspector */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr] xl:grid-cols-[255px_1fr_340px] lg:items-start">
+        <aside className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 lg:sticky lg:top-24">
+          <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
+              <Filter className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Refine Search
             </span>
             <button
               type="button"
@@ -767,85 +798,192 @@ export function ExploreJobsPage({
               Reset
             </button>
           </div>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Keyword or skill..."
-            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          />
-          <input
-            type="text"
-            value={locationFilter}
-            onChange={(e) => setLocationFilter(e.target.value)}
-            placeholder="City or district..."
-            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          />
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((c) => (
-              <option key={c.category_id} value={c.name}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={workModeFilter}
-            onChange={(e) => setWorkModeFilter(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          >
-            <option value="all">All Work Modes</option>
-            <option value="Remote">Remote</option>
-            <option value="Hybrid">Hybrid</option>
-            <option value="On-site">On-site</option>
-          </select>
-          <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
-            <span>Verified Companies Only</span>
+
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)]">Keyword or Skill</label>
             <input
-              type="checkbox"
-              checked={verifiedOnly}
-              onChange={(e) => setVerifiedOnly(e.target.checked)}
-              className="accent-[var(--accent)]"
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="e.g. TypeScript, React..."
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
             />
-          </label>
-          <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
-            <span>Hide Expired Listings</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)]">City or District</label>
             <input
-              type="checkbox"
-              checked={hideExpired}
-              onChange={(e) => setHideExpired(e.target.checked)}
-              className="accent-[var(--accent)]"
+              type="text"
+              value={locationFilter}
+              onChange={(e) => setLocationFilter(e.target.value)}
+              placeholder="e.g. Bengaluru, Remote..."
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
             />
-          </label>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)]">Category</label>
+            <select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            >
+              <option value="all">All Categories</option>
+              {categories.map((c) => (
+                <option key={c.category_id} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2.5 border-t border-[var(--border-color)] pt-3">
+            <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
+              <span>Verified Companies Only</span>
+              <input
+                type="checkbox"
+                checked={verifiedOnly}
+                onChange={(e) => setVerifiedOnly(e.target.checked)}
+                className="accent-[var(--accent)]"
+              />
+            </label>
+            <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
+              <span>Hide Expired Listings</span>
+              <input
+                type="checkbox"
+                checked={hideExpired}
+                onChange={(e) => setHideExpired(e.target.checked)}
+                className="accent-[var(--accent)]"
+              />
+            </label>
+          </div>
         </aside>
 
+        {/* Center Job Stream */}
         <div className="space-y-4">
-          <p className="text-xs font-semibold text-[var(--text-secondary)]">
-            Showing <strong className="text-[var(--text-main)]">{filtered.length}</strong> jobs
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-semibold text-[var(--text-secondary)]">
+              Showing <strong className="text-white">{filtered.length}</strong> job opportunities
+            </p>
+            <span className="hidden text-[11px] text-[var(--text-secondary)] xl:inline">
+              Select any card to inspect live →
+            </span>
+          </div>
+
           {filtered.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--border-color)] bg-[var(--bg-card)] p-10 text-center text-xs text-[var(--text-secondary)]">
               No job opportunities match your current filters.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {filtered.map((job) => (
-                <OpportunityCard
-                  key={job.job_id}
-                  job={job}
-                  isSaved={savedIds.includes(job.job_id)}
-                  onToggleSave={onToggleSave}
-                  onOpen={onOpenOpportunity}
-                  onApply={onApply}
-                />
-              ))}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-1">
+              {filtered.map((job) => {
+                const isSelected = previewJob?.job_id === job.job_id;
+                return (
+                  <div
+                    key={job.job_id}
+                    onMouseEnter={() => setSelectedPreviewId(job.job_id)}
+                    className={`rounded-2xl transition-all ${
+                      isSelected ? 'xl:ring-2 xl:ring-[var(--accent)]' : ''
+                    }`}
+                  >
+                    <OpportunityCard
+                      job={job}
+                      isSaved={savedIds.includes(job.job_id)}
+                      onToggleSave={onToggleSave}
+                      onOpen={onOpenOpportunity}
+                      onApply={onApply}
+                    />
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
+
+        {/* Right Sticky Selected Job Inspector */}
+        {previewJob && (
+          <aside className="glass-panel hidden space-y-5 rounded-3xl p-6 xl:sticky xl:top-24 xl:block">
+            <div className="flex items-start justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+              <div className="flex items-start gap-3">
+                <CompanyLogo company={previewJob.company} size="md" />
+                <div className="min-w-0">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                    Live Preview
+                  </span>
+                  <h2 className="font-display text-lg font-bold leading-snug text-white">
+                    {previewJob.title}
+                  </h2>
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+                    <span>{previewJob.company?.name}</span>
+                    <CompanyVerificationBadge status={previewJob.company?.verified_status} compact />
+                  </div>
+                </div>
+              </div>
+              {previewJob.evaluation && (
+                <MatchRing percentage={previewJob.evaluation.matchPercentage} size={46} />
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3">
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Compensation</p>
+                <p className="mt-0.5 font-bold text-white">{previewJob.stipend}</p>
+              </div>
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3">
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Deadline</p>
+                <p className="mt-0.5 font-bold text-white">
+                  {previewJob.expired ? 'Expired' : `${previewJob.daysLeft}d left`}
+                </p>
+              </div>
+            </div>
+
+            <p className="line-clamp-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+              {previewJob.description}
+            </p>
+
+            <div className="space-y-1.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3.5 text-xs">
+              <p className="text-[10px] font-bold uppercase text-[var(--accent-text)]">
+                Eligibility Check
+              </p>
+              <p className="text-[var(--text-secondary)]">
+                Min CGPA: <strong className="text-white">{previewJob.eligibility_criteria?.min_cgpa}</strong> · Batches{' '}
+                <strong className="text-white">{previewJob.eligibility_criteria?.eligible_batches?.join(', ')}</strong>
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {previewJob.skills_required.slice(0, 5).map((s) => (
+                  <span
+                    key={s}
+                    className="rounded-md border border-[var(--border-color)] bg-[var(--bg-card)] px-2 py-0.5 text-[10px] font-medium text-white"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(previewJob)}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-semibold text-white hover:border-[var(--accent)]"
+              >
+                Full Details →
+              </button>
+              {previewJob.application ? (
+                <ApplicationStatusPill status={previewJob.application.status} />
+              ) : (
+                <button
+                  type="button"
+                  disabled={previewJob.expired}
+                  onClick={() => onApply(previewJob)}
+                  className="btn-accent btn-press inline-flex h-10 flex-1 items-center justify-center rounded-xl text-xs font-bold disabled:opacity-50"
+                >
+                  {previewJob.expired ? 'Expired' : 'Apply Now'}
+                </button>
+              )}
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );
@@ -903,70 +1041,215 @@ export function ExploreInternshipsPage({
       });
   }, [enriched, query, stipendType, workMode, hideExpired]);
 
+  const paidCount = useMemo(
+    () => enriched.filter((j) => j.is_internship && !j.is_unpaid && !j.expired).length,
+    [enriched]
+  );
+  const unpaidCount = useMemo(
+    () => enriched.filter((j) => j.is_internship && j.is_unpaid && !j.expired).length,
+    [enriched]
+  );
+  const spotlightInternship = internships[0] || null;
+  const remainingInternships = internships.slice(1);
+
   return (
-    <div className="space-y-6 pb-10">
-      <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-        <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase">
-          <GraduationCap className="h-3.5 w-3.5" /> Internship Transparency
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-extrabold text-[var(--text-main)]">
-          Explore <span className="text-[var(--accent-text)]">Internships</span>
-        </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Clear stipend or unpaid fellowship indicators, duration, eligibility criteria, mentorship cadence, and application deadlines.
-        </p>
-      </div>
+    <div className="space-y-8 pb-12">
+      {/* Split Editorial Internship Transparency Banner */}
+      <section className="glass-panel grid grid-cols-1 gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+        <div className="space-y-3">
+          <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <GraduationCap className="h-3.5 w-3.5" /> Internship Transparency Standard
+          </span>
+          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            Explore <span className="text-gradient-brand">Verified Internships</span>
+          </h1>
+          <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Every internship discloses exact stipend or unpaid fellowship terms, duration, work mode, mentor cadence, and verified eligibility before you apply.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 md:grid-cols-[1.5fr_auto_auto_auto]">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search internship role, skills, or city..."
-          className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
-        />
-        <select
-          value={stipendType}
-          onChange={(e) => setStipendType(e.target.value)}
-          className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-        >
-          <option value="all">Paid &amp; Unpaid</option>
-          <option value="paid">Paid Stipend Only</option>
-          <option value="unpaid">Unpaid Fellowships</option>
-        </select>
-        <select
-          value={workMode}
-          onChange={(e) => setWorkMode(e.target.value)}
-          className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-        >
-          <option value="all">All Work Modes</option>
-          <option value="Remote">Remote</option>
-          <option value="Hybrid">Hybrid</option>
-          <option value="On-site">On-site</option>
-        </select>
-        <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)]">
+        <div className="grid grid-cols-3 gap-3">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-center">
+            <p className="font-mono-num font-display text-2xl font-bold text-emerald-400">
+              {paidCount}
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-[var(--text-secondary)]">Paid Roles</p>
+          </div>
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-center">
+            <p className="font-mono-num font-display text-2xl font-bold text-amber-300">
+              {unpaidCount}
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-[var(--text-secondary)]">Unpaid Clear</p>
+          </div>
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-center">
+            <p className="font-mono-num font-display text-2xl font-bold text-white">
+              {internships.length}
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-[var(--text-secondary)]">Matching Now</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Segmented Stipend Tabs + Filter Dock */}
+      <div className="glow-search-dock flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] p-1">
+          {[
+            { id: 'all', label: 'All Internships' },
+            { id: 'paid', label: 'Paid Stipend' },
+            { id: 'unpaid', label: 'Unpaid Fellowships' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStipendType(tab.id)}
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                stipendType === tab.id
+                  ? 'btn-accent text-white'
+                  : 'text-[var(--text-secondary)] hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-1 flex-wrap items-center gap-2.5 lg:justify-end">
           <input
-            type="checkbox"
-            checked={hideExpired}
-            onChange={(e) => setHideExpired(e.target.checked)}
-            className="accent-[var(--accent)]"
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search role, skill, or city..."
+            className="min-w-[200px] flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none lg:max-w-xs"
           />
-          Hide Expired
-        </label>
+          <select
+            value={workMode}
+            onChange={(e) => setWorkMode(e.target.value)}
+            className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+          >
+            <option value="all">All Work Modes</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="On-site">On-site</option>
+          </select>
+          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-main)]">
+            <input
+              type="checkbox"
+              checked={hideExpired}
+              onChange={(e) => setHideExpired(e.target.checked)}
+              className="accent-[var(--accent)]"
+            />
+            Hide Expired
+          </label>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {internships.map((intern) => (
-          <OpportunityCard
-            key={intern.job_id}
-            job={intern}
-            isSaved={savedIds.includes(intern.job_id)}
-            onToggleSave={onToggleSave}
-            onOpen={onOpenOpportunity}
-            onApply={onApply}
-          />
-        ))}
-      </div>
+      {/* Spotlight Featured Internship */}
+      {spotlightInternship && (
+        <section
+          onClick={() => onOpenOpportunity(spotlightInternship)}
+          className="card-interactive grid cursor-pointer grid-cols-1 gap-6 rounded-3xl border border-violet-500/35 bg-[var(--bg-card)] p-6 sm:p-8 lg:grid-cols-[1.45fr_1fr] lg:items-center hover:border-[var(--accent)]"
+        >
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="status-accent rounded-full px-3 py-0.5 text-[11px] font-bold uppercase">
+                Featured Internship Spotlight
+              </span>
+              {spotlightInternship.is_unpaid && (
+                <span className="status-amber rounded-full px-3 py-0.5 text-[11px] font-bold uppercase">
+                  Unpaid Fellowship
+                </span>
+              )}
+              <WorkModeBadge mode={spotlightInternship.work_mode} />
+              <CompanyVerificationBadge status={spotlightInternship.company?.verified_status} compact />
+            </div>
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              {spotlightInternship.title}
+            </h2>
+            <p className="text-xs font-semibold text-[var(--accent-text)]">
+              {spotlightInternship.company?.name} · {spotlightInternship.city} · {spotlightInternship.duration}
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              {spotlightInternship.description}
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {spotlightInternship.skills_required.map((sk) => (
+                <span
+                  key={sk}
+                  className="rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2.5 py-1 text-xs font-medium text-white"
+                >
+                  {sk}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5">
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Stipend / Status</p>
+                <p className="mt-0.5 font-display text-base font-bold text-white">
+                  {spotlightInternship.stipend}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase text-[var(--text-secondary)]">Mentorship</p>
+                <p className="mt-0.5 font-semibold text-white">
+                  {spotlightInternship.mentorship?.available
+                    ? spotlightInternship.mentorship.mentor_role
+                    : 'Team Onboarding'}
+                </p>
+              </div>
+            </div>
+            <p className="border-t border-[var(--border-color)] pt-3 text-xs text-[var(--text-secondary)]">
+              {spotlightInternship.mentorship?.details}
+            </p>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenOpportunity(spotlightInternship);
+                }}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-semibold text-white hover:border-[var(--accent)]"
+              >
+                Inspect Details
+              </button>
+              <button
+                type="button"
+                disabled={spotlightInternship.expired}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onApply(spotlightInternship);
+                }}
+                className="btn-accent btn-press inline-flex h-10 flex-1 items-center justify-center rounded-xl text-xs font-bold disabled:opacity-50"
+              >
+                {spotlightInternship.expired ? 'Expired' : 'Apply Now'}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {remainingInternships.length > 0 && (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {remainingInternships.map((intern) => (
+            <OpportunityCard
+              key={intern.job_id}
+              job={intern}
+              isSaved={savedIds.includes(intern.job_id)}
+              onToggleSave={onToggleSave}
+              onOpen={onOpenOpportunity}
+              onApply={onApply}
+            />
+          ))}
+        </div>
+      )}
+
+      {internships.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-[var(--border-color)] bg-[var(--bg-card)] p-10 text-center text-xs text-[var(--text-secondary)]">
+          No internships match your selected stipend or work mode filters.
+        </div>
+      )}
     </div>
   );
 }
@@ -987,75 +1270,182 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
     });
   }, [companies, search, trust]);
 
+  const verifiedCount = useMemo(
+    () => companies.filter((c) => c.verified_status === 'verified').length,
+    [companies]
+  );
+  const spotlightVerified = useMemo(
+    () => companies.filter((c) => c.verified_status === 'verified').slice(0, 2),
+    [companies]
+  );
+
   return (
-    <div className="space-y-6 pb-10">
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:flex-row sm:items-center sm:p-8">
-        <div>
-          <h1 className="font-display text-3xl font-extrabold text-[var(--text-main)]">
-            Companies &amp; <span className="text-[var(--accent-text)]">Trust Profiles</span>
+    <div className="space-y-8 pb-12">
+      {/* Split Employer Trust Banner */}
+      <section className="glass-panel grid grid-cols-1 gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+        <div className="space-y-3">
+          <span className="status-emerald inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <ShieldCheck className="h-3.5 w-3.5" /> Domain &amp; Admin Audited Partners
+          </span>
+          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            Verified <span className="text-gradient-brand">Companies &amp; Trust Profiles</span>
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Verify company authenticity, response metrics, and open roles before applying.
+          <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Inspect corporate domain verification, average candidate review turnaround, response rates, and quarterly hires before submitting your profile.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+
+        <div className="space-y-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[var(--text-secondary)]">Verified Partners Active</span>
+            <span className="font-mono-num font-bold text-emerald-400">
+              {verifiedCount} / {companies.length}
+            </span>
+          </div>
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search company..."
-            className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            placeholder="Search company, industry, or HQ..."
+            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
           />
-          <select
-            value={trust}
-            onChange={(e) => setTrust(e.target.value)}
-            className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
-          >
-            <option value="all">All Statuses</option>
-            <option value="verified">Verified Only</option>
-            <option value="pending">Pending Audit</option>
-            <option value="flagged">Flagged</option>
-          </select>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'all', label: 'All' },
+              { id: 'verified', label: 'Verified' },
+              { id: 'pending', label: 'Pending Audit' },
+              { id: 'flagged', label: 'Flagged' },
+            ].map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => setTrust(pill.id)}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  trust === pill.id
+                    ? 'btn-accent text-white'
+                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-white'
+                }`}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((c) => {
-          const openRoles = jobs.filter(
-            (j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date)
-          ).length;
-          return (
-            <button
-              key={c.company_id}
-              type="button"
-              onClick={() => onOpenCompany(c.company_id)}
-              className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <CompanyLogo company={c} />
-                  <CompanyVerificationBadge status={c.verified_status} />
-                </div>
-                <div>
-                  <h2 className="font-display text-lg font-bold text-[var(--text-main)]">{c.name}</h2>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    {c.industry} · {c.headquarters}
+      {/* Top Verified Spotlight Cards (Asymmetric Telemetry Highlights) */}
+      {trust === 'all' && !search && spotlightVerified.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="font-display text-lg font-bold text-white">
+            Featured Verified Employers
+          </h2>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {spotlightVerified.map((comp) => {
+              const openRoles = jobs.filter(
+                (j) =>
+                  j.company_id === comp.company_id &&
+                  !j.is_archived &&
+                  !isJobExpired(j.expiry_date)
+              ).length;
+              return (
+                <button
+                  key={comp.company_id}
+                  type="button"
+                  onClick={() => onOpenCompany(comp.company_id)}
+                  className="card-interactive flex h-full flex-col justify-between rounded-3xl border border-violet-500/30 bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3.5">
+                        <CompanyLogo company={comp} size="lg" />
+                        <div>
+                          <h3 className="font-display text-xl font-bold text-white">{comp.name}</h3>
+                          <p className="text-xs text-[var(--text-secondary)]">
+                            {comp.industry} · {comp.headquarters}
+                          </p>
+                        </div>
+                      </div>
+                      <CompanyVerificationBadge status={comp.verified_status} />
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {comp.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-[var(--border-color)] pt-4 text-xs">
+                    <div className="rounded-xl bg-[var(--bg-secondary)] p-2.5">
+                      <p className="text-[10px] text-[var(--text-secondary)]">Response</p>
+                      <p className="font-mono-num font-bold text-emerald-400">
+                        {comp.trust_metrics?.response_rate || '95%'}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[var(--bg-secondary)] p-2.5">
+                      <p className="text-[10px] text-[var(--text-secondary)]">Avg Review</p>
+                      <p className="font-mono-num font-bold text-white">
+                        {comp.trust_metrics?.avg_review_days || '2 days'}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[var(--bg-secondary)] p-2.5">
+                      <p className="text-[10px] text-[var(--text-secondary)]">Open Roles</p>
+                      <p className="font-mono-num font-bold text-[var(--accent-text)]">
+                        {openRoles} Active →
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Full Company Directory Grid */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-lg font-bold text-white">
+            All Companies ({filtered.length})
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((c) => {
+            const openRoles = jobs.filter(
+              (j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date)
+            ).length;
+            return (
+              <button
+                key={c.company_id}
+                type="button"
+                onClick={() => onOpenCompany(c.company_id)}
+                className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <CompanyLogo company={c} />
+                    <CompanyVerificationBadge status={c.verified_status} />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-white">{c.name}</h3>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      {c.industry} · {c.headquarters}
+                    </p>
+                  </div>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {c.description}
                   </p>
                 </div>
-                <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {c.description}
-                </p>
-              </div>
-              <div className="mt-4 flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-xs">
-                <span className="font-semibold text-[var(--text-secondary)]">{c.domain}</span>
-                <span className="font-bold text-[var(--accent-text)]">
-                  {openRoles} open role{openRoles === 1 ? '' : 's'} →
-                </span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-xs">
+                  <span className="font-mono-num text-[11px] font-medium text-[var(--text-secondary)]">
+                    {c.domain}
+                  </span>
+                  <span className="font-bold text-[var(--accent-text)]">
+                    {openRoles} open role{openRoles === 1 ? '' : 's'} →
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
@@ -1446,103 +1836,248 @@ export function OpportunityDetailsPage({
  * ========================================================================== */
 export function AboutUsPage({ onNavigate }) {
   return (
-    <div className="space-y-8 pb-10">
-      <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 sm:p-10">
-        <span className="status-accent rounded-full px-3 py-1 text-xs font-bold uppercase">
-          About Thiran X
-        </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
-          Your Success <span className="text-[var(--accent-text)]">Starts Here.</span>
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Thiran X was built to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—connecting students, freshers, recruiters, and administrators inside one verified marketplace.
-        </p>
+    <div className="space-y-10 pb-8">
+      {/* Asymmetric Editorial Split Intro */}
+      <section className="glass-panel grid grid-cols-1 gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+        <div className="space-y-4">
+          <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <ShieldCheck className="h-3.5 w-3.5" /> About Thiran X
+          </span>
+          <h1 className="font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Built to make hiring <span className="text-gradient-brand">transparent &amp; fair.</span>
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            Thiran X was created to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—uniting students, recruiters, and verification admins inside one trustworthy career marketplace.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('jobs')}
+              className="btn-accent btn-press inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold"
+            >
+              Explore Open Roles <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-6 py-2.5 text-xs font-semibold text-white hover:border-[var(--accent)]"
+            >
+              Contact Support
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+            The Thiran X Guarantee
+          </p>
+          {[
+            'Zero registration-fee or deposit-seeking scams',
+            'Automatic deadline closure on expired roles',
+            'Explicit stipend vs unpaid internship labeling',
+            'Real-time 6-stage candidate status visibility',
+          ].map((item) => (
+            <div key={item} className="flex items-start gap-2.5 text-xs text-slate-200">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {/* 3 Audience Pillar Cards */}
+      <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {[
           {
+            icon: GraduationCap,
             title: 'For Students & Freshers',
-            body: 'Check CGPA/batch eligibility upfront, analyze skill gaps, track real-time status updates, and discover local district opportunities.',
+            body: 'Check CGPA and batch eligibility upfront, close skill gaps with guided learning suggestions, track live hiring stages, and explore nearby city & district opportunities.',
+            ring: 'border-sky-400/50 bg-sky-500/15 text-sky-400',
           },
           {
+            icon: Briefcase,
             title: 'For Recruiters & Companies',
-            body: 'Publish structured roles with transparent stipend and mentorship terms and review skill-matched candidate pipelines.',
+            body: 'Publish structured openings with clear compensation, review skill-matched candidate profiles, and manage 6-stage hiring pipelines in one ATS workspace.',
+            ring: 'border-violet-400/50 bg-violet-500/15 text-violet-300',
           },
           {
+            icon: ShieldCheck,
             title: 'Admin Trust & Compliance',
-            body: 'Audit employer domains, archive expired listings automatically, and act on community reports to keep the ecosystem trustworthy.',
+            body: 'Audit employer corporate domains, automatically archive expired listings, monitor community reports, and curate verified opportunity categories.',
+            ring: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-400',
           },
-        ].map((card) => (
+        ].map(({ icon: Icon, title, body, ring }) => (
           <div
-            key={card.title}
-            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
+            key={title}
+            className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
           >
-            <h2 className="font-display text-lg font-bold text-[var(--text-main)]">{card.title}</h2>
-            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">{card.body}</p>
+            <div>
+              <div className={`flex h-11 w-11 items-center justify-center rounded-full border ${ring}`}>
+                <Icon className="h-5 w-5" />
+              </div>
+              <h2 className="mt-4 font-display text-lg font-bold text-white">{title}</h2>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">{body}</p>
+            </div>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => onNavigate('jobs')}
-          className="btn-accent rounded-xl px-5 py-2.5 text-xs font-bold"
-        >
-          Explore Open Roles
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('contact')}
-          className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-5 py-2.5 text-xs font-semibold text-[var(--text-main)]"
-        >
-          Contact Support
-        </button>
-      </div>
+      {/* 4-Step Editorial Flow */}
+      <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
+        <div className="mb-6">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+            How Thiran X Works
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-bold text-white">
+            Four Steps from Profile to Offer
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { step: '01', title: 'Build Profile', desc: 'Add CGPA, graduation batch, city, and core technical skills.' },
+            { step: '02', title: 'Verify Match', desc: 'See 0–100% skill compatibility & instant eligibility status.' },
+            { step: '03', title: 'Apply Safely', desc: 'Apply only to verified, active, deadline-checked roles.' },
+            { step: '04', title: 'Track Live', desc: 'Follow updates from Applied through Interview and Selected.' },
+          ].map((s) => (
+            <div
+              key={s.step}
+              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+            >
+              <span className="font-mono-num text-xs font-bold text-[var(--accent-text)]">
+                STEP {s.step}
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-white">{s.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
 
 export function CareerToolsPage({ onNavigate, session }) {
-  const features = [
-    { icon: ShieldCheck, title: '1. Verified Opportunities + Company Trust', desc: 'Admin-audited corporate domains and response metrics prevent fraudulent listings.', target: 'companies' },
-    { icon: Clock, title: '2. Expired Job Detection', desc: 'Automatically flags and prevents applications to past-deadline opportunities.', target: 'jobs' },
-    { icon: Target, title: '3. Eligibility Checker + Smart Matching', desc: 'Scores CGPA, batch, location, and skills (0–100%) before applying.', target: 'jobs' },
-    { icon: TrendingUp, title: '4. Real-Time Application Tracker', desc: 'Live updates across Applied, Under Review, Shortlisted, Interview, Selected, and Rejected.', target: session?.role === 'student' ? 'student-portal' : 'login' },
-    { icon: GraduationCap, title: '5. Internship Transparency', desc: 'Explicit stipend or Unpaid status, duration, work mode, and mentor details.', target: 'internships' },
-    { icon: Sparkles, title: '6. Skill Gap Analyzer + Resume Improvement', desc: 'Compares your profile against target roles and suggests learning paths & resume keywords.', target: session?.role === 'student' ? 'student-portal' : 'login' },
-    { icon: Radar, title: '7. Local Opportunity Finder', desc: 'Discovers nearby jobs and internships filtered by city, district, and work mode.', target: session?.role === 'student' ? 'student-portal' : 'jobs' },
+  const bentoFeatures = [
+    {
+      icon: ShieldCheck,
+      title: '1. Verified Opportunities + Company Trust',
+      tag: 'Trust & Safety',
+      desc: 'Admin-audited corporate domains, DNS checks, and employer response metrics protect candidates from unverified or deposit-seeking postings.',
+      target: 'companies',
+      span: 'md:col-span-3',
+      highlight: true,
+      ring: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-400',
+    },
+    {
+      icon: Target,
+      title: '3. Eligibility Checker + Smart Matching',
+      tag: '0–100% Scoring',
+      desc: 'Compares your CGPA, batch year, and technical stack against role requirements before you spend time applying.',
+      target: 'jobs',
+      span: 'md:col-span-3',
+      highlight: true,
+      ring: 'border-sky-400/50 bg-sky-500/15 text-sky-400',
+    },
+    {
+      icon: Clock,
+      title: '2. Expired Job Detection',
+      tag: 'Auto-Guard',
+      desc: 'Automatically flags past-deadline roles and disables submissions so you never apply to dead listings.',
+      target: 'jobs',
+      span: 'md:col-span-2',
+      ring: 'border-rose-400/50 bg-rose-500/15 text-rose-400',
+    },
+    {
+      icon: TrendingUp,
+      title: '4. Real-Time Application Tracker',
+      tag: '6 Live Stages',
+      desc: 'Follow every application across Applied, Under Review, Shortlisted, Interview, Selected, and Rejected.',
+      target: session?.role === 'student' ? 'student-portal' : 'login',
+      span: 'md:col-span-2',
+      ring: 'border-violet-400/50 bg-violet-500/15 text-violet-300',
+    },
+    {
+      icon: GraduationCap,
+      title: '5. Internship Transparency',
+      tag: 'Stipend Clarity',
+      desc: 'Explicit Paid vs Unpaid fellowship badges, duration, work mode, and mentor details on every internship.',
+      target: 'internships',
+      span: 'md:col-span-2',
+      ring: 'border-amber-400/50 bg-amber-500/15 text-amber-300',
+    },
+    {
+      icon: Sparkles,
+      title: '6. Skill Gap Analyzer + Resume Improvement',
+      tag: 'Career Readiness',
+      desc: 'Spot exact missing skills for target engineering roles and receive tailored resume keywords & project recommendations.',
+      target: session?.role === 'student' ? 'student-portal' : 'login',
+      span: 'md:col-span-3',
+      ring: 'border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-300',
+    },
+    {
+      icon: Radar,
+      title: '7. Local Opportunity Finder',
+      tag: 'City & District Radar',
+      desc: 'Discover verified nearby jobs and internships filtered by city, district, and hybrid/on-site work mode.',
+      target: session?.role === 'student' ? 'student-portal' : 'jobs',
+      span: 'md:col-span-3',
+      ring: 'border-cyan-400/50 bg-cyan-500/15 text-cyan-300',
+    },
   ];
 
   return (
-    <div className="space-y-6 pb-10">
-      <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-        <h1 className="font-display text-3xl font-extrabold text-[var(--text-main)]">
-          Seven Smart <span className="text-[var(--accent-text)]">Career Tools</span>
-        </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Every core transparency and career-readiness workflow integrated into Thiran X.
-        </p>
-      </div>
+    <div className="space-y-8 pb-12">
+      {/* Split Bento Header */}
+      <section className="glass-panel flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
+        <div className="space-y-2">
+          <span className="status-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <Sparkles className="h-3.5 w-3.5" /> Built-In Intelligence
+          </span>
+          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            Seven Smart <span className="text-gradient-brand">Career Tools</span>
+          </h1>
+          <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
+            Every core transparency, trust-verification, and career-readiness workflow integrated seamlessly into Thiran X.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate(session?.role ? `${session.role}-portal` : 'login')}
+          className="btn-accent btn-press inline-flex shrink-0 items-center gap-2 self-start rounded-full px-6 py-3 text-xs font-bold lg:self-auto"
+        >
+          {session?.role ? `Open ${session.role} Portal` : 'Sign In to Use Tools'}{' '}
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </section>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {features.map(({ icon: Icon, title, desc, target }) => (
+      {/* Asymmetric Bento Grid */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
+        {bentoFeatures.map(({ icon: Icon, title, tag, desc, target, span, highlight, ring }) => (
           <div
             key={title}
-            className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 hover:border-[var(--accent)]"
+            className={`card-interactive flex h-full flex-col justify-between rounded-3xl border p-6 hover:border-[var(--accent)] ${span} ${
+              highlight
+                ? 'border-violet-500/35 bg-[var(--bg-card)]'
+                : 'border-[var(--border-color)] bg-[var(--bg-secondary)]'
+            }`}
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]">
-                <Icon className="h-5 w-5" />
+              <div className="flex items-center justify-between gap-2">
+                <div className={`flex h-11 w-11 items-center justify-center rounded-full border ${ring}`}>
+                  <Icon className="h-5 w-5" />
+                </div>
+                <span className="rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  {tag}
+                </span>
               </div>
-              <h2 className="mt-4 font-display text-base font-bold text-[var(--text-main)]">{title}</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{desc}</p>
+              <h2 className="mt-5 font-display text-lg font-bold text-white">{title}</h2>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">{desc}</p>
             </div>
+
             <button
               type="button"
               onClick={() => onNavigate(target)}
-              className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-text)] hover:underline"
+              className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)] hover:underline"
             >
               Launch Tool <ArrowRight className="h-3.5 w-3.5" />
             </button>
