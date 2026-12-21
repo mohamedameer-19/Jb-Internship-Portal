@@ -37,6 +37,8 @@ export default function RecruiterWorkspace({
   const [selectedJobFilter, setSelectedJobFilter] = useState('All');
   const [noteDrafts, setNoteDrafts] = useState({});
   const [editingJobId, setEditingJobId] = useState(null);
+  const [opportunityTypeFilter, setOpportunityTypeFilter] = useState('all');
+  const [inspectedApplicant, setInspectedApplicant] = useState(null);
 
   const recruiterCompany =
     companies.find((c) => c.company_id === session?.company_id) || companies[0];
@@ -532,8 +534,38 @@ export default function RecruiterWorkspace({
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: 'all', label: `All (${jobs.length})` },
+              { id: 'job', label: `Job Listings (${jobs.filter((j) => !j.is_internship).length})` },
+              {
+                id: 'internship',
+                label: `Internship Listings (${jobs.filter((j) => j.is_internship).length})`,
+              },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setOpportunityTypeFilter(tab.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                  opportunityTypeFilter === tab.id
+                    ? 'btn-accent text-white'
+                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
           <div className="space-y-3">
-            {jobs.map((job) => {
+            {jobs
+              .filter((j) => {
+                if (opportunityTypeFilter === 'job') return !j.is_internship;
+                if (opportunityTypeFilter === 'internship') return j.is_internship;
+                return true;
+              })
+              .map((job) => {
               const comp = companyMap[job.company_id];
               const expired = isJobExpired(job.expiry_date);
               const count = applications.filter((a) => a.job_id === job.job_id).length;
@@ -612,6 +644,62 @@ export default function RecruiterWorkspace({
           </div>
 
           <div className="space-y-4">
+            {inspectedApplicant && (
+              <div className="rounded-2xl border border-[var(--accent)] bg-[var(--bg-secondary)] p-5 shadow-lg">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-color)] pb-3">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                      Candidate Profile Preview
+                    </span>
+                    <h2 className="font-display text-lg font-bold text-white">
+                      {inspectedApplicant.student_name}
+                    </h2>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      CGPA {inspectedApplicant.student_cgpa} · Batch {inspectedApplicant.student_batch} ·{' '}
+                      {inspectedApplicant.student_city || 'Bengaluru'} · Resume: {inspectedApplicant.resume_url}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setInspectedApplicant(null)}
+                    className="rounded-lg border border-[var(--border-color)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-white"
+                  >
+                    Close
+                  </button>
+                </div>
+                <div className="mt-3 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase text-emerald-400">
+                      Matched Skills
+                    </span>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {(inspectedApplicant.match?.matchedSkills || inspectedApplicant.student_skills).map((sk) => (
+                        <span key={sk} className="status-emerald rounded px-2 py-0.5 text-[11px] font-semibold">
+                          ✓ {sk}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase text-amber-300">
+                      Missing / Growth Areas
+                    </span>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {(inspectedApplicant.match?.missingSkills || []).length === 0 ? (
+                        <span className="text-[11px] text-[var(--text-secondary)]">All required skills matched</span>
+                      ) : (
+                        inspectedApplicant.match.missingSkills.map((sk) => (
+                          <span key={sk} className="status-amber rounded px-2 py-0.5 text-[11px] font-semibold">
+                            {sk}
+                          </span>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {enrichedApps.map((app) => {
               const draftNote = noteDrafts[app.application_id] ?? app.recruiter_note;
               return (
@@ -642,7 +730,16 @@ export default function RecruiterWorkspace({
                         ))}
                       </div>
                     </div>
-                    <MatchRing percentage={app.match.matchPercentage} size={46} />
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setInspectedApplicant(app)}
+                        className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+                      >
+                        Candidate Profile
+                      </button>
+                      <MatchRing percentage={app.match.matchPercentage} size={46} />
+                    </div>
                   </div>
 
                   <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -764,7 +861,7 @@ export default function RecruiterWorkspace({
             {jobs.map((j) => {
               const jApps = applications.filter((a) => a.job_id === j.job_id);
               const advanced = jApps.filter((a) =>
-                ['Shortlisted', 'Interview', 'Selected'].includes(a.status)
+                ['Shortlisted', 'Interview', 'Offer', 'Selected'].includes(a.status)
               ).length;
               const pct = jApps.length ? Math.round((advanced / jApps.length) * 100) : 0;
               return (

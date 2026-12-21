@@ -46,6 +46,7 @@ export default function AdminConsole({
   onLogout,
 }) {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [searchTerm, setSearchTerm] = useState('');
   const [newCatName, setNewCatName] = useState('');
   const [newCatDesc, setNewCatDesc] = useState('');
 
@@ -172,11 +173,26 @@ export default function AdminConsole({
       {/* 2. MANAGE STUDENTS */}
       {activeTab === 'manage-students' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-            Manage Students ({students.length})
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              Manage Students ({students.length})
+            </h1>
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Filter students by name, email, city..."
+              className="w-full max-w-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
           <div className="space-y-3">
-            {students.map((stu) => (
+            {students
+              .filter((stu) => {
+                const q = searchTerm.trim().toLowerCase();
+                if (!q) return true;
+                return `${stu.name} ${stu.email} ${stu.degree} ${stu.city}`.toLowerCase().includes(q);
+              })
+              .map((stu) => (
               <div
                 key={stu.student_id}
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4"
@@ -255,11 +271,28 @@ export default function AdminConsole({
       {/* 4 & 5. MANAGE COMPANIES & VERIFY COMPANIES */}
       {(activeTab === 'manage-companies' || activeTab === 'verify-companies') && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-            {activeTab === 'verify-companies' ? 'Company Trust Verification Queue' : 'Manage All Companies'}
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
+              {activeTab === 'verify-companies' ? 'Company Trust Verification Queue' : 'Manage All Companies'}
+            </h1>
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Filter companies by name, domain, industry..."
+              className="w-full max-w-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
           <div className="space-y-3">
-            {companies.map((comp) => (
+            {companies
+              .filter((comp) => {
+                const q = searchTerm.trim().toLowerCase();
+                if (!q) return true;
+                return `${comp.name} ${comp.domain} ${comp.industry} ${comp.verified_status}`
+                  .toLowerCase()
+                  .includes(q);
+              })
+              .map((comp) => (
               <div
                 key={comp.company_id}
                 className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 sm:flex-row sm:items-center"
@@ -274,7 +307,7 @@ export default function AdminConsole({
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">{comp.description}</p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onVerifyCompany(comp.company_id, 'verified')}
@@ -284,10 +317,17 @@ export default function AdminConsole({
                   </button>
                   <button
                     type="button"
+                    onClick={() => onVerifyCompany(comp.company_id, 'pending')}
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+                  >
+                    Mark Pending
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => onVerifyCompany(comp.company_id, 'flagged')}
                     className="status-red rounded-xl px-3.5 py-2 text-xs font-bold"
                   >
-                    Flag Domain
+                    Reject / Flag
                   </button>
                 </div>
               </div>

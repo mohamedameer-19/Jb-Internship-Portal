@@ -144,7 +144,7 @@ export function HomePage({
   const heroCardRight = latestJobs[1] || activeRoles[2] || heroCardTop;
 
   return (
-    <div className="pb-4">
+    <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
       <section className="panel-enter relative overflow-hidden pt-2 sm:pt-4">
         <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_1fr] lg:items-end">
@@ -196,6 +196,22 @@ export function HomePage({
               <p className="max-w-[46ch] text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Discover trusted jobs and internships from real companies — matched to your skills, goals and location.
               </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('jobs')}
+                  className="btn-accent btn-press inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-bold text-white"
+                >
+                  <Briefcase className="h-3.5 w-3.5" /> Browse Jobs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('internships')}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/90 px-6 text-xs font-semibold text-white transition-colors hover:border-[var(--accent)]"
+                >
+                  <GraduationCap className="h-3.5 w-3.5 text-[var(--accent-text)]" /> Explore Internships
+                </button>
+              </div>
             </div>
 
             {/* 4 Circular Trust Badges */}
@@ -527,6 +543,302 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* PLATFORM METRICS STRIP */}
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {[
+          {
+            label: 'Active Verified Roles',
+            value: activeRoles.length,
+            sub: 'Deadline-checked openings',
+            icon: Briefcase,
+          },
+          {
+            label: 'Verified Companies',
+            value: trustedCompanies.length,
+            sub: 'Domain trust audited',
+            icon: ShieldCheck,
+          },
+          {
+            label: 'Transparent Internships',
+            value: activeRoles.filter((r) => r.is_internship).length,
+            sub: 'Clear stipend & mentor terms',
+            icon: GraduationCap,
+          },
+          {
+            label: 'Smart Eligibility Fit',
+            value: student ? `${recommended[0]?.evaluation?.matchPercentage || 92}%` : '7 Tools',
+            sub: student ? 'Top role skill match' : 'Integrated career intelligence',
+            icon: Sparkles,
+          },
+        ].map(({ label, value, sub, icon: Icon }) => (
+          <div
+            key={label}
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                {label}
+              </span>
+              <Icon className="h-4 w-4 text-[var(--accent-text)]" />
+            </div>
+            <p className="font-mono-num mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
+              {value}
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{sub}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* FEATURED JOB OPPORTUNITIES */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+              Full-Time &amp; Graduate Roles
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Featured Job Opportunities
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('jobs')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)] hover:underline"
+          >
+            Explore All Jobs <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {latestJobs.map((job) => (
+            <OpportunityCard
+              key={job.job_id}
+              job={job}
+              isSaved={savedIds.includes(job.job_id)}
+              onToggleSave={onToggleSave}
+              onOpen={onOpenOpportunity}
+              onApply={onApply}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED INTERNSHIP OPPORTUNITIES */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
+              Verified Mentorship &amp; Stipend Transparency
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Featured Internship Opportunities
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('internships')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)] hover:underline"
+          >
+            Explore All Internships <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {latestInternships.map((intern) => (
+            <OpportunityCard
+              key={intern.job_id}
+              job={intern}
+              isSaved={savedIds.includes(intern.job_id)}
+              onToggleSave={onToggleSave}
+              onOpen={onOpenOpportunity}
+              onApply={onApply}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* HOW IT WORKS + WHY CHOOSE THIRAN X */}
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="glass-panel space-y-5 rounded-3xl p-6 sm:p-8">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+              4-Step Placement Workflow
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white">
+              How Thiran X Works
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {[
+              {
+                step: '01',
+                title: 'Build Verified Profile',
+                desc: 'Add CGPA, graduation batch, city, district, and core skills once.',
+              },
+              {
+                step: '02',
+                title: 'Instant Eligibility Match',
+                desc: 'See exact 0–100% match scores and eligible status before applying.',
+              },
+              {
+                step: '03',
+                title: 'Close Skill Gaps',
+                desc: 'Inspect missing skills and tailored resume action steps for target roles.',
+              },
+              {
+                step: '04',
+                title: 'Track Live Stages',
+                desc: 'Follow every application across Applied, Shortlisted, Interview, and Offer.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4"
+              >
+                <span className="font-mono-num text-[11px] font-bold text-[var(--accent-text)]">
+                  STEP {item.step}
+                </span>
+                <h3 className="mt-1 font-display text-sm font-bold text-white">{item.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel space-y-5 rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                Built For Freshers &amp; Students
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold text-white">
+                Why Choose Thiran X
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('career-tools')}
+              className="text-xs font-bold text-[var(--accent-text)] hover:underline"
+            >
+              View 7 Smart Tools →
+            </button>
+          </div>
+          <div className="space-y-3">
+            {[
+              {
+                icon: ShieldCheck,
+                title: 'Domain-Verified Employers Only',
+                desc: 'Every recruiter company passes corporate domain & audit verification.',
+              },
+              {
+                icon: CalendarClock,
+                title: 'Automatic Expired Job Detection',
+                desc: 'Past-deadline openings are isolated clearly so students never waste effort.',
+              },
+              {
+                icon: GraduationCap,
+                title: 'Full Internship Transparency',
+                desc: 'Exact stipend amounts, unpaid labels, mentorship structure, and duration upfront.',
+              },
+              {
+                icon: MapPin,
+                title: 'District-Level Local Discovery',
+                desc: 'Search across cities, local districts, Remote, Hybrid, and On-site modes.',
+              },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div
+                key={title}
+                className="flex items-start gap-3.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3.5"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft-bg)] text-[var(--accent-text)]">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">{title}</h3>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRUSTED COMPANIES */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              Domain-Audited Partners
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Trusted Hiring Companies
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('companies')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)] hover:underline"
+          >
+            All Company Trust Profiles <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {trustedCompanies.slice(0, 4).map((comp) => (
+            <div
+              key={comp.company_id}
+              onClick={() => onOpenCompany(comp.company_id)}
+              className="card-interactive flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <CompanyLogo company={comp} size="md" />
+                <CompanyVerificationBadge status={comp.verified_status} compact />
+              </div>
+              <div className="mt-4">
+                <h3 className="font-display text-base font-bold text-white">{comp.name}</h3>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  {comp.industry} · {comp.headquarters}
+                </p>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-[11px] text-[var(--text-secondary)]">
+                <span>Response: <strong className="text-white">{comp.trust_metrics?.response_rate}</strong></span>
+                <span className="font-semibold text-[var(--accent-text)]">View Profile →</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CALL TO ACTION */}
+      <section className="glass-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:flex-row sm:items-center">
+        <div className="space-y-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+            Start Smarter Today
+          </span>
+          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            Ready to land your next role or internship?
+          </h2>
+          <p className="max-w-xl text-sm text-[var(--text-secondary)]">
+            Create a Student or Recruiter workspace to check eligibility scores, analyze resume skill gaps, and manage live applications.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => onNavigate('signup')}
+            className="btn-accent btn-press inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-bold text-white"
+          >
+            Create Account <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('jobs')}
+            className="inline-flex h-11 items-center rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 text-xs font-semibold text-white hover:border-[var(--accent)]"
+          >
+            Browse Open Roles
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
@@ -571,6 +883,15 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
           {job.description}
         </p>
 
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+          <span>{job.experience_level || (job.is_internship ? job.duration : '0–2 yrs')}</span>
+          <span>·</span>
+          <span>
+            Min {job.eligibility_criteria?.min_cgpa ?? 6.0} CGPA · Batch{' '}
+            {job.eligibility_criteria?.eligible_batches?.slice(0, 2).join('/')}
+          </span>
+        </div>
+
         <div className="flex flex-wrap gap-1.5">
           {job.skills_required.slice(0, 3).map((sk) => (
             <span
@@ -584,9 +905,18 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
       </div>
 
       <div className="mt-4 space-y-3 border-t border-[var(--border-color)] pt-3">
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-bold text-[var(--text-main)]">{job.stipend}</span>
-          <LocationChip city={job.city} district={job.district} />
+          <div className="flex items-center gap-2">
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                job.expired ? 'status-red' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
+              }`}
+            >
+              {job.expired ? `Expired ${job.expiry_date}` : `Due ${job.expiry_date}`}
+            </span>
+            <LocationChip city={job.city} district={job.district} />
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -693,8 +1023,11 @@ export function ExploreJobsPage({
   const [locationFilter, setLocationFilter] = useState(initialFilters?.location || '');
   const [categoryFilter, setCategoryFilter] = useState(initialFilters?.category || 'all');
   const [workModeFilter, setWorkModeFilter] = useState('all');
+  const [skillFilter, setSkillFilter] = useState('all');
+  const [experienceFilter, setExperienceFilter] = useState('all');
+  const [eligibleOnly, setEligibleOnly] = useState(false);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
-  const [hideExpired, setHideExpired] = useState(true);
+  const [hideExpired, setHideExpired] = useState(false);
 
   const [selectedPreviewId, setSelectedPreviewId] = useState(null);
 
@@ -706,6 +1039,14 @@ export function ExploreJobsPage({
   }, [initialFilters]);
 
   const enriched = useEnriched(jobs, companies, applications, student);
+  const allJobSkills = useMemo(() => {
+    const set = new Set();
+    enriched
+      .filter((j) => !j.is_internship)
+      .forEach((j) => (j.skills_required || []).forEach((s) => set.add(s)));
+    return Array.from(set).sort();
+  }, [enriched]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const loc = locationFilter.trim().toLowerCase();
@@ -715,8 +1056,19 @@ export function ExploreJobsPage({
       .filter((j) => {
         if (hideExpired && j.expired) return false;
         if (verifiedOnly && j.company?.verified_status !== 'verified') return false;
+        if (eligibleOnly && j.evaluation && !j.evaluation.isEligible) return false;
         if (cat !== 'all' && j.category !== categoryFilter) return false;
         if (workModeFilter !== 'all' && j.work_mode !== workModeFilter) return false;
+        if (skillFilter !== 'all' && !(j.skills_required || []).includes(skillFilter)) return false;
+        if (experienceFilter === 'fresher') {
+          const exp = (j.experience_level || '').toLowerCase();
+          if (exp && !exp.includes('0') && !exp.includes('fresher') && !exp.includes('entry')) {
+            return false;
+          }
+        } else if (experienceFilter === 'experienced') {
+          const exp = (j.experience_level || '').toLowerCase();
+          if (!exp.includes('1') && !exp.includes('2') && !exp.includes('3')) return false;
+        }
         if (loc && !`${j.city} ${j.district}`.toLowerCase().includes(loc)) return false;
         if (q) {
           const hay = [
@@ -735,7 +1087,21 @@ export function ExploreJobsPage({
         }
         return true;
       });
-  }, [enriched, query, locationFilter, categoryFilter, workModeFilter, verifiedOnly, hideExpired]);
+  }, [
+    enriched,
+    query,
+    locationFilter,
+    categoryFilter,
+    workModeFilter,
+    skillFilter,
+    experienceFilter,
+    eligibleOnly,
+    verifiedOnly,
+    hideExpired,
+  ]);
+
+  const activeJobs = useMemo(() => filtered.filter((j) => !j.expired), [filtered]);
+  const expiredJobs = useMemo(() => filtered.filter((j) => j.expired), [filtered]);
 
   const previewJob = useMemo(
     () => filtered.find((j) => j.job_id === selectedPreviewId) || filtered[0] || null,
@@ -790,8 +1156,11 @@ export function ExploreJobsPage({
                 setLocationFilter('');
                 setCategoryFilter('all');
                 setWorkModeFilter('all');
+                setSkillFilter('all');
+                setExperienceFilter('all');
+                setEligibleOnly(false);
                 setVerifiedOnly(false);
-                setHideExpired(true);
+                setHideExpired(false);
               }}
               className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-text)]"
             >
@@ -837,7 +1206,47 @@ export function ExploreJobsPage({
             </select>
           </div>
 
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)]">Required Skill</label>
+            <select
+              value={skillFilter}
+              onChange={(e) => setSkillFilter(e.target.value)}
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            >
+              <option value="all">Any Skill</option>
+              {allJobSkills.map((sk) => (
+                <option key={sk} value={sk}>
+                  {sk}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)]">Experience Level</label>
+            <select
+              value={experienceFilter}
+              onChange={(e) => setExperienceFilter(e.target.value)}
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2.5 text-xs text-[var(--text-main)] focus:border-[var(--accent)] focus:outline-none"
+            >
+              <option value="all">All Experience Levels</option>
+              <option value="fresher">Fresher / Entry Level</option>
+              <option value="experienced">1+ Years Experience</option>
+            </select>
+          </div>
+
           <div className="space-y-2.5 border-t border-[var(--border-color)] pt-3">
+            {student && (
+              <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
+                <span>Eligible Roles Only</span>
+                <input
+                  type="checkbox"
+                  checked={eligibleOnly}
+                  onChange={(e) => setEligibleOnly(e.target.checked)}
+                  className="accent-[var(--accent)]"
+                />
+              </label>
+            )}
             <label className="flex cursor-pointer items-center justify-between text-xs text-[var(--text-main)]">
               <span>Verified Companies Only</span>
               <input
@@ -860,23 +1269,24 @@ export function ExploreJobsPage({
         </aside>
 
         {/* Center Job Stream */}
-        <div className="space-y-4">
+        <div className="space-y-6">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-[var(--text-secondary)]">
-              Showing <strong className="text-white">{filtered.length}</strong> job opportunities
+              Showing <strong className="text-white">{activeJobs.length}</strong> active jobs
+              {expiredJobs.length > 0 && ` · ${expiredJobs.length} expired`}
             </p>
             <span className="hidden text-[11px] text-[var(--text-secondary)] xl:inline">
               Select any card to inspect live →
             </span>
           </div>
 
-          {filtered.length === 0 ? (
+          {activeJobs.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--border-color)] bg-[var(--bg-card)] p-10 text-center text-xs text-[var(--text-secondary)]">
-              No job opportunities match your current filters.
+              No active job opportunities match your current filters.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-1">
-              {filtered.map((job) => {
+              {activeJobs.map((job) => {
                 const isSelected = previewJob?.job_id === job.job_id;
                 return (
                   <div
@@ -896,6 +1306,39 @@ export function ExploreJobsPage({
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {expiredJobs.length > 0 && (
+            <div className="space-y-3 rounded-2xl border border-rose-500/30 bg-rose-950/10 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <CalendarClock className="h-4 w-4 text-rose-400" />
+                  <h2 className="font-display text-base font-bold text-white">
+                    Expired Listings — Applications Closed ({expiredJobs.length})
+                  </h2>
+                </div>
+                <span className="status-red rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase">
+                  Protected
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-4">
+                {expiredJobs.map((job) => (
+                  <div
+                    key={job.job_id}
+                    onMouseEnter={() => setSelectedPreviewId(job.job_id)}
+                    className="opacity-85"
+                  >
+                    <OpportunityCard
+                      job={job}
+                      isSaved={savedIds.includes(job.job_id)}
+                      onToggleSave={onToggleSave}
+                      onOpen={onOpenOpportunity}
+                      onApply={onApply}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -1006,7 +1449,7 @@ export function ExploreInternshipsPage({
   const [query, setQuery] = useState(initialFilters?.query || '');
   const [stipendType, setStipendType] = useState('all'); // all | paid | unpaid
   const [workMode, setWorkMode] = useState('all');
-  const [hideExpired, setHideExpired] = useState(true);
+  const [hideExpired, setHideExpired] = useState(false);
 
   useEffect(() => {
     if (!initialFilters) return;
@@ -1049,8 +1492,18 @@ export function ExploreInternshipsPage({
     () => enriched.filter((j) => j.is_internship && j.is_unpaid && !j.expired).length,
     [enriched]
   );
-  const spotlightInternship = internships[0] || null;
-  const remainingInternships = internships.slice(1);
+  const activeInternships = useMemo(
+    () => internships.filter((j) => !j.expired),
+    [internships]
+  );
+  const expiredInternships = useMemo(
+    () => internships.filter((j) => j.expired),
+    [internships]
+  );
+  const spotlightInternship = activeInternships[0] || internships[0] || null;
+  const remainingInternships = spotlightInternship
+    ? activeInternships.filter((i) => i.job_id !== spotlightInternship.job_id && !i.expired)
+    : [];
 
   return (
     <div className="space-y-8 pb-12">
@@ -1243,6 +1696,35 @@ export function ExploreInternshipsPage({
             />
           ))}
         </div>
+      )}
+
+      {expiredInternships.length > 0 && (
+        <section className="space-y-4 rounded-2xl border border-rose-500/30 bg-rose-950/10 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <CalendarClock className="h-4 w-4 text-rose-400" />
+              <h2 className="font-display text-base font-bold text-white">
+                Expired Internships — Applications Closed ({expiredInternships.length})
+              </h2>
+            </div>
+            <span className="status-red rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase">
+              Applications Disabled
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {expiredInternships.map((intern) => (
+              <div key={intern.job_id} className="opacity-85">
+                <OpportunityCard
+                  job={intern}
+                  isSaved={savedIds.includes(intern.job_id)}
+                  onToggleSave={onToggleSave}
+                  onOpen={onOpenOpportunity}
+                  onApply={onApply}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {internships.length === 0 && (

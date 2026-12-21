@@ -110,15 +110,15 @@ export default function StudentDashboard({
   }, [student]);
 
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'explore-jobs', label: 'Explore Jobs', icon: Compass },
-    { id: 'internships', label: 'Internships', icon: GraduationCap },
-    { id: 'my-applications', label: 'My Applications', icon: FileCheck2, badge: myApplications.length },
-    { id: 'saved', label: 'Saved Opportunities', icon: Bookmark, badge: savedJobsList.length },
-    { id: 'skill-gap', label: 'Skill Gap Analyzer', icon: Target },
-    { id: 'resume', label: 'Resume Improvement', icon: FileText },
-    { id: 'local', label: 'Local Opportunities', icon: MapPin },
+    { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
     { id: 'profile', label: 'My Profile', icon: User },
+    { id: 'explore-jobs', label: 'Find Jobs', icon: Compass },
+    { id: 'internships', label: 'Find Internships', icon: GraduationCap },
+    { id: 'saved', label: 'Saved Opportunities', icon: Bookmark, badge: savedJobsList.length },
+    { id: 'my-applications', label: 'My Applications', icon: FileCheck2, badge: myApplications.length },
+    { id: 'skill-gap', label: 'Skill Analyzer', icon: Target },
+    { id: 'resume', label: 'Resume Lab', icon: FileText },
+    { id: 'local', label: 'Local Opportunities', icon: MapPin },
     { id: 'settings', label: 'Settings', icon: Settings },
     { id: 'logout', label: 'Logout', icon: LogOut },
   ];

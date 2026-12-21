@@ -641,8 +641,7 @@ export const INITIAL_APPLICATIONS = [
     recruiter_note: 'Final AI architecture & FastAPI pairing session scheduled for Dec 22 at 3:00 PM IST.',
     timeline: [
       { stage: 'Applied', date: 'Dec 15, 2026', note: 'Submitted profile & evaluation benchmark (88% match).' },
-      { stage: 'Under Review', date: 'Dec 15, 2026', note: 'Profile passed automated CGPA and batch check.' },
-      { stage: 'Shortlisted', date: 'Dec 16, 2026', note: 'Shortlisted by Applied AI Squad.' },
+      { stage: 'Shortlisted', date: 'Dec 16, 2026', note: 'Passed CGPA check & shortlisted by Applied AI Squad.' },
       { stage: 'Interview', date: 'Dec 17, 2026', note: 'Technical system pairing round scheduled.' },
     ],
   },
@@ -654,13 +653,13 @@ export const INITIAL_APPLICATIONS = [
     student_batch: 2026,
     student_skills: ['Python', 'TypeScript', 'React.js', 'SQL', 'Machine Learning', 'FastAPI', 'Git'],
     job_id: 'job-203',
-    status: 'Under Review',
+    status: 'Shortlisted',
     applied_date: 'Dec 16, 2026',
     resume_url: 'Meera_Subramanian_AI_SDE_2026.pdf',
-    recruiter_note: 'Security engineering team is reviewing your Python & Docker background.',
+    recruiter_note: 'Shortlisted by Security engineering team for Python & Docker screening.',
     timeline: [
       { stage: 'Applied', date: 'Dec 16, 2026', note: 'Application and eligibility verified.' },
-      { stage: 'Under Review', date: 'Dec 17, 2026', note: 'Assigned to Staff Security Engineer for screening.' },
+      { stage: 'Shortlisted', date: 'Dec 17, 2026', note: 'Shortlisted by Staff Security Engineer.' },
     ],
   },
   {
@@ -671,16 +670,15 @@ export const INITIAL_APPLICATIONS = [
     student_batch: 2026,
     student_skills: ['TypeScript', 'React.js', 'Next.js', 'PostgreSQL', 'Docker'],
     job_id: 'job-202',
-    status: 'Selected',
+    status: 'Offer',
     applied_date: 'Dec 10, 2026',
     resume_url: 'Rohan_Deshmukh_CV.pdf',
-    recruiter_note: 'Selected! Formal graduate offer released — ₹11.5 LPA.',
+    recruiter_note: 'Formal graduate offer released — ₹11.5 LPA.',
     timeline: [
       { stage: 'Applied', date: 'Dec 10, 2026', note: '100% skill alignment.' },
-      { stage: 'Under Review', date: 'Dec 11, 2026', note: 'Verified portfolio and transcripts.' },
-      { stage: 'Shortlisted', date: 'Dec 11, 2026', note: 'Invited to engineering loop.' },
+      { stage: 'Shortlisted', date: 'Dec 11, 2026', note: 'Verified transcripts & shortlisted.' },
       { stage: 'Interview', date: 'Dec 13, 2026', note: 'Strong Postgres & Next.js architecture.' },
-      { stage: 'Selected', date: 'Dec 16, 2026', note: 'Candidate selected & offer released.' },
+      { stage: 'Offer', date: 'Dec 16, 2026', note: 'Formal graduate offer extended.' },
     ],
   },
   {
@@ -704,9 +702,8 @@ export const INITIAL_APPLICATIONS = [
 
 export const APPLICATION_STAGES = [
   'Applied',
-  'Under Review',
   'Shortlisted',
   'Interview',
-  'Selected',
+  'Offer',
   'Rejected',
 ];

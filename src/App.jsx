@@ -37,6 +37,57 @@ import { evaluateJobMatch, isJobExpired } from './utils/matching';
 
 const PORTAL_PAGES = ['student-portal', 'recruiter-portal', 'admin-portal'];
 
+const PAGE_TO_PATH = {
+  home: '/',
+  jobs: '/jobs',
+  internships: '/internships',
+  companies: '/companies',
+  'career-tools': '/career-tools',
+  about: '/about',
+  contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
+  login: '/login',
+  signup: '/signup',
+  'forgot-password': '/forgot-password',
+  'student-portal': '/student',
+  'recruiter-portal': '/recruiter',
+  'admin-portal': '/admin',
+};
+
+function getPathForState(targetPage, jobId, companyId) {
+  if (targetPage === 'job-details' && jobId) return `/jobs/${encodeURIComponent(jobId)}`;
+  if (targetPage === 'internship-details' && jobId)
+    return `/internships/${encodeURIComponent(jobId)}`;
+  if (targetPage === 'company-profile' && companyId)
+    return `/companies/${encodeURIComponent(companyId)}`;
+  return PAGE_TO_PATH[targetPage] || '/';
+}
+
+function parseRouteFromPathname(pathname, jobsList, companiesList) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  if (clean.startsWith('/jobs/')) {
+    const id = decodeURIComponent(clean.slice('/jobs/'.length));
+    const match = jobsList.find((j) => j.job_id === id);
+    return { page: 'job-details', jobId: match?.job_id || id };
+  }
+  if (clean.startsWith('/internships/')) {
+    const id = decodeURIComponent(clean.slice('/internships/'.length));
+    const match = jobsList.find((j) => j.job_id === id);
+    return { page: 'internship-details', jobId: match?.job_id || id };
+  }
+  if (clean.startsWith('/companies/')) {
+    const id = decodeURIComponent(clean.slice('/companies/'.length));
+    const match = companiesList.find((c) => c.company_id === id);
+    return { page: 'company-profile', companyId: match?.company_id || id };
+  }
+  if (clean === '/student-portal' || clean === '/student') return { page: 'student-portal' };
+  if (clean === '/recruiter-portal' || clean === '/recruiter') return { page: 'recruiter-portal' };
+  if (clean === '/admin-portal' || clean === '/admin') return { page: 'admin-portal' };
+  const reverse = Object.entries(PAGE_TO_PATH).find(([, path]) => path === clean);
+  return { page: reverse ? reverse[0] : 'home' };
+}
+
 class PageErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -79,7 +130,11 @@ class PageErrorBoundary extends React.Component {
 }
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const clean = window.location.pathname.replace(/\/+$/, '') || '/';
+    return clean === '/';
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -99,11 +154,31 @@ export default function App() {
   const [recentByStudent, setRecentByStudent] = useState(initialDb.recentByStudent);
   const [contactMessages, setContactMessages] = useState(initialDb.contactMessages);
 
-  // Navigation & Selected Entity State
-  const [page, setPage] = useState('home');
-  const [selectedJobId, setSelectedJobId] = useState(initialDb.jobs[0]?.job_id || null);
+  // Navigation & Selected Entity State (synced with browser URL history)
+  const initialRoute = useMemo(
+    () =>
+      parseRouteFromPathname(
+        typeof window !== 'undefined' ? window.location.pathname : '/',
+        initialDb.jobs,
+        initialDb.companies
+      ),
+    [initialDb]
+  );
+
+  const [page, setPage] = useState(() => {
+    if (PORTAL_PAGES.includes(initialRoute.page)) {
+      const saved = getSavedSession();
+      if (!saved) return 'login';
+      const expected = initialRoute.page.replace('-portal', '');
+      return saved.role === expected ? initialRoute.page : `${saved.role}-portal`;
+    }
+    return initialRoute.page;
+  });
+  const [selectedJobId, setSelectedJobId] = useState(
+    initialRoute.jobId || initialDb.jobs[0]?.job_id || null
+  );
   const [selectedCompanyId, setSelectedCompanyId] = useState(
-    initialDb.companies[0]?.company_id || null
+    initialRoute.companyId || initialDb.companies[0]?.company_id || null
   );
   const [publicSearchFilters, setPublicSearchFilters] = useState({
     query: '',
@@ -111,6 +186,29 @@ export default function App() {
     category: 'all',
   });
   const [toast, setToast] = useState(null);
+
+  const pushRouteUrl = (nextPage, jobId = selectedJobId, companyId = selectedCompanyId) => {
+    if (typeof window === 'undefined') return;
+    const nextPath = getPathForState(nextPage, jobId, companyId);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ page: nextPage, jobId, companyId }, '', nextPath);
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseRouteFromPathname(window.location.pathname, jobs, companies);
+      if (parsed.jobId) setSelectedJobId(parsed.jobId);
+      if (parsed.companyId) setSelectedCompanyId(parsed.companyId);
+      if (PORTAL_PAGES.includes(parsed.page) && !session) {
+        setPage('login');
+        return;
+      }
+      setPage(parsed.page);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [jobs, companies, session]);
 
   const notify = (text) => {
     setToast(text);
@@ -140,18 +238,22 @@ export default function App() {
       if (!session) {
         notify('Please sign in to access your role portal.');
         setPage('login');
+        pushRouteUrl('login');
         window.scrollTo(0, 0);
         return;
       }
       const expectedRole = nextPage.replace('-portal', '');
       if (session.role !== expectedRole) {
+        const redirectPage = `${session.role}-portal`;
         notify(`Signed in as ${session.role}. Redirecting to your dashboard.`);
-        setPage(`${session.role}-portal`);
+        setPage(redirectPage);
+        pushRouteUrl(redirectPage);
         window.scrollTo(0, 0);
         return;
       }
     }
     setPage(nextPage);
+    pushRouteUrl(nextPage);
     window.scrollTo(0, 0);
   };
 
@@ -250,8 +352,10 @@ export default function App() {
       }
     }
 
+    const nextPortal = `${nextSession.role}-portal`;
     notify(`Welcome, ${nextSession.name}! Opened ${nextSession.role} portal.`);
-    setPage(`${nextSession.role}-portal`);
+    setPage(nextPortal);
+    pushRouteUrl(nextPortal);
     window.scrollTo(0, 0);
   };
 
@@ -259,6 +363,7 @@ export default function App() {
     setSession(null);
     saveSession(null);
     setPage('home');
+    pushRouteUrl('home');
     notify('You have been signed out cleanly.');
     window.scrollTo(0, 0);
   };
@@ -287,12 +392,17 @@ export default function App() {
       setRecentByStudent(nextMap);
       saveRecentlyViewed(nextMap);
     }
-    navigate(job.is_internship ? 'internship-details' : 'job-details');
+    const targetPage = job.is_internship ? 'internship-details' : 'job-details';
+    setPage(targetPage);
+    pushRouteUrl(targetPage, job.job_id, selectedCompanyId);
+    window.scrollTo(0, 0);
   };
 
   const handleOpenCompany = (companyId) => {
     setSelectedCompanyId(companyId);
-    navigate('company-profile');
+    setPage('company-profile');
+    pushRouteUrl('company-profile', selectedJobId, companyId);
+    window.scrollTo(0, 0);
   };
 
   // Student Features
@@ -797,13 +907,11 @@ export default function App() {
         </PageErrorBoundary>
       </main>
 
-      {page === 'about' && (
-        <Footer
-          onNavigate={navigate}
-          companiesCount={verifiedCompaniesCount}
-          activeRolesCount={activeRolesCount}
-        />
-      )}
+      <Footer
+        onNavigate={navigate}
+        companiesCount={verifiedCompaniesCount}
+        activeRolesCount={activeRolesCount}
+      />
 
       {toastNode}
     </div>
