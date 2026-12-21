@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  ChevronDown,
   LayoutDashboard,
   LogOut,
   Menu,
   Search,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 
-const PUBLIC_NAV_LINKS = [
+const PRIMARY_NAV_LINKS = [
   { id: 'jobs', label: 'Jobs' },
   { id: 'internships', label: 'Internships' },
   { id: 'companies', label: 'Companies' },
-  { id: 'career-tools', label: 'Career Tools' },
-  { id: 'about', label: 'About Us' },
+];
+
+const RESOURCES_LINKS = [
+  { id: 'career-tools', label: 'Career Tools (7 Modules)' },
+  { id: 'about', label: 'About THIRANX' },
+  { id: 'contact', label: 'Contact Support' },
 ];
 
 export default function Navbar({
@@ -25,6 +29,7 @@ export default function Navbar({
   onQuickSearch,
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -60,9 +65,9 @@ export default function Navbar({
               <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
                 <defs>
                   <linearGradient id="thiranx-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="52%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#EC4899" />
+                    <stop offset="0%" stopColor="#1677FF" />
+                    <stop offset="52%" stopColor="#812BFF" />
+                    <stop offset="100%" stopColor="#E02BFF" />
                   </linearGradient>
                 </defs>
                 <path
@@ -70,34 +75,71 @@ export default function Navbar({
                   fill="url(#thiranx-mark)"
                 />
               </svg>
-              <span className="font-display text-lg font-bold tracking-[0.04em] text-white sm:text-xl">
-                Thiran <span className="text-gradient-brand">X</span>
+              <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white sm:text-xl">
+                THIRANX
               </span>
             </button>
 
             {/* Desktop Public Navigation Links */}
-            <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Public navigation">
-              {PUBLIC_NAV_LINKS.map((link) => {
+            <nav className="hidden items-center gap-2 lg:flex" aria-label="Public navigation">
+              {PRIMARY_NAV_LINKS.map((link) => {
                 const isActive = currentPage === link.id;
                 return (
                   <button
                     key={link.id}
                     type="button"
-                    onClick={() => onNavigate(link.id)}
+                    onClick={() => {
+                      onNavigate(link.id);
+                      setResourcesOpen(false);
+                    }}
                     className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-[13px] ${
                       isActive
-                        ? 'bg-violet-500/15 font-semibold text-white ring-1 ring-inset ring-violet-400/35'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#812BFF]/20 font-semibold text-white ring-1 ring-inset ring-[#812BFF]/50'
+                        : 'text-[#B9B8D5] hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     {link.label}
                   </button>
                 );
               })}
+
+              {/* Resources Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setResourcesOpen((prev) => !prev)}
+                  onBlur={() => setTimeout(() => setResourcesOpen(false), 160)}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-[13px] ${
+                    RESOURCES_LINKS.some((r) => r.id === currentPage)
+                      ? 'bg-[#812BFF]/20 font-semibold text-white ring-1 ring-inset ring-[#812BFF]/50'
+                      : 'text-[#B9B8D5] hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  Resources <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                {resourcesOpen && (
+                  <div className="glass-panel absolute top-full left-0 z-50 mt-2 w-56 rounded-2xl p-2 shadow-2xl">
+                    {RESOURCES_LINKS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onMouseDown={() => {
+                          onNavigate(item.id);
+                          setResourcesOpen(false);
+                        }}
+                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-[#B9B8D5] transition-colors hover:bg-[#812BFF]/20 hover:text-white"
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight className="h-3 w-3 opacity-70" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
           </div>
 
-          {/* Right Actions: Search, Login, Sign Up / Portal */}
+          {/* Right Actions: Search, For Employers, Sign in, Create Profile */}
           <div className="flex items-center gap-3">
             {currentPage !== 'home' && (
               <button
@@ -136,20 +178,27 @@ export default function Navbar({
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-3.5 sm:flex">
+              <div className="hidden items-center gap-4 sm:flex">
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)]/80 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[var(--accent)] xl:text-[13px]"
+                  className="text-xs font-medium text-[#B9B8D5] transition-colors hover:text-white xl:text-[13px]"
                 >
-                  Login
+                  For Employers
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('login')}
+                  className="text-xs font-medium text-[#B9B8D5] transition-colors hover:text-white xl:text-[13px]"
+                >
+                  Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
-                  className="btn-accent btn-press inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-xs font-semibold xl:text-[13px]"
+                  className="btn-accent btn-press inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E02BFF]/55 px-5 text-xs font-semibold text-white shadow-[0_0_20px_-4px_rgba(129,43,255,0.65)] xl:text-[13px]"
                 >
-                  Sign Up <ArrowRight className="h-3.5 w-3.5" />
+                  Create Profile <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
@@ -195,7 +244,7 @@ export default function Navbar({
         {mobileMenuOpen && (
           <div className="space-y-3 border-t border-[var(--border-color)] py-4 lg:hidden">
             <div className="grid grid-cols-2 gap-2">
-              {PUBLIC_NAV_LINKS.map((link) => (
+              {[...PRIMARY_NAV_LINKS, ...RESOURCES_LINKS].map((link) => (
                 <button
                   key={link.id}
                   type="button"

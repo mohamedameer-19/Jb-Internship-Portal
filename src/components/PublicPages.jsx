@@ -139,15 +139,33 @@ export function HomePage({
     });
   };
 
+  const heroCardTop = featured[0] || latestJobs[0] || activeRoles[0];
+  const heroCardMid =
+    latestInternships.find((i) => i.company_id !== heroCardTop?.company_id) ||
+    activeRoles.find((r) => r.job_id !== heroCardTop?.job_id) ||
+    latestInternships[0] ||
+    heroCardTop;
+  const heroCardRight =
+    activeRoles.find(
+      (r) =>
+        r.job_id !== heroCardTop?.job_id &&
+        r.job_id !== heroCardMid?.job_id &&
+        r.company_id !== heroCardTop?.company_id &&
+        r.company_id !== heroCardMid?.company_id
+    ) ||
+    latestJobs[1] ||
+    activeRoles[2] ||
+    heroCardTop;
+
   return (
     <div className="space-y-14 pb-12">
       {/* FULL-HERO LANDING COMPOSITION */}
       <section className="panel-enter relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 left-1/3 h-[340px] w-[540px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-violet-600/20 to-fuchsia-600/15 blur-3xl"
+          className="pointer-events-none absolute -top-12 left-1/3 h-[340px] w-[540px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#1677FF]/22 via-[#812BFF]/22 to-[#E02BFF]/16 blur-3xl"
         />
-        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[1.06fr_1fr] lg:items-stretch lg:gap-0">
+        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[0.95fr_1.15fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Glowing Trust Rings */}
           <div className="relative z-20 flex flex-col items-start justify-center space-y-5 pt-2 pb-4 lg:pt-3 lg:pb-10">
             <span className="inline-flex self-start items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
@@ -179,9 +197,9 @@ export function HomePage({
                   >
                     <defs>
                       <linearGradient id="thiranx-underline" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#60A5FA" />
-                        <stop offset="55%" stopColor="#8B5CF6" />
-                        <stop offset="100%" stopColor="#E879F9" />
+                        <stop offset="0%" stopColor="#1677FF" />
+                        <stop offset="52%" stopColor="#812BFF" />
+                        <stop offset="100%" stopColor="#E02BFF" />
                       </linearGradient>
                     </defs>
                     <path
@@ -193,7 +211,7 @@ export function HomePage({
                   </svg>
                 </span>
               </h1>
-              <p className="max-w-[46ch] text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+              <p className="max-w-[46ch] text-sm leading-relaxed text-[#B9B8D5] sm:text-[15px]">
                 Discover trusted jobs and internships from real companies — matched to your skills, goals and location.
               </p>
             </div>
@@ -235,11 +253,11 @@ export function HomePage({
           </div>
 
           {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative flex min-h-[380px] w-full items-stretch justify-end sm:min-h-[430px]">
+          <div className="relative flex min-h-[390px] w-full items-stretch justify-end sm:min-h-[450px]">
             {/* Ambient Electric Blue & Violet Aura Behind Portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-6 h-[340px] w-[360px] rounded-full bg-gradient-to-tr from-blue-600/25 via-violet-600/30 to-fuchsia-500/20 blur-3xl"
+              className="pointer-events-none absolute top-0 right-12 h-[350px] w-[380px] rounded-full bg-gradient-to-tr from-[#1677FF]/25 via-[#812BFF]/30 to-[#E02BFF]/20 blur-3xl"
             />
             {/* Paper airplane + dashed trail top-right */}
             <svg
@@ -255,32 +273,128 @@ export function HomePage({
                 strokeDasharray="4 4"
                 strokeLinecap="round"
               />
-              <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#EC4899" />
+              <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#E02BFF" />
             </svg>
 
-            {/* Portrait Image blended seamlessly with radial edge mask (cropped cleanly to remove top/side dark gap) */}
+            {/* Portrait Image blended seamlessly with radial edge mask (man sits at ~61% horizontal, leaving clean space on left & right for floating cards) */}
             <div
-              className="relative h-[380px] w-full overflow-hidden sm:h-[430px]"
+              className="relative h-[390px] w-full overflow-hidden sm:h-[450px]"
               style={{
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 88% 95% at 64% 46%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%)',
+                  'radial-gradient(ellipse 88% 95% at 58% 48%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)',
                 maskImage:
-                  'radial-gradient(ellipse 88% 95% at 64% 46%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%)',
+                  'radial-gradient(ellipse 88% 95% at 58% 48%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)',
               }}
             >
               <img
-                src="/images/hero-midnight.jpg"
-                alt="Thiran X candidate looking toward verified opportunities"
-                className="h-full w-full scale-[1.14] object-cover object-[74%_24%]"
+                src="/images/hero-thiranx-portrait.jpg"
+                alt="THIRANX candidate seated at laptop looking toward verified opportunities"
+                className="h-full w-full scale-[1.06] object-cover object-[52%_20%]"
               />
             </div>
 
             {/* Handwritten Callout Script */}
-            <div className="font-script pointer-events-none absolute bottom-14 left-4 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-20 sm:left-10 sm:text-3xl">
+            <div className="font-script pointer-events-none absolute bottom-14 left-3 z-20 -rotate-6 text-2xl font-bold leading-none text-violet-200 drop-shadow sm:bottom-16 sm:left-6 sm:text-3xl">
               Your Next Step
               <br />
               Starts Here ↗
             </div>
+
+            {/* Floating Card 1: Top Pick (Open Dark Zone Left of Portrait) */}
+            {heroCardTop && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardTop)}
+                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
+              >
+                <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#812BFF] to-[#E02BFF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
+                  <Star className="h-2.5 w-2.5" /> Top Pick
+                </span>
+                <div className="flex items-center gap-2">
+                  <CompanyLogo company={heroCardTop.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white">
+                      {heroCardTop.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
+                      {heroCardTop.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center gap-3 text-[11px] text-[#B9B8D5]">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> {heroCardTop.work_mode}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Briefcase className="h-3 w-3" /> {heroCardTop.duration}
+                  </span>
+                </div>
+              </button>
+            )}
+
+            {/* Floating Card 2: Internship New (Open Dark Zone Left of Shoulder) */}
+            {heroCardMid && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardMid)}
+                className="glass-panel card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
+              >
+                <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
+                  New
+                </span>
+                <div className="flex items-center gap-2">
+                  <CompanyLogo company={heroCardMid.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white">
+                      {heroCardMid.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
+                      {heroCardMid.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center gap-3 text-[11px] text-[#B9B8D5]">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> {heroCardMid.work_mode}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Briefcase className="h-3 w-3" /> Internship
+                  </span>
+                </div>
+              </button>
+            )}
+
+            {/* Floating Card 3: Trending (Clean Right Margin beside Shoulder, never touching face) */}
+            {heroCardRight && (
+              <button
+                type="button"
+                onClick={() => onOpenOpportunity(heroCardRight)}
+                className="glass-panel card-interactive absolute top-24 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
+              >
+                <span className="absolute -top-2.5 right-3 rounded-full bg-[#1677FF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
+                  Trending
+                </span>
+                <div className="flex items-center gap-2">
+                  <CompanyLogo company={heroCardRight.company} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xs font-bold text-white">
+                      {heroCardRight.title}
+                    </p>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-[#B9B8D5]">
+                      {heroCardRight.company?.name}
+                      <CheckCircle2 className="h-3 w-3 text-[#1677FF]" />
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center gap-2.5 text-[11px] text-[#B9B8D5]">
+                  <span className="truncate">{heroCardRight.city}</span>
+                  <span>·</span>
+                  <span>{heroCardRight.work_mode}</span>
+                </div>
+              </button>
+            )}
 
             {/* Grow your career CTA */}
             <button
@@ -345,9 +459,9 @@ export function HomePage({
                   onChange={(e) => setOpportunityType(e.target.value)}
                   className="w-full bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
                 >
-                  <option value="all" className="bg-[#0e1024] text-white">Any</option>
-                  <option value="job" className="bg-[#0e1024] text-white">Full-Time Jobs</option>
-                  <option value="internship" className="bg-[#0e1024] text-white">Internships</option>
+                  <option value="all" className="bg-[#101027] text-white">Any</option>
+                  <option value="job" className="bg-[#101027] text-white">Full-Time Jobs</option>
+                  <option value="internship" className="bg-[#101027] text-white">Internships</option>
                 </select>
               </div>
             </label>
@@ -376,7 +490,7 @@ export function HomePage({
         </form>
 
         {/* ARCHED BOTTOM VALUE BAR */}
-        <div className="mt-7 rounded-t-[36px] border border-b-0 border-violet-400/35 bg-[#080a1c]/95 px-6 py-6 shadow-[0_-12px_32px_-16px_rgba(139,92,246,0.38)] sm:px-8">
+        <div className="mt-7 rounded-t-[36px] border border-b-0 border-[#812BFF]/40 bg-[#101027]/95 px-6 py-6 shadow-[0_-12px_32px_-16px_rgba(129,43,255,0.4)] sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-violet-500/20">
               <button

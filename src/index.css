@@ -8,27 +8,29 @@
     --font-script: 'Caveat', cursive;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Midnight Obsidian + Electric Blue / Violet / Magenta */
-    --bg-main: #070812;
-    --bg-secondary: #0e1024;
-    --bg-header: rgba(7, 8, 18, 0.72);
-    --bg-card: #131630;
-    --bg-card-hover: #191d3f;
-    --bg-input: #0b0d1e;
-    --border-color: rgba(139, 92, 246, 0.24);
+    /* THIRANX Futuristic Midnight Navy + Electric Blue / Violet / Magenta */
+    --bg-main: #080817;
+    --bg-secondary: #101027;
+    --bg-header: rgba(8, 8, 23, 0.78);
+    --bg-card: #17152e;
+    --bg-card-hover: #1e1b3c;
+    --bg-input: #0e0e24;
+    --border-color: rgba(129, 43, 255, 0.28);
 
-    --accent: #8b5cf6;
-    --accent-hover: #a855f7;
+    --accent: #1677ff;
+    --accent-violet: #812bff;
+    --accent-magenta: #e02bff;
+    --accent-hover: #812bff;
     --accent-ink: #ffffff;
-    --accent-text: #c084fc;
-    --accent-soft-bg: rgba(139, 92, 246, 0.16);
-    --accent-soft-border: rgba(168, 85, 247, 0.42);
-    --accent-soft-text: #e9d5ff;
-    --accent-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 52%, #d946ef 100%);
-    --accent-gradient-hover: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
+    --accent-text: #c7b8ff;
+    --accent-soft-bg: rgba(129, 43, 255, 0.16);
+    --accent-soft-border: rgba(224, 43, 255, 0.42);
+    --accent-soft-text: #f3e8ff;
+    --accent-gradient: linear-gradient(135deg, #1677ff 0%, #812bff 52%, #e02bff 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #2d88ff 0%, #9448ff 52%, #ec55ff 100%);
 
-    --text-main: #f8fafc;
-    --text-secondary: #94a3b8;
+    --text-main: #ffffff;
+    --text-secondary: #b9b8d5;
 
     /* Semantic Status Tokens */
     --badge-emerald-bg: rgba(16, 185, 129, 0.16);
@@ -68,9 +70,9 @@
     line-height: 1.6;
     background-color: var(--bg-main);
     background-image:
-      radial-gradient(ellipse 68% 50% at 12% 0%, rgba(37, 99, 235, 0.16), transparent 62%),
-      radial-gradient(ellipse 62% 50% at 88% 4%, rgba(168, 85, 247, 0.17), transparent 62%),
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(124, 58, 237, 0.08), transparent 60%);
+      radial-gradient(ellipse 68% 50% at 12% 0%, rgba(22, 119, 255, 0.18), transparent 62%),
+      radial-gradient(ellipse 62% 50% at 88% 4%, rgba(129, 43, 255, 0.19), transparent 62%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(224, 43, 255, 0.08), transparent 60%);
     background-attachment: fixed;
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
@@ -103,25 +105,26 @@
   }
 
   .text-gradient-brand {
-    background: linear-gradient(95deg, #60a5fa 0%, #a78bfa 55%, #e879f9 100%);
+    background: linear-gradient(95deg, #1677ff 0%, #812bff 52%, #e02bff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .glass-panel {
-    background: linear-gradient(155deg, rgba(19, 22, 48, 0.9) 0%, rgba(12, 14, 34, 0.92) 100%);
-    border: 1px solid rgba(139, 92, 246, 0.34);
+    background: linear-gradient(155deg, rgba(23, 21, 46, 0.9) 0%, rgba(16, 16, 39, 0.92) 100%);
+    border: 1px solid rgba(129, 43, 255, 0.34);
     box-shadow: 0 14px 34px -16px rgba(4, 6, 18, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
 
   .glow-search-dock {
-    background: linear-gradient(180deg, rgba(14, 17, 40, 0.95) 0%, rgba(10, 12, 30, 0.96) 100%);
-    border: 1.5px solid rgba(167, 139, 250, 0.62);
+    background: linear-gradient(180deg, rgba(16, 16, 39, 0.95) 0%, rgba(12, 12, 32, 0.96) 100%);
+    border: 1.5px solid rgba(129, 43, 255, 0.68);
     box-shadow:
-      0 0 34px -8px rgba(139, 92, 246, 0.55),
+      0 0 36px -8px rgba(129, 43, 255, 0.56),
+      0 0 18px -6px rgba(22, 119, 255, 0.35),
       0 20px 44px -18px rgba(4, 6, 18, 0.92),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
   }
 
   .font-mono-num {

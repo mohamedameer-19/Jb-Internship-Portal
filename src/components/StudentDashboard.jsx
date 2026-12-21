@@ -597,7 +597,7 @@ export default function StudentDashboard({
           <div className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs">
             <span className="font-semibold">Brand Theme</span>
             <span className="status-accent rounded-lg px-3 py-1 font-bold">
-              Midnight Obsidian + Violet
+              THIRANX Neon Navy
             </span>
           </div>
         </div>

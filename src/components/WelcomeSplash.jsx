@@ -4,7 +4,6 @@ import {
   Briefcase,
   Building2,
   GraduationCap,
-  ShieldCheck,
 } from 'lucide-react';
 
 const INTRO_CARDS = [
@@ -46,13 +45,23 @@ export default function WelcomeSplash({ onEnter }) {
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        {/* Frame 2: Thiran X Logo Top Centre */}
+        {/* Frame 2: THIRANX Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
-          <div className="btn-accent flex h-11 w-11 items-center justify-center rounded-xl text-white">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
-          <span className="font-display text-2xl font-bold tracking-[0.04em] text-white sm:text-3xl">
-            Thiran <span className="text-gradient-brand">X</span>
+          <svg viewBox="0 0 36 36" className="h-10 w-10 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="thiranx-splash-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#1677FF" />
+                <stop offset="52%" stopColor="#812BFF" />
+                <stop offset="100%" stopColor="#E02BFF" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
+              fill="url(#thiranx-splash-mark)"
+            />
+          </svg>
+          <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-white sm:text-3xl">
+            THIRANX
           </span>
         </div>
 
@@ -111,7 +120,7 @@ export default function WelcomeSplash({ onEnter }) {
                 : 'hover:scale-[1.01]'
             }`}
           >
-            <span>EXPLORE THIRAN X</span>
+            <span>EXPLORE THIRANX</span>
             <ArrowRight
               className={`h-4 w-4 transition-transform duration-500 ${
                 isHighlighted ? 'translate-x-1' : 'group-hover:translate-x-1'

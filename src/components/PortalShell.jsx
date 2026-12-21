@@ -38,9 +38,9 @@ export default function PortalShell({
               <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
                 <defs>
                   <linearGradient id="thiranx-portal-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="52%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#EC4899" />
+                    <stop offset="0%" stopColor="#1677FF" />
+                    <stop offset="52%" stopColor="#812BFF" />
+                    <stop offset="100%" stopColor="#E02BFF" />
                   </linearGradient>
                 </defs>
                 <path
@@ -49,8 +49,8 @@ export default function PortalShell({
                 />
               </svg>
               <div>
-                <span className="font-display text-lg font-bold tracking-[0.03em]">
-                  Thiran <span className="text-gradient-brand">X</span>
+                <span className="font-display text-lg font-extrabold tracking-[0.12em]">
+                  THIRANX
                 </span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
                   {portalBadge}
@@ -158,8 +158,8 @@ export default function PortalShell({
             >
               <div className="space-y-4 overflow-y-auto">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-lg font-bold">
-                    Thiran <span className="text-gradient-brand">X</span>
+                  <span className="font-display text-lg font-extrabold tracking-[0.12em]">
+                    THIRANX
                   </span>
                   <button
                     type="button"

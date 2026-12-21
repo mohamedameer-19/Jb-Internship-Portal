@@ -3,7 +3,7 @@ import { ArrowUpRight, Github, Globe, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer({ onNavigate, companiesCount, activeRolesCount }) {
   return (
-    <footer className="mt-12 border-t border-[var(--border-color)] bg-[#090b1b]">
+    <footer className="mt-12 border-t border-[var(--border-color)] bg-[#101027]/95">
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -16,9 +16,9 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
               <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
                 <defs>
                   <linearGradient id="thiranx-footer-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="52%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#EC4899" />
+                    <stop offset="0%" stopColor="#1677FF" />
+                    <stop offset="52%" stopColor="#812BFF" />
+                    <stop offset="100%" stopColor="#E02BFF" />
                   </linearGradient>
                 </defs>
                 <path
@@ -27,8 +27,8 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                 />
               </svg>
               <div>
-                <span className="font-display text-lg font-bold tracking-[0.03em] text-[var(--text-main)]">
-                  Thiran <span className="text-gradient-brand">X</span>
+                <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white">
+                  THIRANX
                 </span>
                 <p className="text-[11px] font-semibold text-[var(--accent-text)]">
                   Your Success Starts Here.
