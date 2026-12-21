@@ -167,7 +167,7 @@ export function HomePage({
         />
         <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[0.95fr_1.15fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Glowing Trust Rings */}
-          <div className="relative z-20 flex flex-col items-start justify-center space-y-5 pt-2 pb-4 lg:pt-3 lg:pb-10">
+          <div className="relative z-20 flex flex-col items-start justify-start space-y-5 pt-3 pb-6 lg:pt-4 lg:pb-10">
             <span className="inline-flex self-start items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
@@ -253,7 +253,7 @@ export function HomePage({
           </div>
 
           {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative flex min-h-[390px] w-full items-stretch justify-end sm:min-h-[450px]">
+          <div className="relative flex min-h-[370px] w-full items-stretch justify-end sm:min-h-[420px]">
             {/* Ambient Electric Blue & Violet Aura Behind Portrait */}
             <div
               aria-hidden="true"
@@ -278,7 +278,7 @@ export function HomePage({
 
             {/* Portrait Image blended seamlessly with radial edge mask (man sits at ~61% horizontal, leaving clean space on left & right for floating cards) */}
             <div
-              className="relative h-[390px] w-full overflow-hidden sm:h-[450px]"
+              className="relative h-[370px] w-full overflow-hidden sm:h-[420px]"
               style={{
                 WebkitMaskImage:
                   'radial-gradient(ellipse 88% 95% at 58% 48%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)',
