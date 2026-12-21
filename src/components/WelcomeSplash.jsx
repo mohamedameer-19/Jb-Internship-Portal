@@ -36,7 +36,7 @@ export default function WelcomeSplash({ onEnter }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Welcome to thiranX"
+      aria-label="Welcome to Thiran X"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg-main)] px-6 text-[var(--text-main)] transition-opacity duration-400 ${
         phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
@@ -46,13 +46,13 @@ export default function WelcomeSplash({ onEnter }) {
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        {/* Frame 2: thiranX Logo Top Centre */}
+        {/* Frame 2: Thiran X Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
           <div className="btn-accent flex h-11 w-11 items-center justify-center rounded-xl text-white">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <span className="font-display text-2xl font-bold tracking-[0.06em] text-white sm:text-3xl">
-            thiran<span className="text-gradient-brand">X</span>
+          <span className="font-display text-2xl font-bold tracking-[0.04em] text-white sm:text-3xl">
+            Thiran <span className="text-gradient-brand">X</span>
           </span>
         </div>
 
@@ -111,7 +111,7 @@ export default function WelcomeSplash({ onEnter }) {
                 : 'hover:scale-[1.01]'
             }`}
           >
-            <span>EXPLORE thiranX</span>
+            <span>EXPLORE THIRAN X</span>
             <ArrowRight
               className={`h-4 w-4 transition-transform duration-500 ${
                 isHighlighted ? 'translate-x-1' : 'group-hover:translate-x-1'

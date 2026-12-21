@@ -257,7 +257,7 @@ export function HomePage({
             <div className="relative h-[360px] w-[90%] overflow-hidden rounded-t-3xl sm:h-[430px]">
               <img
                 src="/images/hero-midnight.jpg"
-                alt="thiranX candidate looking toward verified opportunities"
+                alt="Thiran X candidate looking toward verified opportunities"
                 className="h-full w-full object-cover object-top"
               />
               <div
@@ -1449,13 +1449,13 @@ export function AboutUsPage({ onNavigate }) {
     <div className="space-y-8 pb-10">
       <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 sm:p-10">
         <span className="status-accent rounded-full px-3 py-1 text-xs font-bold uppercase">
-          About thiranX
+          About Thiran X
         </span>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
           Your Success <span className="text-[var(--accent-text)]">Starts Here.</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          thiranX was built to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—connecting students, freshers, recruiters, and administrators inside one verified marketplace.
+          Thiran X was built to eliminate fake job listings, expired openings, vague unpaid internships, and black-box application statuses—connecting students, freshers, recruiters, and administrators inside one verified marketplace.
         </p>
       </section>
 
@@ -1522,7 +1522,7 @@ export function CareerToolsPage({ onNavigate, session }) {
           Seven Smart <span className="text-[var(--accent-text)]">Career Tools</span>
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Every core transparency and career-readiness workflow integrated into thiranX.
+          Every core transparency and career-readiness workflow integrated into Thiran X.
         </p>
       </div>
 
@@ -1581,7 +1581,7 @@ export function ContactUsPage({ onSubmitContact }) {
     <div className="mx-auto max-w-3xl space-y-6 pb-10">
       <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8">
         <h1 className="font-display text-3xl font-extrabold text-[var(--text-main)]">
-          Contact <span className="text-[var(--accent-text)]">thiranX</span>
+          Contact <span className="text-[var(--accent-text)]">Thiran X</span>
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Questions about company verification, student accounts, or recruiter onboarding? Reach our support desk.
@@ -1656,12 +1656,12 @@ export function LegalPage({ type }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
       <h1 className="font-display text-2xl font-extrabold text-[var(--text-main)]">
-        {isPrivacy ? 'thiranX Privacy Policy' : 'thiranX Terms and Conditions'}
+        {isPrivacy ? 'Thiran X Privacy Policy' : 'Thiran X Terms and Conditions'}
       </h1>
       <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
         {isPrivacy
-          ? 'thiranX collects only academic profile, skill, and application data explicitly shared by candidates for eligibility checks and employer matching. Passwords are stored using salted cryptographic hashes, and unverified third-party domains are screened before publication.'
-          : 'All recruiters publishing openings on thiranX must represent genuine corporate domains, disclose accurate stipend or unpaid internship conditions, and honor posted deadlines. Fraudulent or deposit-seeking postings are immediately suspended by Admin moderation.'}
+          ? 'Thiran X collects only academic profile, skill, and application data explicitly shared by candidates for eligibility checks and employer matching. Passwords are stored using salted cryptographic hashes, and unverified third-party domains are screened before publication.'
+          : 'All recruiters publishing openings on Thiran X must represent genuine corporate domains, disclose accurate stipend or unpaid internship conditions, and honor posted deadlines. Fraudulent or deposit-seeking postings are immediately suspended by Admin moderation.'}
       </p>
     </div>
   );

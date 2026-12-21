@@ -139,9 +139,9 @@ export default function AuthViews({
           <div className="space-y-2">
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
               {mode === 'login'
-                ? 'Welcome Back to thiranX'
+                ? 'Welcome Back to Thiran X'
                 : mode === 'signup'
-                  ? 'Create Your thiranX Account'
+                  ? 'Create Your Thiran X Account'
                   : 'Reset Account Password'}
             </h1>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -291,7 +291,7 @@ export default function AuthViews({
               </button>
 
               <p className="pt-2 text-center text-xs text-[var(--text-secondary)]">
-                New to thiranX?{' '}
+                New to Thiran X?{' '}
                 <button
                   type="button"
                   onClick={() => {

@@ -48,7 +48,7 @@ const DEFAULT_DEMO_ACCOUNTS = [
     user_id: 'usr-adm-001',
     role: 'admin',
     profile_id: 'adm-001',
-    name: 'thiranX Trust Admin',
+    name: 'Thiran X Trust Admin',
     email: 'admin@thiranx.in',
     salt: 'salt-adm-001',
     plainSeed: 'Admin@123',

@@ -48,7 +48,7 @@ export default function Navbar({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-[72px] items-center justify-between gap-4">
           <div className="flex items-center gap-8">
-            {/* thiranX Logo */}
+            {/* Thiran X Logo */}
             <button
               type="button"
               onClick={() => {
@@ -70,8 +70,8 @@ export default function Navbar({
                   fill="url(#thiranx-mark)"
                 />
               </svg>
-              <span className="font-display text-lg font-bold tracking-[0.06em] text-white sm:text-xl">
-                thiran<span className="text-gradient-brand">X</span>
+              <span className="font-display text-lg font-bold tracking-[0.04em] text-white sm:text-xl">
+                Thiran <span className="text-gradient-brand">X</span>
               </span>
             </button>
 
