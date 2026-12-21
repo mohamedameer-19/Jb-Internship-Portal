@@ -764,7 +764,7 @@ export default function App() {
 
       <main
         className={`mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-10 ${
-          page === 'home' ? 'pt-2' : 'pt-6'
+          page === 'home' ? 'pt-0' : 'pt-6'
         }`}
       >
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>

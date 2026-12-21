@@ -154,10 +154,10 @@ export function HomePage({
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 left-1/3 h-[340px] w-[540px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-violet-600/20 to-fuchsia-600/15 blur-3xl"
         />
-        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[1.06fr_1fr] lg:items-end lg:gap-0">
+        <div className="relative grid grid-cols-1 gap-2 lg:grid-cols-[1.06fr_1fr] lg:items-stretch lg:gap-0">
           {/* Left Typography + 4 Glowing Trust Rings */}
-          <div className="relative z-20 flex flex-col justify-center space-y-6 pt-2 pb-4 lg:pt-4 lg:pb-12">
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
+          <div className="relative z-20 flex flex-col items-start justify-center space-y-5 pt-2 pb-4 lg:pt-3 lg:pb-10">
+            <span className="inline-flex self-start items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-200">
               <Users className="h-3.5 w-3.5 text-sky-400" /> Opportunities for Everyone
             </span>
 
@@ -242,18 +242,18 @@ export function HomePage({
           </div>
 
           {/* Right Portrait Showcase + Floating Interactive Cards */}
-          <div className="relative flex min-h-[380px] w-full items-end justify-end sm:min-h-[455px]">
+          <div className="relative flex min-h-[380px] w-full items-stretch justify-end sm:min-h-[430px]">
             {/* Ambient Electric Blue & Violet Aura Behind Portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-4 right-6 h-[340px] w-[360px] rounded-full bg-gradient-to-tr from-blue-600/25 via-violet-600/30 to-fuchsia-500/20 blur-3xl"
+              className="pointer-events-none absolute top-0 right-6 h-[340px] w-[360px] rounded-full bg-gradient-to-tr from-blue-600/25 via-violet-600/30 to-fuchsia-500/20 blur-3xl"
             />
             {/* Paper airplane + dashed trail top-right */}
             <svg
               viewBox="0 0 110 85"
               fill="none"
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-2 z-20 hidden h-20 w-24 sm:block"
+              className="pointer-events-none absolute top-2 right-2 z-20 hidden h-20 w-24 sm:block"
             >
               <path
                 d="M12 64 C28 60, 42 52, 46 38 C50 24, 34 26, 36 38 C38 50, 62 38, 76 24"
@@ -265,20 +265,20 @@ export function HomePage({
               <path d="M72 16 L98 8 L86 30 L80 22 Z" fill="#EC4899" />
             </svg>
 
-            {/* Portrait Image blended seamlessly with radial edge mask (zero rectangular gaps) */}
+            {/* Portrait Image blended seamlessly with radial edge mask (cropped cleanly to remove top/side dark gap) */}
             <div
-              className="relative h-[380px] w-full overflow-hidden sm:h-[455px]"
+              className="relative h-[380px] w-full overflow-hidden sm:h-[430px]"
               style={{
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 84% 92% at 62% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
+                  'radial-gradient(ellipse 88% 95% at 64% 46%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%)',
                 maskImage:
-                  'radial-gradient(ellipse 84% 92% at 62% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
+                  'radial-gradient(ellipse 88% 95% at 64% 46%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%)',
               }}
             >
               <img
                 src="/images/hero-midnight.jpg"
                 alt="Thiran X candidate looking toward verified opportunities"
-                className="h-full w-full object-cover object-[74%_top]"
+                className="h-full w-full scale-[1.14] object-cover object-[74%_24%]"
               />
             </div>
 
