@@ -198,34 +198,41 @@
   }
 
   .neon-field {
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     background-image:
       linear-gradient(180deg, #0c0d23 0%, #090a1b 100%),
-      linear-gradient(135deg, rgba(0, 191, 255, 0.78) 0%, rgba(22, 119, 255, 0.72) 34%, rgba(129, 43, 255, 0.85) 70%, rgba(224, 43, 255, 0.72) 100%);
+      linear-gradient(135deg, rgba(0, 191, 255, 0.68) 0%, rgba(22, 119, 255, 0.65) 34%, rgba(129, 43, 255, 0.78) 70%, rgba(224, 43, 255, 0.65) 100%);
     background-origin: padding-box, border-box;
     background-clip: padding-box, border-box;
-    box-shadow: 0 0 14px -8px rgba(0, 191, 255, 0.42);
-    transition: box-shadow 180ms ease, background-image 180ms ease;
+    box-shadow: 0 0 14px -8px rgba(0, 191, 255, 0.38);
+    transition: box-shadow 200ms ease, border-color 200ms ease, background-image 200ms ease;
+  }
+
+  .neon-field:hover {
+    background-image:
+      linear-gradient(180deg, #0f112b 0%, #0b0c21 100%),
+      linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(22, 119, 255, 0.82) 34%, rgba(155, 77, 255, 0.9) 70%, rgba(224, 43, 255, 0.82) 100%);
+    box-shadow: 0 0 18px -6px rgba(0, 191, 255, 0.48), 0 0 12px -6px rgba(129, 43, 255, 0.42);
   }
 
   .neon-field:focus-within {
     background-image:
       linear-gradient(180deg, #11132f 0%, #0d0e24 100%),
       linear-gradient(135deg, #00d4ff 0%, #1677ff 34%, #812bff 68%, #e02bff 100%);
-    box-shadow: 0 0 22px -4px rgba(0, 191, 255, 0.72), 0 0 14px -4px rgba(224, 43, 255, 0.48);
+    box-shadow: 0 0 22px -4px rgba(0, 191, 255, 0.7), 0 0 14px -4px rgba(224, 43, 255, 0.48);
   }
 
   .neon-pill {
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     background-image:
       linear-gradient(180deg, #0f1027 0%, #0a0b1e 100%),
-      linear-gradient(135deg, #00bfff 0%, #1677ff 30%, #812bff 68%, #e02bff 100%);
+      linear-gradient(135deg, rgba(0, 191, 255, 0.72) 0%, rgba(22, 119, 255, 0.72) 30%, rgba(129, 43, 255, 0.86) 68%, rgba(224, 43, 255, 0.74) 100%);
     background-origin: padding-box, border-box;
     background-clip: padding-box, border-box;
     box-shadow:
-      0 0 18px -5px rgba(129, 43, 255, 0.62),
-      0 0 12px -6px rgba(0, 191, 255, 0.48);
-    transition: box-shadow 160ms ease, transform 150ms var(--ease-out-expo), background-image 160ms ease;
+      0 0 16px -6px rgba(129, 43, 255, 0.52),
+      0 0 10px -6px rgba(0, 191, 255, 0.4);
+    transition: box-shadow 200ms ease, transform 150ms var(--ease-out-expo), background-image 200ms ease;
   }
 
   .neon-pill:hover {
@@ -326,35 +333,72 @@
     border: 1.5px solid transparent;
     background-image:
       linear-gradient(155deg, #16142e 0%, #0e0f23 100%),
-      linear-gradient(135deg, rgba(0, 191, 255, 0.76) 0%, rgba(22, 119, 255, 0.72) 28%, rgba(129, 43, 255, 0.85) 66%, rgba(224, 43, 255, 0.74) 100%);
+      linear-gradient(135deg, rgba(0, 191, 255, 0.7) 0%, rgba(22, 119, 255, 0.68) 28%, rgba(129, 43, 255, 0.8) 66%, rgba(224, 43, 255, 0.68) 100%);
     background-origin: padding-box, border-box;
     background-clip: padding-box, border-box;
     box-shadow:
       0 12px 28px -14px rgba(4, 6, 18, 0.92),
-      0 0 22px -10px rgba(129, 43, 255, 0.44),
+      0 0 20px -10px rgba(129, 43, 255, 0.42),
       inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: box-shadow 200ms ease, background-image 200ms ease, transform 180ms var(--ease-out-expo);
   }
 
   .neon-card:hover {
     background-image:
       linear-gradient(155deg, #1b1838 0%, #12132c 100%),
-      linear-gradient(135deg, #00d4ff 0%, #1677ff 28%, #9b4dff 66%, #e02bff 100%);
+      linear-gradient(135deg, #38bdf8 0%, #1677ff 28%, #9b4dff 66%, #e02bff 100%);
+    box-shadow:
+      0 16px 34px -14px rgba(4, 6, 18, 0.94),
+      0 0 26px -6px rgba(0, 191, 255, 0.42),
+      0 0 22px -6px rgba(129, 43, 255, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 }
 
-/* Automatic neon gradient perimeter borders on full-bordered dark cards, panels & inputs across all pages */
+/* Subtle neon outlines & hover glow on navigation elements */
+header nav button,
+header a {
+  border: 1px solid transparent;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+header nav button:hover,
+header nav a:hover {
+  border-color: rgba(0, 191, 255, 0.42);
+  box-shadow: 0 0 16px -6px rgba(129, 43, 255, 0.52);
+}
+
+/* Automatic neon gradient perimeter borders on full-bordered dark cards, panels, buttons & inputs across all pages */
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where(
   [class*="bg-[var(--bg-card)]"],
   [class*="bg-[var(--bg-secondary)]"],
   [class*="bg-[var(--bg-input)]"]
-) {
+),
+[class~="border"][class*="border-violet-500/35"]:where([class*="bg-[var(--bg-card)]"]) {
   border-color: transparent;
   background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   background-image:
     linear-gradient(155deg, rgba(23, 21, 46, 0.98) 0%, rgba(14, 15, 36, 0.98) 100%),
-    linear-gradient(135deg, rgba(0, 191, 255, 0.62) 0%, rgba(22, 119, 255, 0.58) 32%, rgba(129, 43, 255, 0.72) 68%, rgba(224, 43, 255, 0.6) 100%);
+    linear-gradient(135deg, rgba(0, 191, 255, 0.62) 0%, rgba(22, 119, 255, 0.58) 32%, rgba(129, 43, 255, 0.74) 68%, rgba(224, 43, 255, 0.62) 100%);
   box-shadow: 0 0 16px -10px rgba(129, 43, 255, 0.42);
+  transition: box-shadow 200ms ease, background-image 200ms ease, transform 180ms var(--ease-out-expo);
+}
+
+:is(
+  [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where(
+    [class*="bg-[var(--bg-card)]"],
+    [class*="bg-[var(--bg-secondary)]"]
+  ),
+  [class~="border"][class*="border-violet-500/35"]:where([class*="bg-[var(--bg-card)]"])
+):is(a, button, [role="button"], .card-interactive):hover {
+  background-image:
+    linear-gradient(155deg, rgba(27, 25, 56, 0.98) 0%, rgba(17, 18, 44, 0.98) 100%),
+    linear-gradient(135deg, #38bdf8 0%, #1677ff 32%, #9b4dff 68%, #e02bff 100%);
+  box-shadow:
+    0 12px 28px -12px rgba(4, 6, 18, 0.92),
+    0 0 22px -6px rgba(0, 191, 255, 0.45),
+    0 0 18px -6px rgba(129, 43, 255, 0.52);
 }
 
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]) {
@@ -363,13 +407,20 @@
     linear-gradient(135deg, rgba(0, 191, 255, 0.66) 0%, rgba(129, 43, 255, 0.74) 56%, rgba(224, 43, 255, 0.58) 100%);
 }
 
+[class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):hover {
+  background-image:
+    linear-gradient(180deg, #10122c 0%, #0b0c21 100%),
+    linear-gradient(135deg, rgba(56, 189, 248, 0.82) 0%, rgba(155, 77, 255, 0.88) 56%, rgba(224, 43, 255, 0.78) 100%);
+  box-shadow: 0 0 16px -6px rgba(0, 191, 255, 0.45);
+}
+
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):focus,
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):focus-within {
   border-color: transparent;
   background-image:
     linear-gradient(180deg, #11132e 0%, #0c0d24 100%),
     linear-gradient(135deg, #00d4ff 0%, #812bff 55%, #e02bff 100%);
-  box-shadow: 0 0 20px -5px rgba(0, 191, 255, 0.65);
+  box-shadow: 0 0 20px -5px rgba(0, 191, 255, 0.65), 0 0 14px -5px rgba(129, 43, 255, 0.5);
 }
 
 /* Tactile button response per design engineering craft */
