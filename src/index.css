@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @layer base {
+
   :root,
   [data-theme='dark'] {
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -95,7 +96,11 @@
     transition: none !important;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
     line-height: 1.18;
@@ -118,128 +123,169 @@
   }
 }
 
-/* Neon dark glass containers & pill borders (opaque padding-box + gradient border-box) */
+/* Merged neon glass containers & glowing gradient borders */
 @layer components {
   .glass-panel {
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     background-image:
-      linear-gradient(155deg, #16142e 0%, #0d0e22 100%),
-      linear-gradient(135deg, #00bfff 0%, #1677ff 26%, #812bff 66%, #e02bff 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+      radial-gradient(ellipse 85% 75% at 6% 0%, rgba(0, 191, 255, 0.14), transparent 58%),
+      radial-gradient(ellipse 85% 75% at 94% 100%, rgba(224, 43, 255, 0.13), transparent 58%),
+      linear-gradient(155deg, #161433 0%, #0b0c20 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.76) 0%, rgba(22, 119, 255, 0.72) 28%, rgba(129, 43, 255, 0.86) 66%, rgba(224, 43, 255, 0.76) 100%);
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
-      0 16px 36px -16px rgba(4, 6, 18, 0.94),
-      0 0 28px -10px rgba(129, 43, 255, 0.52),
+      0 16px 36px -14px rgba(4, 6, 18, 0.94),
+      0 0 28px -10px rgba(129, 43, 255, 0.5),
       0 0 16px -8px rgba(0, 191, 255, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      inset 0 1px 0 rgba(125, 211, 252, 0.2),
+      inset 0 0 26px -12px rgba(129, 43, 255, 0.32);
+    transition: box-shadow 200ms ease, background-image 200ms ease, transform 180ms var(--ease-out-expo);
   }
 
   .glass-panel.card-interactive:where(:not(.hero-card-violet):not(.hero-card-emerald):not(.hero-card-cyan)):hover {
     background-image:
-      linear-gradient(155deg, #1b1838 0%, #11122b 100%),
+      radial-gradient(ellipse 85% 75% at 6% 0%, rgba(0, 191, 255, 0.22), transparent 58%),
+      radial-gradient(ellipse 85% 75% at 94% 100%, rgba(224, 43, 255, 0.2), transparent 58%),
+      linear-gradient(155deg, #1b183d 0%, #0f112a 100%),
       linear-gradient(135deg, #38bdf8 0%, #2d88ff 28%, #9b4dff 66%, #f45cff 100%);
+    box-shadow:
+      0 18px 40px -14px rgba(4, 6, 18, 0.94),
+      0 0 32px -8px rgba(129, 43, 255, 0.62),
+      0 0 20px -6px rgba(0, 191, 255, 0.45),
+      inset 0 1px 0 rgba(125, 211, 252, 0.28),
+      inset 0 0 30px -10px rgba(129, 43, 255, 0.42);
   }
 
   /* Hero floating card accent variants matching reference screenshot */
   .hero-card-violet {
-    border: 1.5px solid transparent;
+    border: 1.25px solid transparent;
     background-image:
-      linear-gradient(155deg, #171436 0%, #0d0d24 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(129, 43, 255, 0.24), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(224, 43, 255, 0.2), transparent 60%),
+      linear-gradient(155deg, #18143a 0%, #0d0d26 100%),
       linear-gradient(135deg, #38bdf8 0%, #812bff 48%, #e02bff 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
-      0 0 26px -6px rgba(129, 43, 255, 0.72),
+      0 0 28px -6px rgba(129, 43, 255, 0.72),
       0 0 16px -6px rgba(224, 43, 255, 0.48),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      inset 0 1px 0 rgba(196, 181, 253, 0.24),
+      inset 0 0 22px -8px rgba(129, 43, 255, 0.38);
   }
 
   .hero-card-emerald {
-    border: 1.5px solid transparent;
+    border: 1.25px solid transparent;
     background-image:
-      linear-gradient(155deg, #0f1b2e 0%, #0b1124 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(52, 211, 153, 0.2), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(0, 191, 255, 0.18), transparent 60%),
+      linear-gradient(155deg, #0f1d32 0%, #0a1225 100%),
       linear-gradient(135deg, #34d399 0%, #00bfff 50%, #1677ff 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
-      0 0 24px -6px rgba(0, 191, 255, 0.56),
-      0 0 14px -6px rgba(52, 211, 153, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      0 0 26px -6px rgba(0, 191, 255, 0.58),
+      0 0 16px -6px rgba(52, 211, 153, 0.5),
+      inset 0 1px 0 rgba(110, 231, 183, 0.24),
+      inset 0 0 22px -8px rgba(0, 191, 255, 0.32);
   }
 
   .hero-card-cyan {
-    border: 1.5px solid transparent;
+    border: 1.25px solid transparent;
     background-image:
-      linear-gradient(155deg, #121738 0%, #0c0e24 100%),
+      radial-gradient(ellipse 90% 80% at 15% 10%, rgba(0, 191, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 85% 80% at 90% 90%, rgba(129, 43, 255, 0.2), transparent 60%),
+      linear-gradient(155deg, #11183b 0%, #0b0e26 100%),
       linear-gradient(135deg, #00bfff 0%, #1677ff 48%, #812bff 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
       0 14px 32px -12px rgba(4, 6, 18, 0.92),
       0 0 26px -6px rgba(0, 191, 255, 0.62),
-      0 0 14px -6px rgba(22, 119, 255, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      0 0 16px -6px rgba(22, 119, 255, 0.52),
+      inset 0 1px 0 rgba(125, 211, 252, 0.26),
+      inset 0 0 22px -8px rgba(22, 119, 255, 0.36);
   }
 
   .glow-search-dock {
-    border: 2px solid transparent;
+    border: 1.5px solid transparent;
     background-image:
-      linear-gradient(180deg, #11122b 0%, #090a1c 100%),
+      radial-gradient(ellipse 55% 90% at 8% 15%, rgba(0, 191, 255, 0.16), transparent 55%),
+      radial-gradient(ellipse 55% 90% at 92% 85%, rgba(224, 43, 255, 0.16), transparent 55%),
+      linear-gradient(180deg, #121332 0%, #090a1d 100%),
       linear-gradient(135deg, #00d4ff 0%, #1677ff 28%, #812bff 65%, #e02bff 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
-      0 0 48px -6px rgba(129, 43, 255, 0.8),
-      0 0 28px -4px rgba(0, 191, 255, 0.58),
+      0 0 46px -6px rgba(129, 43, 255, 0.78),
+      0 0 26px -4px rgba(0, 191, 255, 0.55),
       0 22px 46px -18px rgba(4, 6, 18, 0.96),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      inset 0 1px 0 rgba(125, 211, 252, 0.24),
+      inset 0 0 28px -12px rgba(129, 43, 255, 0.38);
   }
 
   .neon-field {
     border: 1px solid transparent;
     background-image:
-      linear-gradient(180deg, #0c0d23 0%, #090a1b 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.08) 0%, rgba(129, 43, 255, 0.11) 100%),
+      linear-gradient(180deg, #0e1029 0%, #090a1c 100%),
       linear-gradient(135deg, rgba(0, 191, 255, 0.68) 0%, rgba(22, 119, 255, 0.65) 34%, rgba(129, 43, 255, 0.78) 70%, rgba(224, 43, 255, 0.65) 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
-    box-shadow: 0 0 14px -8px rgba(0, 191, 255, 0.38);
+    background-origin: padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, border-box;
+    box-shadow:
+      0 0 14px -8px rgba(0, 191, 255, 0.38),
+      inset 0 0 14px -8px rgba(129, 43, 255, 0.24);
     transition: box-shadow 200ms ease, border-color 200ms ease, background-image 200ms ease;
   }
 
   .neon-field:hover {
     background-image:
-      linear-gradient(180deg, #0f112b 0%, #0b0c21 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.14) 0%, rgba(129, 43, 255, 0.16) 100%),
+      linear-gradient(180deg, #111331 0%, #0b0c22 100%),
       linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(22, 119, 255, 0.82) 34%, rgba(155, 77, 255, 0.9) 70%, rgba(224, 43, 255, 0.82) 100%);
-    box-shadow: 0 0 18px -6px rgba(0, 191, 255, 0.48), 0 0 12px -6px rgba(129, 43, 255, 0.42);
+    box-shadow:
+      0 0 18px -6px rgba(0, 191, 255, 0.48),
+      0 0 12px -6px rgba(129, 43, 255, 0.42),
+      inset 0 0 16px -6px rgba(0, 191, 255, 0.28);
   }
 
   .neon-field:focus-within {
     background-image:
-      linear-gradient(180deg, #11132f 0%, #0d0e24 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.16) 0%, rgba(129, 43, 255, 0.2) 100%),
+      linear-gradient(180deg, #121536 0%, #0d0e26 100%),
       linear-gradient(135deg, #00d4ff 0%, #1677ff 34%, #812bff 68%, #e02bff 100%);
-    box-shadow: 0 0 22px -4px rgba(0, 191, 255, 0.7), 0 0 14px -4px rgba(224, 43, 255, 0.48);
+    box-shadow:
+      0 0 22px -4px rgba(0, 191, 255, 0.7),
+      0 0 14px -4px rgba(224, 43, 255, 0.48),
+      inset 0 0 18px -6px rgba(0, 191, 255, 0.34);
   }
 
   .neon-pill {
     border: 1px solid transparent;
     background-image:
-      linear-gradient(180deg, #0f1027 0%, #0a0b1e 100%),
-      linear-gradient(135deg, rgba(0, 191, 255, 0.72) 0%, rgba(22, 119, 255, 0.72) 30%, rgba(129, 43, 255, 0.86) 68%, rgba(224, 43, 255, 0.74) 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+      linear-gradient(135deg, rgba(0, 191, 255, 0.12) 0%, rgba(129, 43, 255, 0.16) 55%, rgba(224, 43, 255, 0.12) 100%),
+      linear-gradient(180deg, #10112b 0%, #0a0b1f 100%),
+      linear-gradient(135deg, rgba(0, 191, 255, 0.74) 0%, rgba(22, 119, 255, 0.72) 30%, rgba(129, 43, 255, 0.86) 68%, rgba(224, 43, 255, 0.76) 100%);
+    background-origin: padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, border-box;
     box-shadow:
       0 0 16px -6px rgba(129, 43, 255, 0.52),
-      0 0 10px -6px rgba(0, 191, 255, 0.4);
+      0 0 10px -6px rgba(0, 191, 255, 0.4),
+      inset 0 0 12px -6px rgba(129, 43, 255, 0.34);
     transition: box-shadow 200ms ease, transform 150ms var(--ease-out-expo), background-image 200ms ease;
   }
 
   .neon-pill:hover {
     background-image:
+      linear-gradient(135deg, rgba(0, 191, 255, 0.22) 0%, rgba(129, 43, 255, 0.26) 55%, rgba(224, 43, 255, 0.2) 100%),
       linear-gradient(180deg, #18163a 0%, #12122e 100%),
       linear-gradient(135deg, #38bdf8 0%, #2d88ff 30%, #9b4dff 68%, #f45cff 100%);
-    box-shadow: 0 0 24px -4px rgba(0, 191, 255, 0.72), 0 0 16px -4px rgba(224, 43, 255, 0.56);
+    box-shadow:
+      0 0 24px -4px rgba(0, 191, 255, 0.72),
+      0 0 16px -4px rgba(224, 43, 255, 0.56),
+      inset 0 0 16px -6px rgba(0, 191, 255, 0.4);
   }
 
   /* Open curved bottom horizon bar (no closed bottom edge line) */
@@ -330,28 +376,34 @@
 
   /* Neon surface glass card utility */
   .neon-card {
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     background-image:
-      linear-gradient(155deg, #16142e 0%, #0e0f23 100%),
+      radial-gradient(ellipse 85% 70% at 8% 0%, rgba(0, 191, 255, 0.13), transparent 58%),
+      radial-gradient(ellipse 85% 70% at 92% 100%, rgba(224, 43, 255, 0.12), transparent 58%),
+      linear-gradient(155deg, #161433 0%, #0d0e22 100%),
       linear-gradient(135deg, rgba(0, 191, 255, 0.7) 0%, rgba(22, 119, 255, 0.68) 28%, rgba(129, 43, 255, 0.8) 66%, rgba(224, 43, 255, 0.68) 100%);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     box-shadow:
       0 12px 28px -14px rgba(4, 6, 18, 0.92),
       0 0 20px -10px rgba(129, 43, 255, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      inset 0 1px 0 rgba(125, 211, 252, 0.18),
+      inset 0 0 24px -12px rgba(129, 43, 255, 0.3);
     transition: box-shadow 200ms ease, background-image 200ms ease, transform 180ms var(--ease-out-expo);
   }
 
   .neon-card:hover {
     background-image:
-      linear-gradient(155deg, #1b1838 0%, #12132c 100%),
+      radial-gradient(ellipse 85% 70% at 8% 0%, rgba(0, 191, 255, 0.2), transparent 58%),
+      radial-gradient(ellipse 85% 70% at 92% 100%, rgba(224, 43, 255, 0.18), transparent 58%),
+      linear-gradient(155deg, #1b183c 0%, #10122a 100%),
       linear-gradient(135deg, #38bdf8 0%, #1677ff 28%, #9b4dff 66%, #e02bff 100%);
     box-shadow:
       0 16px 34px -14px rgba(4, 6, 18, 0.94),
-      0 0 26px -6px rgba(0, 191, 255, 0.42),
-      0 0 22px -6px rgba(129, 43, 255, 0.56),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      0 0 26px -6px rgba(0, 191, 255, 0.44),
+      0 0 22px -6px rgba(129, 43, 255, 0.58),
+      inset 0 1px 0 rgba(125, 211, 252, 0.26),
+      inset 0 0 28px -10px rgba(129, 43, 255, 0.4);
   }
 }
 
@@ -368,59 +420,63 @@ header nav a:hover {
   box-shadow: 0 0 16px -6px rgba(129, 43, 255, 0.52);
 }
 
-/* Automatic neon gradient perimeter borders on full-bordered dark cards, panels, buttons & inputs across all pages */
-[class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where(
-  [class*="bg-[var(--bg-card)]"],
+/* Merged container theme fills & neon gradient perimeter borders across all pages */
+[class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where([class*="bg-[var(--bg-card)]"],
   [class*="bg-[var(--bg-secondary)]"],
-  [class*="bg-[var(--bg-input)]"]
-),
+  [class*="bg-[var(--bg-input)]"]),
 [class~="border"][class*="border-violet-500/35"]:where([class*="bg-[var(--bg-card)]"]) {
   border-color: transparent;
-  background-origin: padding-box, border-box;
-  background-clip: padding-box, border-box;
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
   background-image:
-    linear-gradient(155deg, rgba(23, 21, 46, 0.98) 0%, rgba(14, 15, 36, 0.98) 100%),
+    linear-gradient(145deg, rgba(0, 191, 255, 0.1) 0%, rgba(129, 43, 255, 0.12) 55%, rgba(224, 43, 255, 0.08) 100%),
+    linear-gradient(155deg, #161433 0%, #0d0e22 100%),
     linear-gradient(135deg, rgba(0, 191, 255, 0.62) 0%, rgba(22, 119, 255, 0.58) 32%, rgba(129, 43, 255, 0.74) 68%, rgba(224, 43, 255, 0.62) 100%);
-  box-shadow: 0 0 16px -10px rgba(129, 43, 255, 0.42);
+  box-shadow:
+    0 0 18px -10px rgba(129, 43, 255, 0.44),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14),
+    inset 0 0 18px -10px rgba(129, 43, 255, 0.28);
   transition: box-shadow 200ms ease, background-image 200ms ease, transform 180ms var(--ease-out-expo);
 }
 
-:is(
-  [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where(
-    [class*="bg-[var(--bg-card)]"],
-    [class*="bg-[var(--bg-secondary)]"]
-  ),
-  [class~="border"][class*="border-violet-500/35"]:where([class*="bg-[var(--bg-card)]"])
-):is(a, button, [role="button"], .card-interactive):hover {
+:is([class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):not([type="checkbox"]):not([type="radio"]):where([class*="bg-[var(--bg-card)]"],
+    [class*="bg-[var(--bg-secondary)]"]),
+  [class~="border"][class*="border-violet-500/35"]:where([class*="bg-[var(--bg-card)]"])):is(a, button, [role="button"], .card-interactive):hover {
   background-image:
-    linear-gradient(155deg, rgba(27, 25, 56, 0.98) 0%, rgba(17, 18, 44, 0.98) 100%),
+    linear-gradient(145deg, rgba(0, 191, 255, 0.16) 0%, rgba(129, 43, 255, 0.2) 55%, rgba(224, 43, 255, 0.14) 100%),
+    linear-gradient(155deg, #1b183b 0%, #10122a 100%),
     linear-gradient(135deg, #38bdf8 0%, #1677ff 32%, #9b4dff 68%, #e02bff 100%);
   box-shadow:
     0 12px 28px -12px rgba(4, 6, 18, 0.92),
     0 0 22px -6px rgba(0, 191, 255, 0.45),
-    0 0 18px -6px rgba(129, 43, 255, 0.52);
+    0 0 18px -6px rgba(129, 43, 255, 0.54),
+    inset 0 1px 0 rgba(125, 211, 252, 0.24),
+    inset 0 0 22px -10px rgba(129, 43, 255, 0.36);
 }
 
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]) {
   background-image:
+    linear-gradient(135deg, rgba(0, 191, 255, 0.08) 0%, rgba(129, 43, 255, 0.1) 100%),
     linear-gradient(180deg, #0d0e24 0%, #090a1b 100%),
     linear-gradient(135deg, rgba(0, 191, 255, 0.66) 0%, rgba(129, 43, 255, 0.74) 56%, rgba(224, 43, 255, 0.58) 100%);
 }
 
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):hover {
   background-image:
+    linear-gradient(135deg, rgba(0, 191, 255, 0.13) 0%, rgba(129, 43, 255, 0.15) 100%),
     linear-gradient(180deg, #10122c 0%, #0b0c21 100%),
     linear-gradient(135deg, rgba(56, 189, 248, 0.82) 0%, rgba(155, 77, 255, 0.88) 56%, rgba(224, 43, 255, 0.78) 100%);
-  box-shadow: 0 0 16px -6px rgba(0, 191, 255, 0.45);
+  box-shadow: 0 0 16px -6px rgba(0, 191, 255, 0.45), inset 0 0 14px -8px rgba(0, 191, 255, 0.25);
 }
 
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):focus,
 [class~="border"][class*="border-[var(--border-color)]"]:not(.border-dashed):where([class*="bg-[var(--bg-input)]"]):focus-within {
   border-color: transparent;
   background-image:
+    linear-gradient(135deg, rgba(0, 191, 255, 0.16) 0%, rgba(129, 43, 255, 0.18) 100%),
     linear-gradient(180deg, #11132e 0%, #0c0d24 100%),
     linear-gradient(135deg, #00d4ff 0%, #812bff 55%, #e02bff 100%);
-  box-shadow: 0 0 20px -5px rgba(0, 191, 255, 0.65), 0 0 14px -5px rgba(129, 43, 255, 0.5);
+  box-shadow: 0 0 20px -5px rgba(0, 191, 255, 0.65), 0 0 14px -5px rgba(129, 43, 255, 0.5), inset 0 0 16px -6px rgba(0, 191, 255, 0.32);
 }
 
 /* Tactile button response per design engineering craft */
@@ -469,6 +525,7 @@ header nav a:hover {
     opacity: 0;
     transform: scale(0.98) translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -484,6 +541,7 @@ header nav a:hover {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -541,6 +599,7 @@ header nav a:hover {
     opacity: 0;
     transform: scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -556,6 +615,7 @@ header nav a:hover {
     opacity: 0;
     transform: translateY(12px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -567,9 +627,12 @@ header nav a:hover {
 }
 
 @keyframes heroFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -5px, 0);
   }
@@ -593,9 +656,11 @@ header nav a:hover {
   .card-interactive {
     transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
+
   .card-interactive:where(:not(.neon-card):not(.glass-panel)):hover {
     border-color: rgba(0, 191, 255, 0.52);
   }
+
   .card-interactive:hover {
     transform: translateY(-2px);
     box-shadow: var(--card-hover-shadow);
@@ -603,6 +668,7 @@ header nav a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-float-a,
   .hero-float-b,
   .panel-enter,
@@ -620,10 +686,12 @@ header nav a:hover {
     opacity: 1;
     transform: none;
   }
+
   .btn-press:active:not(:disabled),
   .btn-accent:active:not(:disabled) {
     transform: none;
   }
+
   .card-interactive:hover {
     transform: none;
   }
