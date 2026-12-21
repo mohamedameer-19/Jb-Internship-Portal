@@ -301,7 +301,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardTop)}
-                className="glass-panel card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
+                className="glass-panel hero-float-a card-interactive absolute top-2 left-0 z-20 w-[215px] -rotate-3 rounded-2xl p-3 text-left transition-transform hover:rotate-0 sm:top-4 sm:w-[235px]"
               >
                 <span className="absolute -top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#812BFF] to-[#E02BFF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   <Star className="h-2.5 w-2.5" /> Top Pick
@@ -334,7 +334,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardMid)}
-                className="glass-panel card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
+                className="glass-panel hero-float-b card-interactive absolute top-32 left-2 z-20 hidden w-[215px] rounded-2xl p-3 text-left sm:block"
               >
                 <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
                   New
@@ -367,7 +367,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onOpenOpportunity(heroCardRight)}
-                className="glass-panel card-interactive absolute top-20 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
+                className="glass-panel hero-float-a card-interactive absolute top-20 right-0 z-20 hidden w-[185px] rotate-2 rounded-2xl p-3 text-left transition-transform hover:rotate-0 xl:block xl:w-[198px]"
               >
                 <span className="absolute -top-2.5 right-3 rounded-full bg-[#1677FF] px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   Trending
@@ -1199,7 +1199,7 @@ function OpportunityCard({ job, isSaved, onToggleSave, onOpen, onApply }) {
               e.stopPropagation();
               onOpen(job);
             }}
-            className="inline-flex h-9 flex-1 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent)]"
+            className="btn-secondary inline-flex h-9 flex-1 items-center justify-center rounded-xl text-xs font-semibold"
           >
             View Details
           </button>
@@ -2093,7 +2093,7 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
                   key={comp.company_id}
                   type="button"
                   onClick={() => onOpenCompany(comp.company_id)}
-                  className="card-interactive flex h-full flex-col justify-between rounded-3xl border border-violet-500/30 bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
+                  className="neon-card card-interactive flex h-full flex-col justify-between rounded-3xl p-6 text-left hover:border-[#00BFFF]/60"
                 >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-3">
@@ -2149,15 +2149,25 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((c) => {
-            const openRoles = jobs.filter(
-              (j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date)
+            const companyActiveJobs = jobs.filter(
+              (j) =>
+                j.company_id === c.company_id &&
+                !j.is_archived &&
+                !isJobExpired(j.expiry_date) &&
+                !j.is_internship
+            ).length;
+            const companyActiveInterns = jobs.filter(
+              (j) =>
+                j.company_id === c.company_id &&
+                !j.is_archived &&
+                !isJobExpired(j.expiry_date) &&
+                j.is_internship
             ).length;
             return (
-              <button
+              <div
                 key={c.company_id}
-                type="button"
                 onClick={() => onOpenCompany(c.company_id)}
-                className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-left hover:border-[var(--accent)]"
+                className="neon-card card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl p-6 text-left"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
@@ -2173,16 +2183,31 @@ export function CompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
                   <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {c.description}
                   </p>
+                  <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
+                    <span className="status-sky rounded-md px-2.5 py-0.5 font-mono-num">
+                      {companyActiveJobs} Job{companyActiveJobs === 1 ? '' : 's'}
+                    </span>
+                    <span className="status-accent rounded-md px-2.5 py-0.5 font-mono-num">
+                      {companyActiveInterns} Internship{companyActiveInterns === 1 ? '' : 's'}
+                    </span>
+                  </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-xs">
-                  <span className="font-mono-num text-[11px] font-medium text-[var(--text-secondary)]">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-color)] pt-3 text-xs">
+                  <span className="font-mono-num truncate text-[11px] font-medium text-[var(--text-secondary)]">
                     {c.domain}
                   </span>
-                  <span className="font-bold text-[var(--accent-text)]">
-                    {openRoles} open role{openRoles === 1 ? '' : 's'} →
-                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenCompany(c.company_id);
+                    }}
+                    className="btn-secondary shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold"
+                  >
+                    View Company →
+                  </button>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -2626,6 +2651,32 @@ export function AboutUsPage({ onNavigate }) {
         </div>
       </section>
 
+      {/* Mission & Vision Cards */}
+      <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="glass-panel rounded-3xl p-6 sm:p-7">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#00BFFF]">
+            Our Mission
+          </span>
+          <h2 className="mt-1.5 font-display text-xl font-bold text-white">
+            Eliminate opaque hiring for students &amp; freshers
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+            Empower early-career talent with verified employers, automated expiry detection, transparent stipend terms, and honest skill-match clarity on every opening.
+          </p>
+        </div>
+        <div className="glass-panel rounded-3xl p-6 sm:p-7">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#E02BFF]">
+            Our Vision
+          </span>
+          <h2 className="mt-1.5 font-display text-xl font-bold text-white">
+            A trusted career launchpad powered by skill truth
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+            Connect campuses, emerging engineering hubs, and high-growth companies on one accountable portal where skill readiness—not luck—drives interviews.
+          </p>
+        </div>
+      </section>
+
       {/* 3 Audience Pillar Cards */}
       <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {[
@@ -2638,7 +2689,7 @@ export function AboutUsPage({ onNavigate }) {
           {
             icon: Briefcase,
             title: 'For Recruiters & Companies',
-            body: 'Publish structured openings with clear compensation, review skill-matched candidate profiles, and manage 6-stage hiring pipelines in one ATS workspace.',
+            body: 'Publish structured openings with clear compensation, review skill-matched candidate profiles, and manage 5-stage hiring pipelines in one ATS workspace.',
             ring: 'border-violet-400/50 bg-violet-500/15 text-violet-300',
           },
           {
