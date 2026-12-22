@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Info, Lock } from 'lucide-react';
-import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AuthViews from './components/AuthViews';
 import StudentDashboard from './components/StudentDashboard';
@@ -777,25 +776,14 @@ export default function App() {
     );
   }
 
-  // Public Website Shell (Consistent Header + Container + Footer)
+  // Public Website Shell (Content + Footer, no top tab bar)
   return (
     <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
       <PastelAtmosphere />
       <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
-      <Navbar
-        currentPage={page}
-        onNavigate={navigate}
-        session={session}
-        onLogout={handleLogout}
-        onQuickSearch={handleQuickSearch}
-      />
 
-      <main
-        className={`mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-10 ${
-          page === 'home' ? 'pt-0' : 'pt-6'
-        }`}
-      >
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 sm:px-6 lg:px-10">
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
