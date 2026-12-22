@@ -27,7 +27,7 @@ export default function PortalShell({
   return (
     <div className="flex min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-indigo-200/70 bg-white/88 p-4 backdrop-blur-md lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-white/55 bg-white/20 p-4 backdrop-blur-xl lg:flex">
         <div className="space-y-5 overflow-y-auto">
           <div className="flex items-center justify-between px-2 pt-1">
             <button
@@ -80,7 +80,7 @@ export default function PortalShell({
                       ? 'mt-2 text-red-400 hover:bg-red-500/10'
                       : isActive
                         ? 'btn-accent font-bold text-white'
-                        : 'text-[var(--text-secondary)] hover:bg-indigo-50 hover:text-[var(--text-main)]'
+                        : 'text-[var(--text-secondary)] hover:bg-white/35 hover:text-[var(--text-main)]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -118,7 +118,7 @@ export default function PortalShell({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/55 bg-white/24 px-4 backdrop-blur-xl lg:hidden">
           <button
             type="button"
             onClick={() => setMobileDrawer(true)}
@@ -154,7 +154,7 @@ export default function PortalShell({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-72 flex-col justify-between border-r border-[var(--border-color)] bg-[var(--bg-secondary)] p-4"
+              className="flex h-full w-72 flex-col justify-between border-r border-white/60 bg-white/55 p-4 backdrop-blur-2xl"
             >
               <div className="space-y-4 overflow-y-auto">
                 <div className="flex items-center justify-between">

@@ -45,7 +45,7 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 pb-2 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <div className="flex items-center justify-between gap-4 rounded-full border border-white/95 bg-white/88 px-5 py-2.5 shadow-[0_14px_36px_-12px_rgba(79,70,229,0.2)] backdrop-blur-xl sm:px-7">
+        <div className="flex items-center justify-between gap-4 rounded-full border border-white/60 bg-white/18 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
           {/* THIRANX Logo */}
           <button
             type="button"
@@ -106,10 +106,10 @@ export default function Navbar({
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label="Quick search opportunities"
               title="Quick Search"
-              className={`btn-press flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+              className={`btn-press flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
                 searchOpen
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-200/80 bg-white/80 text-slate-600 hover:border-indigo-300 hover:text-indigo-700'
+                  ? 'border-indigo-300/80 bg-indigo-500/18 text-indigo-700'
+                  : 'border-white/55 bg-white/22 text-slate-700 hover:border-indigo-300/70 hover:bg-white/40 hover:text-indigo-700'
               }`}
             >
               {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
@@ -129,7 +129,7 @@ export default function Navbar({
                   type="button"
                   onClick={onLogout}
                   title="Logout"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-red-300 hover:text-red-500"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-slate-700 backdrop-blur-md transition-colors hover:border-red-300 hover:bg-white/40 hover:text-red-500"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
@@ -157,7 +157,7 @@ export default function Navbar({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle mobile menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-[#0F172A] backdrop-blur-md md:hidden"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -168,7 +168,7 @@ export default function Navbar({
         {searchOpen && (
           <form
             onSubmit={handleQuickSubmit}
-            className="mx-auto mt-2 flex max-w-2xl items-center gap-2 rounded-full border border-white/95 bg-white/95 p-1.5 pl-4 shadow-[0_16px_38px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl"
+            className="mx-auto mt-2 flex max-w-2xl items-center gap-2 rounded-full border border-white/60 bg-white/30 p-1.5 pl-4 shadow-[0_16px_38px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl"
           >
             <Search className="h-4 w-4 shrink-0 text-indigo-600" />
             <input
@@ -190,7 +190,7 @@ export default function Navbar({
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="mt-2 rounded-3xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
+          <div className="mt-2 rounded-3xl border border-white/65 bg-white/45 p-4 shadow-xl backdrop-blur-2xl md:hidden">
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#0F172A]">
               {NAV_LINKS.map((link) => (
                 <button
@@ -200,10 +200,10 @@ export default function Navbar({
                     onNavigate(link.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`rounded-xl px-3 py-2.5 text-left ${
+                  className={`rounded-xl px-3 py-2.5 text-left transition-colors ${
                     link.match.includes(currentPage)
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'bg-slate-100/80 text-[#0F172A]'
+                      ? 'bg-indigo-500/18 text-indigo-800'
+                      : 'bg-white/30 text-[#0F172A] hover:bg-white/50'
                   }`}
                 >
                   {link.label}
@@ -215,7 +215,7 @@ export default function Navbar({
                   onNavigate('career-tools');
                   setMobileMenuOpen(false);
                 }}
-                className="col-span-2 rounded-xl bg-violet-50 px-3 py-2.5 text-left text-violet-700"
+                className="col-span-2 rounded-xl bg-violet-500/15 px-3 py-2.5 text-left text-violet-800"
               >
                 Career Tools (7 Advanced Features)
               </button>
@@ -235,20 +235,20 @@ export default function Navbar({
                     onLogout();
                     setMobileMenuOpen(false);
                   }}
-                  className="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700"
+                  className="rounded-full border border-white/60 bg-white/35 px-4 py-2 text-xs font-semibold text-slate-800 backdrop-blur-md"
                 >
                   Logout
                 </button>
               </div>
             ) : (
-              <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3">
+              <div className="mt-3 flex gap-2 border-t border-white/50 pt-3">
                 <button
                   type="button"
                   onClick={() => {
                     onNavigate('login');
                     setMobileMenuOpen(false);
                   }}
-                  className="flex-1 rounded-full border border-slate-300 bg-white py-2 text-xs font-semibold text-[#0F172A]"
+                  className="flex-1 rounded-full border border-white/60 bg-white/35 py-2 text-xs font-semibold text-[#0F172A] backdrop-blur-md"
                 >
                   Log in
                 </button>

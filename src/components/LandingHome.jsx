@@ -80,7 +80,7 @@ export default function LandingHome({
 
         {/* 1. FLOATING ROUNDED NAVIGATION BAR */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
-          <div className="flex items-center justify-between rounded-full border border-white/95 bg-white/88 px-5 py-2.5 shadow-[0_14px_36px_-12px_rgba(79,70,229,0.2)] backdrop-blur-xl sm:px-7">
+          <div className="flex items-center justify-between rounded-full border border-white/60 bg-white/18 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
             <button
               type="button"
               onClick={() => onNavigate('home')}
@@ -150,7 +150,7 @@ export default function LandingHome({
                     type="button"
                     onClick={onLogout}
                     title="Logout"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-red-300 hover:text-red-500"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-slate-700 backdrop-blur-md transition-colors hover:border-red-300 hover:bg-white/40 hover:text-red-500"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                   </button>
@@ -178,7 +178,7 @@ export default function LandingHome({
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] md:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-[#0F172A] backdrop-blur-md md:hidden"
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -186,7 +186,7 @@ export default function LandingHome({
           </div>
 
           {mobileMenuOpen && (
-            <div className="mt-2 rounded-3xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
+            <div className="mt-2 rounded-3xl border border-white/65 bg-white/45 p-4 shadow-xl backdrop-blur-2xl md:hidden">
               <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#0F172A]">
                 {['jobs', 'internships', 'companies', 'about'].map((id) => (
                   <button
@@ -196,21 +196,21 @@ export default function LandingHome({
                       onNavigate(id);
                       setMobileMenuOpen(false);
                     }}
-                    className="rounded-xl bg-slate-100 px-3 py-2.5 text-left capitalize"
+                    className="rounded-xl bg-white/30 px-3 py-2.5 text-left capitalize hover:bg-white/50"
                   >
                     {id === 'about' ? 'About Us' : id}
                   </button>
                 ))}
               </div>
               {!session && (
-                <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3">
+                <div className="mt-3 flex gap-2 border-t border-white/50 pt-3">
                   <button
                     type="button"
                     onClick={() => {
                       onNavigate('login');
                       setMobileMenuOpen(false);
                     }}
-                    className="flex-1 rounded-full border border-slate-300 bg-white py-2 text-xs font-semibold text-[#0F172A]"
+                    className="flex-1 rounded-full border border-white/60 bg-white/35 py-2 text-xs font-semibold text-[#0F172A] backdrop-blur-md"
                   >
                     Log in
                   </button>
@@ -236,7 +236,7 @@ export default function LandingHome({
           <button
             type="button"
             onClick={() => onNavigate('jobs')}
-            className="hero-float-a pointer-events-auto absolute top-[12.2%] left-[50.5%] z-20 w-[212px] rotate-[6deg] cursor-pointer rounded-2xl border border-white/95 bg-white/86 p-3.5 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl transition-transform hover:scale-[1.03]"
+            className="hero-float-a pointer-events-auto absolute top-[12.2%] left-[50.5%] z-20 w-[212px] rotate-[6deg] cursor-pointer rounded-2xl border border-white/65 bg-white/28 p-3.5 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:bg-white/44"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white shadow-sm">
@@ -266,7 +266,7 @@ export default function LandingHome({
           <button
             type="button"
             onClick={() => onNavigate('career-tools')}
-            className="hero-float-b pointer-events-auto absolute top-[21.5%] right-[2.2%] z-20 flex w-[166px] -rotate-[12deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl transition-transform hover:scale-[1.04]"
+            className="hero-float-b pointer-events-auto absolute top-[21.5%] right-[2.2%] z-20 flex w-[166px] -rotate-[12deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/65 bg-white/28 px-3.5 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl transition-all hover:scale-[1.04] hover:bg-white/44"
           >
             <BarChart3 className="h-6 w-6 shrink-0 text-[#4F46E5]" />
             <div className="leading-tight">
@@ -279,7 +279,7 @@ export default function LandingHome({
           <button
             type="button"
             onClick={() => onNavigate('internships')}
-            className="hero-float-a pointer-events-auto absolute top-[49.5%] right-[3%] z-20 flex w-[176px] rotate-[4deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/95 bg-white/90 px-4 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.25)] backdrop-blur-xl transition-transform hover:scale-[1.04]"
+            className="hero-float-a pointer-events-auto absolute top-[49.5%] right-[3%] z-20 flex w-[176px] rotate-[4deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/65 bg-white/28 px-4 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.2)] backdrop-blur-xl transition-all hover:scale-[1.04] hover:bg-white/44"
           >
             <Star className="h-6 w-6 shrink-0 fill-[#FACC15] text-[#F59E0B] drop-shadow-xs" />
             <div className="leading-tight">
@@ -319,7 +319,7 @@ export default function LandingHome({
 
         {/* 2. LEFT HERO CONTENT */}
         <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[14.2%] lg:left-[4.7%] lg:w-[44.5%] lg:p-0">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white bg-white/90 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#334155] shadow-[0_10px_24px_-10px_rgba(79,70,229,0.22)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/65 bg-white/24 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#334155] shadow-[0_10px_24px_-10px_rgba(79,70,229,0.16)] backdrop-blur-md">
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
               <path
                 d="M10 1.5 L11.9 7.4 L17.8 9.2 L11.9 11 L10 17 L8.1 11 L2.2 9.2 L8.1 7.4 Z"
@@ -423,7 +423,7 @@ export default function LandingHome({
             <button
               type="button"
               onClick={() => setHowItWorksOpen(true)}
-              className="btn-press inline-flex items-center gap-2.5 rounded-full border border-slate-300/90 bg-white/85 px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-[0_8px_20px_-8px_rgba(15,23,42,0.12)] backdrop-blur transition-colors hover:bg-white"
+              className="btn-press inline-flex items-center gap-2.5 rounded-full border border-white/65 bg-white/24 px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-[0_8px_20px_-8px_rgba(15,23,42,0.1)] backdrop-blur-md transition-colors hover:bg-white/44"
             >
               <Play className="h-3.5 w-3.5 fill-[#4F46E5] text-[#4F46E5]" />
               How it works
@@ -468,7 +468,7 @@ export default function LandingHome({
         <div className="relative z-30 px-4 pb-5 sm:px-6 lg:absolute lg:right-[3.6%] lg:bottom-[12.8%] lg:left-[3.6%] lg:p-0">
           <form
             onSubmit={handleHeroSearch}
-            className="rounded-[26px] border border-white/95 bg-white/90 px-4 py-3.5 shadow-[0_22px_50px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:px-6"
+            className="rounded-[26px] border border-white/60 bg-white/22 px-4 py-3.5 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:px-6"
           >
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.28fr_1.05fr_1.35fr_auto] lg:items-center lg:gap-0">
               <label className="flex cursor-text items-center gap-3.5 lg:pr-5">
@@ -526,7 +526,7 @@ export default function LandingHome({
                           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-all ${
                             active
                               ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-[0_6px_16px_-4px_rgba(79,70,229,0.5)]'
-                              : 'border border-slate-200/90 bg-white text-[#1E293B] hover:border-indigo-300'
+                              : 'border border-white/60 bg-white/24 text-[#1E293B] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
                           }`}
                         >
                           <Icon className="h-3 w-3" />

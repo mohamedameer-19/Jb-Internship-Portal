@@ -11,14 +11,14 @@
     --font-serif-editorial: 'Lora', Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* THIRANX Luminous Pastel Lavender + White + Violet + Electric Blue Theme */
+    /* THIRANX Luminous Pastel Lavender + Transparent Frosted Glass Theme */
     --bg-main: #eef0fd;
-    --bg-secondary: #f5f6ff;
-    --bg-header: rgba(255, 255, 255, 0.88);
-    --bg-card: #ffffff;
-    --bg-card-hover: #fafbff;
-    --bg-input: #f7f8ff;
-    --border-color: rgba(124, 58, 237, 0.16);
+    --bg-secondary: rgba(255, 255, 255, 0.22);
+    --bg-header: rgba(255, 255, 255, 0.18);
+    --bg-card: rgba(255, 255, 255, 0.34);
+    --bg-card-hover: rgba(255, 255, 255, 0.5);
+    --bg-input: rgba(255, 255, 255, 0.28);
+    --border-color: rgba(255, 255, 255, 0.6);
 
     --accent: #4f46e5;
     --accent-cyan: #06b6d4;
@@ -136,50 +136,55 @@
 /* Pastel Frosted Glass Cards, Search Docks & Controls */
 @layer components {
   .glass-panel {
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 247, 255, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.38) 0%, rgba(246, 247, 255, 0.24) 100%);
     box-shadow:
-      0 18px 42px -18px rgba(79, 70, 229, 0.2),
-      0 4px 12px -4px rgba(15, 23, 42, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  .glow-search-dock {
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow:
-      0 22px 50px -16px rgba(79, 70, 229, 0.24),
-      0 6px 18px -8px rgba(15, 23, 42, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+      0 18px 42px -18px rgba(79, 70, 229, 0.18),
+      0 4px 12px -4px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
 
+  .glow-search-dock {
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow:
+      0 20px 46px -16px rgba(79, 70, 229, 0.2),
+      0 6px 18px -8px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
   .neon-field {
-    border: 1px solid rgba(199, 210, 254, 0.9);
-    background: #f8f9ff;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
 
   .neon-field:focus-within {
     border-color: #7c3aed;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.56);
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
   }
 
   .neon-pill {
-    border: 1px solid rgba(199, 210, 254, 0.9);
-    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     color: #1e293b;
-    box-shadow: 0 6px 18px -8px rgba(79, 70, 229, 0.2);
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 150ms var(--ease-out-expo);
+    box-shadow: 0 6px 18px -8px rgba(79, 70, 229, 0.16);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease, transform 150ms var(--ease-out-expo);
   }
 
   .neon-pill:hover {
     border-color: rgba(124, 58, 237, 0.45);
-    box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.28);
+    background: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.24);
   }
 
   .btn-accent,
@@ -204,32 +209,37 @@
   }
 
   .btn-secondary {
-    border: 1px solid rgba(199, 210, 254, 0.95);
-    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     color: #0f172a;
-    box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.1);
     transition: transform 150ms var(--ease-out-expo), border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }
 
   .btn-secondary:hover:not(:disabled) {
     border-color: rgba(124, 58, 237, 0.45);
-    background: #f5f6ff;
+    background: rgba(255, 255, 255, 0.48);
     color: #4f46e5;
   }
 
   .neon-card {
-    border: 1px solid rgba(224, 231, 255, 0.95);
-    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow:
-      0 14px 32px -18px rgba(79, 70, 229, 0.18),
+      0 14px 32px -18px rgba(79, 70, 229, 0.16),
       0 2px 6px -2px rgba(15, 23, 42, 0.04);
-    transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, box-shadow 180ms ease;
+    transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
 
   .neon-card:hover {
     border-color: rgba(124, 58, 237, 0.34);
+    background: rgba(255, 255, 255, 0.5);
     box-shadow:
-      0 20px 38px -16px rgba(79, 70, 229, 0.24),
+      0 20px 38px -16px rgba(79, 70, 229, 0.22),
       0 4px 12px -4px rgba(15, 23, 42, 0.06);
   }
 }

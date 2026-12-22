@@ -178,7 +178,7 @@ export function PastelExploreJobsPage({
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
               <Sparkles className="h-3 w-3 text-[#6D28D9]" /> JOBS
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
@@ -196,10 +196,10 @@ export function PastelExploreJobsPage({
           {/* INTEGRATED FROSTED SEARCH & FILTER DOCK */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-7 max-w-4xl rounded-[26px] border border-white bg-white/92 p-4 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:p-5"
+            className="mt-7 max-w-4xl rounded-[26px] border border-white/65 bg-white/26 p-4 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-5"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.9fr_1.4fr_auto] lg:items-center">
-              <label className="flex items-center gap-2.5 rounded-2xl border border-indigo-100 bg-[#F8F9FF] px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/28 px-3.5 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
                 <Search className="h-4 w-4 shrink-0 text-[#475569]" />
                 <input
                   type="text"
@@ -210,7 +210,7 @@ export function PastelExploreJobsPage({
                 />
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-2xl border border-indigo-100 bg-[#F8F9FF] px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/28 px-3.5 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
                 <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
                 <input
                   type="text"
@@ -232,7 +232,7 @@ export function PastelExploreJobsPage({
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
                         active
                           ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
-                          : 'border border-slate-200 bg-white text-[#334155] hover:border-indigo-300'
+                          : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
                       }`}
                     >
                       <Icon className="h-3 w-3" /> {label}
@@ -259,7 +259,7 @@ export function PastelExploreJobsPage({
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">All Categories</option>
                     {categories.map((c) => (
@@ -280,7 +280,7 @@ export function PastelExploreJobsPage({
                   <select
                     value={experienceFilter}
                     onChange={(e) => setExperienceFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">All Levels</option>
                     <option value="fresher">Fresher / Entry (0–2 yrs)</option>
@@ -298,7 +298,7 @@ export function PastelExploreJobsPage({
                   <select
                     value={eligibilityFilter}
                     onChange={(e) => setEligibilityFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">All Eligibility</option>
                     <option value="verified">Verified Companies Only</option>
@@ -333,7 +333,7 @@ export function PastelExploreJobsPage({
         </div>
 
         {displayedActive.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-indigo-200 bg-white/80 p-10 text-center">
+          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/30 p-10 text-center backdrop-blur-xl">
             <p className="font-display text-base font-bold text-[#0F172A]">
               No matching active jobs found
             </p>
@@ -363,7 +363,7 @@ export function PastelExploreJobsPage({
                 <article
                   key={job.job_id}
                   onClick={() => onOpenOpportunity(job)}
-                  className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-indigo-100 bg-white p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.18)]"
+                  className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/52"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -418,7 +418,7 @@ export function PastelExploreJobsPage({
                         className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
                           isSaved
                             ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                            : 'border-slate-200 bg-white text-slate-500 hover:border-indigo-300'
+                            : 'border-white/60 bg-white/26 text-slate-600 backdrop-blur-md hover:border-indigo-300 hover:bg-white/46'
                         }`}
                       >
                         <Bookmark className="h-3.5 w-3.5" />
@@ -448,7 +448,7 @@ export function PastelExploreJobsPage({
 
       {/* Expired Job Detection Archive (Preserved Feature #2) */}
       {expiredJobs.length > 0 && eligibilityFilter !== 'active' && (
-        <section className="space-y-3 rounded-3xl border border-rose-200/80 bg-white/80 p-5 sm:p-6">
+        <section className="space-y-3 rounded-3xl border border-rose-200/70 bg-white/30 p-5 backdrop-blur-xl sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="inline-flex items-center gap-2 font-display text-sm font-bold text-rose-700">
               <CalendarClock className="h-4 w-4" /> Expired Listings Detected ({expiredJobs.length})
@@ -569,7 +569,7 @@ export function PastelExploreInternshipsPage({
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
               <Sparkles className="h-3 w-3 text-[#6D28D9]" /> INTERNSHIPS
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
@@ -589,10 +589,10 @@ export function PastelExploreInternshipsPage({
               e.preventDefault();
               listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="mt-7 max-w-4xl rounded-[26px] border border-white bg-white/92 p-4 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:p-5"
+            className="mt-7 max-w-4xl rounded-[26px] border border-white/65 bg-white/26 p-4 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-5"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.25fr_0.9fr_1.4fr_auto] lg:items-center">
-              <label className="flex items-center gap-2.5 rounded-2xl border border-indigo-100 bg-[#F8F9FF] px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/28 px-3.5 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
                 <Search className="h-4 w-4 shrink-0 text-[#475569]" />
                 <input
                   type="text"
@@ -603,7 +603,7 @@ export function PastelExploreInternshipsPage({
                 />
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-2xl border border-indigo-100 bg-[#F8F9FF] px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/28 px-3.5 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
                 <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
                 <input
                   type="text"
@@ -625,7 +625,7 @@ export function PastelExploreInternshipsPage({
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
                         active
                           ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
-                          : 'border border-slate-200 bg-white text-[#334155] hover:border-indigo-300'
+                          : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
                       }`}
                     >
                       <Icon className="h-3 w-3" /> {label}
@@ -649,7 +649,7 @@ export function PastelExploreInternshipsPage({
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">All Categories</option>
                     {categories.map((c) => (
@@ -668,7 +668,7 @@ export function PastelExploreInternshipsPage({
                   <select
                     value={durationFilter}
                     onChange={(e) => setDurationFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">Any Duration</option>
                     <option value="8 weeks">8 weeks</option>
@@ -686,7 +686,7 @@ export function PastelExploreInternshipsPage({
                   <select
                     value={stipendFilter}
                     onChange={(e) => setStipendFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-indigo-100 bg-[#F8F9FF] px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/60 bg-white/28 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] backdrop-blur-md focus:border-[#7C3AED] focus:bg-white/55 focus:outline-none"
                   >
                     <option value="all">Any Stipend</option>
                     <option value="paid">Paid Stipend</option>
@@ -720,7 +720,7 @@ export function PastelExploreInternshipsPage({
         </div>
 
         {displayed.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-indigo-200 bg-white/80 p-10 text-center">
+          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/30 p-10 text-center backdrop-blur-xl">
             <p className="font-display text-base font-bold text-[#0F172A]">
               No matching internships found
             </p>
@@ -750,7 +750,7 @@ export function PastelExploreInternshipsPage({
               <article
                 key={intern.job_id}
                 onClick={() => onOpenOpportunity(intern)}
-                className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-indigo-100 bg-white p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.18)]"
+                className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/52"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -812,7 +812,7 @@ export function PastelExploreInternshipsPage({
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
                         isSaved
                           ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                          : 'border-slate-200 bg-white text-slate-500 hover:border-indigo-300'
+                          : 'border-white/60 bg-white/26 text-slate-600 backdrop-blur-md hover:border-indigo-300 hover:bg-white/46'
                       }`}
                     >
                       <Bookmark className="h-3.5 w-3.5" />
@@ -841,7 +841,7 @@ export function PastelExploreInternshipsPage({
       </section>
 
       {expiredInternships.length > 0 && (
-        <section className="space-y-3 rounded-3xl border border-rose-200/80 bg-white/80 p-5 sm:p-6">
+        <section className="space-y-3 rounded-3xl border border-rose-200/70 bg-white/30 p-5 backdrop-blur-xl sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="inline-flex items-center gap-2 font-display text-sm font-bold text-rose-700">
               <CalendarClock className="h-4 w-4" /> Expired Internships Detected ({expiredInternships.length})
@@ -920,7 +920,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
               <Sparkles className="h-3 w-3 text-[#6D28D9]" /> COMPANIES
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
@@ -935,9 +935,9 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
             </p>
           </div>
 
-          <div className="mt-6 max-w-2xl space-y-3 rounded-[26px] border border-white bg-white/90 p-3.5 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:p-4">
+          <div className="mt-6 max-w-2xl space-y-3 rounded-[26px] border border-white/65 bg-white/26 p-3.5 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-4">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <label className="flex flex-1 items-center gap-2.5 rounded-full bg-[#F8F9FF] px-4 py-2.5 ring-1 ring-inset ring-indigo-100 focus-within:bg-white focus-within:ring-[#7C3AED]">
+              <label className="flex flex-1 items-center gap-2.5 rounded-full border border-white/60 bg-white/28 px-4 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
                 <Search className="h-4 w-4 text-[#475569]" />
                 <input
                   type="text"
@@ -998,7 +998,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                     trust === pill.id
                       ? 'bg-[#4F46E5] text-white shadow-xs'
-                      : 'border border-indigo-100 bg-white text-[#475569] hover:border-indigo-300'
+                      : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
                   }`}
                 >
                   {pill.label}
@@ -1016,7 +1016,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
         </div>
 
         {displayed.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-indigo-200 bg-white/80 p-10 text-center">
+          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/30 p-10 text-center backdrop-blur-xl">
             <p className="font-display text-base font-bold text-[#0F172A]">
               No matching companies found
             </p>
@@ -1050,7 +1050,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
                 key={c.company_id}
                 type="button"
                 onClick={() => onOpenCompany(c.company_id)}
-                className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-indigo-100 bg-white p-5 text-left shadow-[0_12px_28px_-16px_rgba(79,70,229,0.18)]"
+                className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-white/65 bg-white/36 p-5 text-left shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/52"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
@@ -1088,7 +1088,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
       </section>
 
       {/* THIRANX INTRODUCTION VIDEO STORYBOARD (15–20 SECONDS) */}
-      <section className="rounded-[28px] border border-white/95 bg-white/85 p-5 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.2)] backdrop-blur sm:p-6">
+      <section className="rounded-[28px] border border-white/65 bg-white/28 p-5 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-6">
         <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.14em] text-[#312E81]">
           THIRANX INTRODUCTION VIDEO (15–20 SECONDS)
         </p>
@@ -1098,7 +1098,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
               key={ch.id}
               type="button"
               onClick={() => setModalChapter(ch.startSec)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-indigo-100 bg-[#FAFBFD] text-left transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/32 text-left backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white/50 hover:shadow-md"
             >
               <div className="relative h-28 w-full overflow-hidden">
                 <img
@@ -1170,7 +1170,7 @@ export function PastelAboutUsPage({ onNavigate }) {
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-12">
           <div className="max-w-xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
               <Sparkles className="h-3 w-3 text-[#6D28D9]" /> ABOUT US
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
@@ -1204,7 +1204,7 @@ export function PastelAboutUsPage({ onNavigate }) {
       </section>
 
       {/* WHY THIRANX + HOW IT WORKS SPLIT PANEL */}
-      <section className="grid grid-cols-1 gap-6 rounded-[28px] border border-white/95 bg-white/90 p-6 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.2)] backdrop-blur sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:divide-x lg:divide-indigo-100">
+      <section className="grid grid-cols-1 gap-6 rounded-[28px] border border-white/65 bg-white/30 p-6 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:divide-x lg:divide-indigo-200/60">
         <div className="space-y-4">
           <h2 className="inline-flex items-center gap-2 font-display text-lg font-extrabold text-[#0F172A]">
             <Sparkles className="h-4 w-4 text-[#4F46E5]" /> Why THIRANX?
@@ -1253,7 +1253,7 @@ export function PastelAboutUsPage({ onNavigate }) {
 
       {/* PRESERVED MISSION, VISION, GUARANTEE & AUDIENCE PILLARS */}
       <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div className="rounded-3xl border border-indigo-100 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-white/65 bg-white/34 p-6 shadow-sm backdrop-blur-xl">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
             Our Mission
           </span>
@@ -1264,7 +1264,7 @@ export function PastelAboutUsPage({ onNavigate }) {
             Empower early-career talent with verified employers, automated expiry detection, transparent stipend terms, and honest skill-match clarity on every opening.
           </p>
         </div>
-        <div className="rounded-3xl border border-indigo-100 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-white/65 bg-white/34 p-6 shadow-sm backdrop-blur-xl">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#9333EA]">
             Our Vision
           </span>
@@ -1297,7 +1297,7 @@ export function PastelAboutUsPage({ onNavigate }) {
         ].map(({ icon: Icon, title, body }) => (
           <div
             key={title}
-            className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-white/65 bg-white/34 p-6 shadow-sm backdrop-blur-xl"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
               <Icon className="h-5 w-5" />
@@ -1308,7 +1308,7 @@ export function PastelAboutUsPage({ onNavigate }) {
         ))}
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-indigo-100 bg-white p-6 shadow-sm">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/65 bg-white/32 p-6 shadow-sm backdrop-blur-xl">
         <div className="flex flex-wrap gap-4 text-xs font-medium text-[#334155]">
           {[
             'Zero registration-fee scams',
