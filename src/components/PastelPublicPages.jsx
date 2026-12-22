@@ -593,23 +593,57 @@ export function PastelExploreInternshipsPage({
     <div className="space-y-8 pb-12">
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F4F2FF] via-[#EEF1FF] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
-        {/* Full uncropped enhanced PNG of uploaded Internships scene (girl + X backpack + ringed planet + portal) */}
+        {/* Crisp native text-free 3D illustration matching Jobs tab clarity */}
         <img
-          src="/images/hero-internships-scene-hd.png"
-          alt="Student with ponytail and X backpack facing internship mentorship portal"
+          src="/images/hd-internships-girl-scene.jpg"
+          alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute top-0 right-0 bottom-0 hidden h-full w-auto max-w-full select-none object-contain object-right lg:block"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
-            filter: 'contrast(1.06) saturate(1.08)',
-          }}
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_44%] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-[#F4F2FF] via-[#EEF1FF]/55 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[38%] bg-gradient-to-r from-[#F4F2FF]/70 via-[#EEF1FF]/30 to-transparent lg:block"
         />
+
+        {/* Crisp Live Vector Glass Cards (Desktop — positioned cleanly away from girl & portal) */}
+        <div className="pointer-events-none hidden lg:block">
+          <div className="hero-float-a absolute top-[7%] right-[29%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/84 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4F46E5] text-white">
+              <GraduationCap className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Learn</p>
+              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
+            </div>
+          </div>
+
+          <div className="hero-float-b absolute top-[16%] right-[2%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/84 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#4F46E5] text-white">
+              <Users className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Get Mentored</p>
+              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
+            </div>
+          </div>
+
+          <div className="hero-float-a absolute top-[48%] right-[2.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
+              <Target className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Build Experience</p>
+              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
+            </div>
+          </div>
+
+          <p className="font-script absolute right-[3%] bottom-[9%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+            Your Internship
+            <br />
+            Journey Starts Here
+          </p>
+        </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
