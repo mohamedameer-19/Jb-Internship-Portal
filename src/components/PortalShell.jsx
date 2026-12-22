@@ -198,7 +198,9 @@ export default function PortalShell({
         )}
 
         <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          {children}
+          <div key={activeItem} className="page-transition">
+            {children}
+          </div>
         </main>
       </div>
     </div>
