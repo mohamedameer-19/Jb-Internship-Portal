@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Globe, LogOut, Menu, X } from 'lucide-react';
+import PastelAtmosphere from './PastelAtmosphere';
 
 export default function PortalShell({
   portalTitle,
@@ -25,9 +26,10 @@ export default function PortalShell({
   };
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]">
+    <div className="relative flex min-h-screen text-[var(--text-main)]">
+      <PastelAtmosphere compact />
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-white/55 bg-white/20 p-4 backdrop-blur-xl lg:flex">
+      <aside className="sticky top-0 z-10 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-white/55 bg-white/24 p-4 backdrop-blur-xl lg:flex">
         <div className="space-y-5 overflow-y-auto">
           <div className="flex items-center justify-between px-2 pt-1">
             <button
@@ -116,7 +118,7 @@ export default function PortalShell({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Bar */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/55 bg-white/24 px-4 backdrop-blur-xl lg:hidden">
           <button

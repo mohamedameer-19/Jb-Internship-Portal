@@ -7,6 +7,7 @@ import StudentDashboard from './components/StudentDashboard';
 import RecruiterWorkspace from './components/RecruiterWorkspace';
 import AdminConsole from './components/AdminConsole';
 import WelcomeSplash from './components/WelcomeSplash';
+import PastelAtmosphere from './components/PastelAtmosphere';
 import {
   AboutUsPage,
   CareerToolsPage,
@@ -778,7 +779,9 @@ export default function App() {
 
   // Public Website Shell (Consistent Header + Container + Footer)
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
+    <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
+      <PastelAtmosphere />
+      <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
       <Navbar
         currentPage={page}
@@ -928,6 +931,7 @@ export default function App() {
       />
 
       {toastNode}
+      </div>
     </div>
   );
 }

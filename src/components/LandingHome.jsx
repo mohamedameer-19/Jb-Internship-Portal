@@ -62,8 +62,50 @@ export default function LandingHome({
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A] lg:flex lg:items-center lg:justify-center">
-      {/* Full-bleed viewport corner 3D glossy bubbles (visible across widescreen edges & mobile/tablet) */}
+      {/* Full-bleed viewport corner 3D glossy bubbles + orbital arcs & sparkles matching reference image */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+        {/* Iridescent ambient cloud blooms */}
+        <div
+          className="absolute top-[-12%] right-[-6%] h-[460px] w-[540px] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(99,102,241,0.22) 48%, transparent 76%)',
+          }}
+        />
+        <div
+          className="absolute bottom-[-16%] right-[10%] h-[460px] w-[600px] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(232,121,249,0.34) 0%, rgba(139,92,246,0.28) 46%, rgba(56,189,248,0.16) 72%, transparent 84%)',
+          }}
+        />
+        {/* Delicate orbital curves */}
+        <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-55">
+          <defs>
+            <linearGradient id="home-orb-arc-1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+              <stop offset="48%" stopColor="#a78bfa" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.18" />
+            </linearGradient>
+            <linearGradient id="home-orb-arc-2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#e879f9" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#ffffff" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.28" />
+            </linearGradient>
+          </defs>
+          <path d="M 880 -40 C 1020 260, 1280 280, 1480 180" stroke="url(#home-orb-arc-1)" strokeWidth="1.6" />
+          <path d="M 520 960 C 810 710, 1180 680, 1500 840" stroke="url(#home-orb-arc-2)" strokeWidth="1.8" />
+        </svg>
+        {/* Crisp 4-point star sparkles */}
+        <svg viewBox="0 0 24 24" className="absolute top-[11%] right-[24%] h-4 w-4 text-white/90 drop-shadow-xs">
+          <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 24 24" className="absolute bottom-[16%] right-[22%] h-4 w-4 text-white/90 drop-shadow-xs">
+          <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 24 24" className="absolute bottom-[28%] left-[18%] h-3 w-3 text-white/85 drop-shadow-xs">
+          <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="currentColor" />
+        </svg>
         {/* Top-left airy lavender bubble */}
         <span
           className="hero-float-b absolute -top-12 -left-10 h-36 w-36 rounded-full opacity-60 sm:h-44 sm:w-44"
@@ -133,52 +175,22 @@ export default function LandingHome({
         />
       </div>
 
-      {/* Desktop: exact 1440x1024 proportioned stage matching reference; Mobile/Tablet: vertical flow */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] lg:aspect-[1440/1024] lg:overflow-hidden">
+      {/* Desktop: true 100% full-screen stage (edge-to-edge width + 100vh height); Mobile/Tablet: vertical flow */}
+      <div className="relative z-10 w-full lg:h-screen lg:min-h-[680px] lg:overflow-hidden">
         {/* High-resolution 2K isolated 3D Portal Scene */}
         <img
           src="/images/linen-hero-portal.webp"
           alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRAN X portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none hidden h-full w-full select-none object-cover object-center lg:block"
+          className="pointer-events-none hidden h-full w-full select-none object-cover object-[68%_center] lg:block"
         />
 
         {/* Soft left atmospheric wash to guarantee crisp typography contrast without hiding bottom-left orb */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-24 left-0 hidden w-[44%] bg-gradient-to-r from-[#F3EFFE]/68 via-[#EEF0FE]/40 to-transparent lg:block"
+          className="pointer-events-none absolute top-0 bottom-20 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3EFFE]/72 via-[#EEF0FE]/42 to-transparent lg:block"
         />
-
-        {/* Crisp corner accent bubble highlights matching reference edges inside the 1440px stage */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden lg:block">
-          <span
-            className="hero-float-a absolute -bottom-14 -left-12 h-44 w-44 rounded-full opacity-75"
-            style={{
-              background:
-                'radial-gradient(circle at 32% 28%, rgba(240,249,255,0.92) 0%, rgba(147,197,253,0.7) 34%, rgba(129,140,248,0.58) 72%, rgba(168,85,247,0.28) 100%)',
-              boxShadow:
-                'inset 3px 5px 16px rgba(255,255,255,0.9), inset -8px -10px 22px rgba(79,70,229,0.22)',
-            }}
-          />
-          <span
-            className="hero-float-b absolute -top-10 -right-8 h-36 w-36 rounded-full opacity-70"
-            style={{
-              background:
-                'radial-gradient(circle at 30% 28%, rgba(224,242,254,0.92) 0%, rgba(96,165,250,0.74) 38%, rgba(79,70,229,0.55) 78%, rgba(124,58,237,0.28) 100%)',
-              boxShadow:
-                'inset 3px 5px 16px rgba(255,255,255,0.85), inset -8px -10px 20px rgba(49,46,129,0.22)',
-            }}
-          />
-          <span
-            className="hero-float-a absolute top-[18%] left-[1.6%] h-5 w-5 rounded-full opacity-60"
-            style={{
-              background:
-                'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.96) 0%, rgba(196,181,253,0.65) 55%, rgba(129,140,248,0.3) 100%)',
-              boxShadow: 'inset 1px 1px 4px rgba(255,255,255,0.95)',
-            }}
-          />
-        </div>
 
         {/* 1. FLOATING ROUNDED NAVIGATION BAR */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
@@ -269,7 +281,7 @@ export default function LandingHome({
                   <button
                     type="button"
                     onClick={() => onNavigate('signup')}
-                    className="btn-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-5 py-2 text-xs font-semibold text-white shadow-[0_10px_24px_-6px_rgba(79,70,229,0.52)] transition-all hover:brightness-105 sm:text-sm"
+                    className="btn-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8B2CF5] via-[#4F46E5] to-[#06B6D4] px-5 py-2 text-xs font-semibold text-white shadow-[0_10px_26px_-6px_rgba(79,70,229,0.56),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:brightness-105 sm:text-sm"
                   >
                     Create profile <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -349,8 +361,8 @@ export default function LandingHome({
                 <p className="text-[11px] font-medium text-[#64748B]">Loading...</p>
               </div>
             </div>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-indigo-100">
-              <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-[#9333EA] via-[#6366F1] to-[#0EA5E9]" />
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-indigo-100/95">
+              <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-[#C026D3] via-[#7C3AED] to-[#2563EB] shadow-[0_0_10px_rgba(124,58,237,0.45)]" />
             </div>
           </button>
 
@@ -404,7 +416,7 @@ export default function LandingHome({
           </div>
 
           {/* Handwritten caption bottom-right: Your Next Chapter Starts Here */}
-          <div className="absolute right-[3.8%] bottom-[4.2%] z-20 -rotate-12 text-center">
+          <div className="absolute right-[3.4%] bottom-[2%] z-20 -rotate-12 text-center">
             <svg viewBox="0 0 46 26" className="absolute top-6 -left-11 h-6 w-11 text-[#334155]" fill="none" aria-hidden="true">
               <path d="M42 6 Q20 8 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               <path d="M12 19 L4 20 L8 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -420,7 +432,7 @@ export default function LandingHome({
         </div>
 
         {/* 2. LEFT HERO CONTENT */}
-        <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[14.2%] lg:left-[4.7%] lg:w-[44.5%] lg:p-0">
+        <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[12%] lg:left-[4.5%] lg:w-[44%] lg:p-0">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#334155] shadow-[0_10px_24px_-10px_rgba(79,70,229,0.2)] backdrop-blur-md">
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
               <path
@@ -432,7 +444,7 @@ export default function LandingHome({
             <span>MORE THAN JOBS</span>
           </div>
 
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0F172A] sm:text-5xl xl:text-[3.55rem]">
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0F172A] sm:text-5xl xl:mt-4 xl:text-[3.55rem]">
             <span className="relative inline-block">
               Find work that
               <svg
@@ -480,13 +492,13 @@ export default function LandingHome({
             <span>forward.</span>
           </h1>
 
-          <p className="font-serif-editorial mt-4 max-w-[44ch] text-[15px] leading-[1.62] text-[#334155] sm:text-[17px]">
+          <p className="font-serif-editorial mt-3 max-w-[44ch] text-[15px] leading-[1.58] text-[#334155] sm:text-[16px] xl:mt-4 xl:text-[17px]">
             Discover jobs and internships from trusted companies,
             <br className="hidden xl:inline" /> check your eligibility, and track your applications —
             <br className="hidden xl:inline" /> all in one place.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center divide-x divide-slate-300/85 text-xs font-medium text-[#1E293B] sm:text-[13px]">
+          <div className="mt-4 flex flex-wrap items-center divide-x divide-slate-300/85 text-xs font-medium text-[#1E293B] sm:text-[13px] xl:mt-5">
             <div className="flex items-center gap-2.5 pr-4 sm:pr-5">
               <Zap className="h-4 w-4 shrink-0 fill-[#7C3AED] text-[#7C3AED]" />
               <span className="leading-tight">
@@ -513,11 +525,11 @@ export default function LandingHome({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3.5">
+          <div className="mt-4 flex flex-wrap items-center gap-3.5 xl:mt-5">
             <button
               type="button"
               onClick={() => onNavigate('jobs')}
-              className="btn-press inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#4F46E5] to-[#7C3AED] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(79,70,229,0.52)] transition-all hover:brightness-105"
+              className="btn-press inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#4F46E5] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.56),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:brightness-105"
             >
               Explore opportunities <ArrowRight className="h-4 w-4" />
             </button>
@@ -533,7 +545,7 @@ export default function LandingHome({
           </div>
 
           {/* 4 Standalone High-Res Linen Portrait Avatars + 10K+ Pill */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3 xl:mt-5">
             <div className="flex items-center">
               {AVATARS.map((av) => (
                 <img
@@ -567,7 +579,7 @@ export default function LandingHome({
         </div>
 
         {/* BOTTOM SEARCH BAR */}
-        <div className="relative z-30 px-4 pb-5 sm:px-6 lg:absolute lg:right-[3.6%] lg:bottom-[12.8%] lg:left-[3.6%] lg:p-0">
+        <div className="relative z-30 px-4 pb-5 sm:px-6 lg:absolute lg:right-[3.6%] lg:bottom-[8.5%] lg:left-[3.6%] lg:p-0">
           <form
             onSubmit={handleHeroSearch}
             className="rounded-[26px] border border-white/95 bg-white/78 px-4 py-3.5 shadow-[0_22px_50px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:px-6"
@@ -654,7 +666,7 @@ export default function LandingHome({
         </div>
 
         {/* Bottom Tagline Strip */}
-        <div className="relative z-20 px-4 pb-8 text-center lg:absolute lg:bottom-[4.5%] lg:left-[11.2%] lg:p-0 lg:text-left">
+        <div className="relative z-20 px-4 pb-8 text-center lg:absolute lg:bottom-[2.8%] lg:left-[4.5%] lg:p-0 lg:text-left">
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#475569] sm:text-[11px]">
             OPPORTUNITY <span className="mx-2.5 text-slate-400">•</span> SKILLS{' '}
             <span className="mx-2.5 text-slate-400">•</span> PEOPLE{' '}

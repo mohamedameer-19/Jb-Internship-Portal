@@ -72,11 +72,12 @@
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
-    background-color: var(--bg-main);
+    background-color: #f3f1ff;
     background-image:
-      radial-gradient(ellipse 68% 50% at 8% 0%, rgba(196, 181, 253, 0.32), transparent 62%),
-      radial-gradient(ellipse 60% 50% at 92% 6%, rgba(147, 197, 253, 0.3), transparent 60%),
-      radial-gradient(ellipse 52% 42% at 50% 100%, rgba(216, 180, 254, 0.24), transparent 60%);
+      radial-gradient(ellipse 68% 52% at 6% 0%, rgba(255, 255, 255, 0.85), transparent 62%),
+      radial-gradient(ellipse 56% 48% at 94% 4%, rgba(56, 189, 248, 0.24), transparent 60%),
+      radial-gradient(ellipse 58% 46% at 68% 98%, rgba(232, 121, 249, 0.24), transparent 60%),
+      radial-gradient(ellipse 52% 46% at 8% 96%, rgba(129, 140, 248, 0.24), transparent 60%);
     background-attachment: fixed;
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
