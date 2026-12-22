@@ -593,82 +593,14 @@ export function PastelExploreInternshipsPage({
     <div className="space-y-8 pb-12">
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
-        {/* Native 2K (2048x1456) crisp WebP artwork — zero screenshot blur or garbled baked text */}
+        {/* Crisp enhanced transparent-edge PNG of uploaded Internships scene (girl + X backpack + ringed planet + portal) */}
         <img
-          src="/images/linen-hero-portal.webp"
-          alt="Student climbing EXPLORE LEARN APPLY GROW portal steps"
+          src="/images/hero-internships-scene-hd.png"
+          alt="Student with ponytail and X backpack facing internship mentorship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[76%_38%] lg:block"
-          style={{ filter: 'hue-rotate(-10deg) saturate(1.06)' }}
+          className="pointer-events-none absolute top-0 right-0 hidden h-full w-[58%] select-none object-cover object-right lg:block"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[42%] bg-gradient-to-r from-[#F4F0FD]/55 via-[#EEF0FE]/22 to-transparent lg:block"
-        />
-
-        {/* Crisp Live Transparent Glass Floating Cards + Vector Ringed Planet (Desktop) */}
-        <div className="pointer-events-none hidden lg:block">
-          {/* Vector pastel ringed planet */}
-          <svg
-            viewBox="0 0 120 72"
-            fill="none"
-            aria-hidden="true"
-            className="hero-float-a absolute top-[34%] right-[39%] z-10 h-14 w-24 drop-shadow-[0_10px_20px_rgba(124,58,237,0.2)]"
-          >
-            <defs>
-              <radialGradient id="intern-planet-grad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="45%" stopColor="#C4B5FD" />
-                <stop offset="100%" stopColor="#6366F1" />
-              </radialGradient>
-              <linearGradient id="intern-ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#E9D5FF" stopOpacity="0.25" />
-                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#93C5FD" stopOpacity="0.4" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="60" cy="36" rx="52" ry="12" transform="rotate(-14 60 36)" stroke="url(#intern-ring-grad)" strokeWidth="6" />
-            <circle cx="60" cy="36" r="21" fill="url(#intern-planet-grad)" />
-            <path d="M 10 49 A 52 12 -14 0 0 110 23" stroke="url(#intern-ring-grad)" strokeWidth="5.5" strokeLinecap="round" />
-          </svg>
-
-          <div className="hero-float-b absolute top-[9%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/82 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white">
-              <GraduationCap className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Learn</p>
-              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
-            </div>
-          </div>
-
-          <div className="hero-float-a absolute top-[18%] right-[3%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/82 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#0EA5E9] text-white">
-              <Users className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Get Mentored</p>
-              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
-            </div>
-          </div>
-
-          <div className="hero-float-b absolute top-[46%] right-[4%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/84 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
-              <Target className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Build Experience</p>
-              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
-            </div>
-          </div>
-
-          <p className="font-script absolute right-[5%] bottom-[10%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
-            Your Internship
-            <br />
-            Journey Starts Here
-          </p>
-        </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
