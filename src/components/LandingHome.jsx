@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -6,6 +6,7 @@ import {
   Building2,
   CalendarClock,
   CheckCircle2,
+  Globe,
   Heart,
   LayoutDashboard,
   LogOut,
@@ -23,6 +24,9 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import PastelBrandLogo from './PastelBrandLogo';
+import { CompanyVerificationBadge } from './Badges';
+import { isJobExpired } from '../utils/matching';
 
 const WORK_MODES = [
   { id: 'Remote', label: 'Remote', icon: Monitor },
@@ -40,7 +44,11 @@ const AVATARS = [
 export default function LandingHome({
   session,
   onLogout,
+  companies = [],
+  jobs = [],
   onNavigate,
+  onOpenOpportunity,
+  onOpenCompany,
   onLaunchSearch,
 }) {
   const [query, setQuery] = useState('');
@@ -48,6 +56,36 @@ export default function LandingHome({
   const [workMode, setWorkMode] = useState('Remote');
   const [howItWorksOpen, setHowItWorksOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const companyMap = useMemo(
+    () => Object.fromEntries(companies.map((c) => [c.company_id, c])),
+    [companies]
+  );
+
+  const featuredJobs = useMemo(() => {
+    const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
+    return jobs
+      .filter((j) => !j.is_archived && !j.is_internship && !isJobExpired(j.expiry_date))
+      .map((j) => ({ ...j, company: companyMap[j.company_id] }))
+      .sort((a, b) => (priority[a.company_id] || 99) - (priority[b.company_id] || 99))
+      .slice(0, 4);
+  }, [jobs, companyMap]);
+
+  const featuredInternships = useMemo(() => {
+    const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
+    return jobs
+      .filter((j) => !j.is_archived && j.is_internship && !isJobExpired(j.expiry_date))
+      .map((j) => ({ ...j, company: companyMap[j.company_id] }))
+      .sort((a, b) => (priority[a.company_id] || 99) - (priority[b.company_id] || 99))
+      .slice(0, 4);
+  }, [jobs, companyMap]);
+
+  const featuredCompanies = useMemo(() => {
+    const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
+    return [...companies]
+      .sort((a, b) => (priority[a.company_id] || 99) - (priority[b.company_id] || 99))
+      .slice(0, 4);
+  }, [companies]);
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
@@ -61,7 +99,7 @@ export default function LandingHome({
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A] lg:flex lg:items-center lg:justify-center">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A]">
       {/* Full-bleed viewport corner 3D glossy bubbles + orbital arcs & sparkles matching reference image */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
         {/* Iridescent ambient cloud blooms */}
@@ -669,6 +707,209 @@ export default function LandingHome({
             <span className="mx-2.5 text-slate-400">•</span> A BRIGHTER TOMORROW
           </p>
         </div>
+      </div>
+
+      {/* Featured Jobs, Internships & Verified Companies Showcase */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] space-y-12 px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        {/* FEATURED JOBS */}
+        {featuredJobs.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+                <Star className="h-5 w-5 fill-[#C026D3] text-[#C026D3]" />
+                Featured Job Opportunities
+              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigate('jobs')}
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+              >
+                View all jobs <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {featuredJobs.map((job) => (
+                <article
+                  key={job.job_id}
+                  onClick={() => onOpenOpportunity?.(job)}
+                  className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/42 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/62"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <PastelBrandLogo company={job.company} size="sm" />
+                        <span className="truncate text-sm font-bold text-[#0F172A]">
+                          {job.company?.name}
+                        </span>
+                      </div>
+                      <CompanyVerificationBadge status={job.company?.verified_status} compact />
+                    </div>
+                    <div>
+                      <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0F172A]">
+                        {job.title}
+                      </h3>
+                      <p className="text-xs font-medium text-[#64748B]">{job.company?.name}</p>
+                    </div>
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                      <span className="truncate">{job.city}</span>
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(job.skills_required || []).slice(0, 3).map((sk) => (
+                        <span
+                          key={sk}
+                          className="rounded-lg bg-[#EEF2FF]/90 px-2 py-0.5 text-[11px] font-medium text-[#3730A3]"
+                        >
+                          {sk}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-[#475569]">
+                    <span>
+                      {job.work_mode || 'Full-time'} ·{' '}
+                      <strong className="text-[#0F172A]">{job.experience_level || '0–2 yrs exp'}</strong>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-[#4F46E5]" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* POPULAR INTERNSHIPS */}
+        {featuredInternships.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+                <Star className="h-5 w-5 fill-[#7C3AED] text-[#7C3AED]" />
+                Popular Internship Opportunities
+              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigate('internships')}
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+              >
+                View all internships <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {featuredInternships.map((intern) => (
+                <article
+                  key={intern.job_id}
+                  onClick={() => onOpenOpportunity?.(intern)}
+                  className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/42 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/62"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <PastelBrandLogo company={intern.company} size="sm" />
+                        <span className="truncate text-sm font-bold text-[#0F172A]">
+                          {intern.company?.name}
+                        </span>
+                      </div>
+                      <CompanyVerificationBadge status={intern.company?.verified_status} compact />
+                    </div>
+                    <div>
+                      <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0F172A]">
+                        {intern.title}
+                      </h3>
+                      <p className="text-xs font-medium text-[#64748B]">{intern.company?.name}</p>
+                    </div>
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                      <span className="truncate">{intern.city}</span>
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(intern.skills_required || []).slice(0, 3).map((sk) => (
+                        <span
+                          key={sk}
+                          className="rounded-lg bg-[#EEF2FF]/90 px-2 py-0.5 text-[11px] font-medium text-[#3730A3]"
+                        >
+                          {sk}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-[#475569]">
+                    <span className="truncate">
+                      <strong className="text-[#0F172A]">{intern.stipend || 'Paid'}</strong> · {intern.duration || '12 weeks'}
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#4F46E5]" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* TOP VERIFIED COMPANIES */}
+        {featuredCompanies.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+                <Sparkles className="h-5 w-5 text-[#4F46E5]" />
+                Featured Verified Companies
+              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigate('companies')}
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+              >
+                View all companies <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {featuredCompanies.map((c) => {
+                const jobCount = Math.max(
+                  c.featured_count_jobs || 0,
+                  jobs.filter((j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date) && !j.is_internship).length
+                );
+                const internCount = Math.max(
+                  c.featured_count_internships || 0,
+                  jobs.filter((j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date) && j.is_internship).length
+                );
+                return (
+                  <button
+                    key={c.company_id}
+                    type="button"
+                    onClick={() => onOpenCompany?.(c.company_id)}
+                    className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-white/65 bg-white/42 p-5 text-left shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/62"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-3">
+                          <PastelBrandLogo company={c} size="md" />
+                          <div>
+                            <h3 className="font-display text-base font-extrabold text-[#0F172A]">
+                              {c.name}
+                            </h3>
+                            <p className="text-[11px] font-medium text-[#64748B]">
+                              {(c.industry || '').split('·')[0].trim()}
+                            </p>
+                          </div>
+                        </div>
+                        <CompanyVerificationBadge status={c.verified_status} />
+                      </div>
+                      <p className="line-clamp-2 text-xs text-[#475569]">{c.industry}</p>
+                      <p className="flex items-center gap-1.5 truncate text-xs font-medium text-[#334155]">
+                        <Globe className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                        <span className="truncate">{(c.website || c.domain || '').replace(/^https?:\/\//, '')}</span>
+                      </p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs font-semibold text-[#334155]">
+                      <span>
+                        {jobCount} Jobs <span className="mx-1 text-slate-400">·</span> {internCount} Internships
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#4F46E5]" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* How It Works Modal */}
