@@ -11,7 +11,6 @@ import {
   GraduationCap,
   MapPin,
   Monitor,
-  Play,
   Radar,
   Search,
   ShieldCheck,
@@ -20,10 +19,8 @@ import {
   Target,
   TrendingUp,
   Users,
-  X,
 } from 'lucide-react';
 import PastelBrandLogo from './PastelBrandLogo';
-import IntroVideoPlayer, { STORYBOARD_CHAPTERS } from './IntroVideoPlayer';
 import {
   ApplicationStatusPill,
   CompanyVerificationBadge,
@@ -965,7 +962,6 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
   const [search, setSearch] = useState('');
   const [trust, setTrust] = useState('all');
   const [showAll, setShowAll] = useState(true);
-  const [modalChapter, setModalChapter] = useState(null);
   const gridRef = useRef(null);
 
   const ordered = useMemo(() => {
@@ -1197,65 +1193,6 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
         </div>
         )}
       </section>
-
-      {/* THIRANX INTRODUCTION VIDEO STORYBOARD (15–20 SECONDS) */}
-      <section className="rounded-[28px] border border-white/65 bg-white/28 p-5 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-6">
-        <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.14em] text-[#312E81]">
-          THIRANX INTRODUCTION VIDEO (15–20 SECONDS)
-        </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {STORYBOARD_CHAPTERS.map((ch) => (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => setModalChapter(ch.startSec)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/32 text-left backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white/50 hover:shadow-md"
-            >
-              <div className="relative h-28 w-full overflow-hidden">
-                <img
-                  src={ch.image}
-                  alt={ch.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-slate-950/15 opacity-0 transition-opacity group-hover:opacity-100">
-                  <Play className="h-7 w-7 fill-white text-white drop-shadow" />
-                </span>
-              </div>
-              <div className="space-y-1 p-3">
-                <p className="text-[11px] font-bold text-[#0F172A]">
-                  {ch.range} <span className="text-slate-400">|</span> {ch.title}
-                </p>
-                <p className="line-clamp-2 text-[11px] leading-snug text-[#64748B]">
-                  {ch.caption}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {modalChapter !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setModalChapter(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
-        >
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-4xl space-y-3">
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setModalChapter(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0F172A] shadow"
-                aria-label="Close video"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <IntroVideoPlayer autoPlay startAt={modalChapter} compact />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
