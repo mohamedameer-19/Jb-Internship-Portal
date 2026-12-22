@@ -61,10 +61,81 @@ export default function LandingHome({
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A] lg:flex lg:items-center lg:justify-center">
-      {/* Desktop: exact 1440x1024 proportioned stage matching Linen reference; Mobile/Tablet: vertical flow */}
-      <div className="relative mx-auto w-full max-w-[1440px] lg:aspect-[1440/1024] lg:overflow-hidden">
-        {/* High-resolution Linen-generated isolated 3D Portal Scene */}
+    <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A] lg:flex lg:items-center lg:justify-center">
+      {/* Full-bleed viewport corner 3D glossy bubbles (visible across widescreen edges & mobile/tablet) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+        {/* Top-left airy lavender bubble */}
+        <span
+          className="hero-float-b absolute -top-12 -left-10 h-36 w-36 rounded-full opacity-60 sm:h-44 sm:w-44"
+          style={{
+            background:
+              'radial-gradient(circle at 32% 30%, rgba(255,255,255,0.92) 0%, rgba(216,180,254,0.52) 38%, rgba(165,180,252,0.34) 72%, rgba(129,140,248,0.18) 100%)',
+            boxShadow:
+              'inset 2px 3px 14px rgba(255,255,255,0.9), inset -6px -10px 22px rgba(124,58,237,0.16), 0 14px 36px -12px rgba(99,102,241,0.2)',
+          }}
+        />
+        {/* Top-right glossy sky-blue / electric-blue corner sphere */}
+        <span
+          className="hero-float-a absolute -top-14 -right-12 h-48 w-48 rounded-full sm:h-64 sm:w-64"
+          style={{
+            background:
+              'radial-gradient(circle at 30% 28%, rgba(224,242,254,0.95) 0%, rgba(96,165,250,0.82) 34%, rgba(79,70,229,0.72) 74%, rgba(124,58,237,0.45) 100%)',
+            boxShadow:
+              'inset 4px 6px 20px rgba(255,255,255,0.85), inset -10px -14px 28px rgba(49,46,129,0.26), 0 18px 44px -14px rgba(37,99,235,0.32)',
+          }}
+        />
+        {/* Mid-right soft violet-rose orb */}
+        <span
+          className="hero-float-b absolute top-[44%] -right-10 h-28 w-28 rounded-full opacity-80 sm:h-40 sm:w-40"
+          style={{
+            background:
+              'radial-gradient(circle at 28% 28%, rgba(255,255,255,0.9) 0%, rgba(232,121,249,0.52) 36%, rgba(139,92,246,0.52) 74%, rgba(79,70,229,0.28) 100%)',
+            boxShadow:
+              'inset 2px 4px 14px rgba(255,255,255,0.82), inset -6px -8px 20px rgba(109,40,217,0.22), 0 16px 38px -12px rgba(147,51,234,0.24)',
+          }}
+        />
+        {/* Bottom-left luminous blue-violet corner sphere */}
+        <span
+          className="hero-float-a absolute -bottom-16 -left-14 h-52 w-52 rounded-full sm:h-68 sm:w-68"
+          style={{
+            background:
+              'radial-gradient(circle at 32% 28%, rgba(240,249,255,0.95) 0%, rgba(147,197,253,0.78) 32%, rgba(129,140,248,0.68) 68%, rgba(168,85,247,0.42) 100%)',
+            boxShadow:
+              'inset 4px 6px 20px rgba(255,255,255,0.9), inset -10px -14px 26px rgba(67,56,202,0.24), 0 18px 46px -14px rgba(79,70,229,0.28)',
+          }}
+        />
+        {/* Bottom center-right huge iridescent magenta-violet dome bubble */}
+        <span
+          className="hero-float-b absolute -bottom-28 right-[8%] h-72 w-72 rounded-full opacity-85 sm:-bottom-36 sm:h-96 sm:w-96"
+          style={{
+            background:
+              'radial-gradient(circle at 46% 24%, rgba(255,255,255,0.88) 0%, rgba(240,171,252,0.66) 28%, rgba(168,85,247,0.62) 56%, rgba(99,102,241,0.52) 82%, rgba(59,130,246,0.28) 100%)',
+            boxShadow:
+              'inset 0 8px 26px rgba(255,255,255,0.9), inset 0 -18px 34px rgba(91,33,182,0.24), 0 -10px 44px -10px rgba(192,38,211,0.25)',
+          }}
+        />
+        {/* Delicate floating micro-bubbles */}
+        <span
+          className="hero-float-a absolute top-[14%] left-[12%] h-7 w-7 rounded-full opacity-70 sm:h-9 sm:w-9"
+          style={{
+            background:
+              'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95) 0%, rgba(196,181,253,0.62) 55%, rgba(129,140,248,0.35) 100%)',
+            boxShadow: 'inset 1px 2px 6px rgba(255,255,255,0.95)',
+          }}
+        />
+        <span
+          className="hero-float-b absolute bottom-[22%] right-[16%] h-5 w-5 rounded-full opacity-75 sm:h-6 sm:w-6"
+          style={{
+            background:
+              'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0%, rgba(232,121,249,0.6) 55%, rgba(99,102,241,0.4) 100%)',
+            boxShadow: 'inset 1px 2px 5px rgba(255,255,255,0.92)',
+          }}
+        />
+      </div>
+
+      {/* Desktop: exact 1440x1024 proportioned stage matching reference; Mobile/Tablet: vertical flow */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] lg:aspect-[1440/1024] lg:overflow-hidden">
+        {/* High-resolution 2K isolated 3D Portal Scene */}
         <img
           src="/images/linen-hero-portal.webp"
           alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRAN X portal"
@@ -73,11 +144,41 @@ export default function LandingHome({
           className="pointer-events-none hidden h-full w-full select-none object-cover object-center lg:block"
         />
 
-        {/* Soft left atmospheric wash to guarantee crisp typography contrast */}
+        {/* Soft left atmospheric wash to guarantee crisp typography contrast without hiding bottom-left orb */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3EFFE]/72 via-[#EEF0FE]/45 to-transparent lg:block"
+          className="pointer-events-none absolute top-0 bottom-24 left-0 hidden w-[44%] bg-gradient-to-r from-[#F3EFFE]/68 via-[#EEF0FE]/40 to-transparent lg:block"
         />
+
+        {/* Crisp corner accent bubble highlights matching reference edges inside the 1440px stage */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden lg:block">
+          <span
+            className="hero-float-a absolute -bottom-14 -left-12 h-44 w-44 rounded-full opacity-75"
+            style={{
+              background:
+                'radial-gradient(circle at 32% 28%, rgba(240,249,255,0.92) 0%, rgba(147,197,253,0.7) 34%, rgba(129,140,248,0.58) 72%, rgba(168,85,247,0.28) 100%)',
+              boxShadow:
+                'inset 3px 5px 16px rgba(255,255,255,0.9), inset -8px -10px 22px rgba(79,70,229,0.22)',
+            }}
+          />
+          <span
+            className="hero-float-b absolute -top-10 -right-8 h-36 w-36 rounded-full opacity-70"
+            style={{
+              background:
+                'radial-gradient(circle at 30% 28%, rgba(224,242,254,0.92) 0%, rgba(96,165,250,0.74) 38%, rgba(79,70,229,0.55) 78%, rgba(124,58,237,0.28) 100%)',
+              boxShadow:
+                'inset 3px 5px 16px rgba(255,255,255,0.85), inset -8px -10px 20px rgba(49,46,129,0.22)',
+            }}
+          />
+          <span
+            className="hero-float-a absolute top-[18%] left-[1.6%] h-5 w-5 rounded-full opacity-60"
+            style={{
+              background:
+                'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.96) 0%, rgba(196,181,253,0.65) 55%, rgba(129,140,248,0.3) 100%)',
+              boxShadow: 'inset 1px 1px 4px rgba(255,255,255,0.95)',
+            }}
+          />
+        </div>
 
         {/* 1. FLOATING ROUNDED NAVIGATION BAR */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
