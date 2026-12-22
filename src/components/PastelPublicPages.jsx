@@ -594,56 +594,16 @@ export function PastelExploreInternshipsPage({
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
         <img
-          src="/images/linen-hero-portal.webp"
-          alt="Student climbing EXPLORE LEARN APPLY GROW portal steps"
+          src="/images/hero-internships-scene.jpg"
+          alt="Student walking toward internship mentorship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[76%_38%] lg:block"
-          style={{ filter: 'hue-rotate(-10deg) saturate(1.06)' }}
+          className="pointer-events-none absolute top-0 right-0 hidden h-full w-[58%] select-none object-cover object-right lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+          }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[52%] bg-gradient-to-r from-[#F4F0FD]/88 via-[#EEF0FE]/60 to-transparent lg:block"
-        />
-
-        {/* Crisp Live Transparent Glass Floating Cards (Desktop) */}
-        <div className="pointer-events-none hidden lg:block">
-          <div className="hero-float-b absolute top-[9%] right-[26%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white">
-              <GraduationCap className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Learn</p>
-              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
-            </div>
-          </div>
-
-          <div className="hero-float-a absolute top-[18%] right-[3%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#0EA5E9] text-white">
-              <Users className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Get Mentored</p>
-              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
-            </div>
-          </div>
-
-          <div className="hero-float-b absolute top-[46%] right-[4%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
-              <Target className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Build Experience</p>
-              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
-            </div>
-          </div>
-
-          <p className="font-script absolute right-[5%] bottom-[10%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
-            Your Internship
-            <br />
-            Journey Starts Here
-          </p>
-        </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
