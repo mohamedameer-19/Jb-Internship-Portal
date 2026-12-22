@@ -192,9 +192,9 @@ export default function LandingHome({
           className="pointer-events-none absolute top-0 bottom-20 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3EFFE]/72 via-[#EEF0FE]/42 to-transparent lg:block"
         />
 
-        {/* 1. FLOATING ROUNDED NAVIGATION BAR (No underline active on Home) */}
+        {/* 1. TRANSPARENT NAVIGATION BAR (No round border, no underline active on Home) */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
-          <div className="flex items-center justify-between rounded-full border border-white/85 bg-white/62 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
+          <div className="flex items-center justify-between bg-transparent px-2 py-2.5 sm:px-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
