@@ -69,9 +69,7 @@ export default function Navbar({
             className="hidden items-center text-sm font-medium text-[#334155] md:flex"
           >
             {NAV_LINKS.map((link, idx) => {
-              const isActive =
-                link.match.includes(currentPage) ||
-                (currentPage === 'home' && link.id === 'jobs');
+              const isActive = link.match.includes(currentPage);
               return (
                 <React.Fragment key={link.id}>
                   {idx > 0 && (

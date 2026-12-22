@@ -7,7 +7,10 @@ import {
   CalendarClock,
   CheckCircle2,
   Heart,
+  LayoutDashboard,
+  LogOut,
   MapPin,
+  Menu,
   Monitor,
   Play,
   Search,
@@ -35,6 +38,8 @@ const AVATARS = [
 ];
 
 export default function LandingHome({
+  session,
+  onLogout,
   onNavigate,
   onLaunchSearch,
 }) {
@@ -42,6 +47,7 @@ export default function LandingHome({
   const [locationFilter, setLocationFilter] = useState('');
   const [workMode, setWorkMode] = useState('Remote');
   const [howItWorksOpen, setHowItWorksOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
@@ -186,6 +192,154 @@ export default function LandingHome({
           className="pointer-events-none absolute top-0 bottom-20 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3EFFE]/72 via-[#EEF0FE]/42 to-transparent lg:block"
         />
 
+        {/* 1. FLOATING ROUNDED NAVIGATION BAR (No underline active on Home) */}
+        <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
+          <div className="flex items-center justify-between rounded-full border border-white/85 bg-white/62 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="btn-press flex items-center text-left focus:outline-none"
+            >
+              <span className="font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-[22px]">
+                THIRAN{' '}
+                <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+                  X
+                </span>
+              </span>
+            </button>
+
+            <nav
+              aria-label="Primary navigation"
+              className="hidden items-center text-sm font-medium text-[#334155] md:flex"
+            >
+              <button
+                type="button"
+                onClick={() => onNavigate('jobs')}
+                className="px-4 py-1 transition-colors hover:text-[#0F172A] lg:px-5"
+              >
+                Jobs
+              </button>
+              <span aria-hidden="true" className="h-4 w-px bg-slate-300/85" />
+              <button
+                type="button"
+                onClick={() => onNavigate('internships')}
+                className="px-4 py-1 transition-colors hover:text-[#0F172A] lg:px-5"
+              >
+                Internships
+              </button>
+              <span aria-hidden="true" className="h-4 w-px bg-slate-300/85" />
+              <button
+                type="button"
+                onClick={() => onNavigate('companies')}
+                className="px-4 py-1 transition-colors hover:text-[#0F172A] lg:px-5"
+              >
+                Companies
+              </button>
+              <span aria-hidden="true" className="h-4 w-px bg-slate-300/85" />
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
+                className="px-4 py-1 transition-colors hover:text-[#0F172A] lg:px-5"
+              >
+                About Us
+              </button>
+            </nav>
+
+            <div className="flex items-center gap-3 sm:gap-5">
+              {session ? (
+                <div className="hidden items-center gap-2.5 sm:flex">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`${session.role}-portal`)}
+                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#06B6D4] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_22px_-6px_rgba(79,70,229,0.5)]"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5" />
+                    <span className="capitalize">{session.role} Portal</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    title="Logout"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-slate-700 backdrop-blur-md transition-colors hover:border-red-300 hover:bg-white/40 hover:text-red-500"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="hidden items-center gap-4 sm:flex lg:gap-5">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('login')}
+                    className="text-sm font-medium text-[#1E293B] transition-colors hover:text-[#4F46E5]"
+                  >
+                    Log in
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('signup')}
+                    className="btn-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8B2CF5] via-[#4F46E5] to-[#06B6D4] px-5 py-2 text-xs font-semibold text-white shadow-[0_10px_26px_-6px_rgba(79,70,229,0.56),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:brightness-105 sm:text-sm"
+                  >
+                    Create profile <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label="Toggle navigation menu"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-white/22 text-[#0F172A] backdrop-blur-md md:hidden"
+              >
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {mobileMenuOpen && (
+            <div className="mt-2 rounded-3xl border border-white/65 bg-white/45 p-4 shadow-xl backdrop-blur-2xl md:hidden">
+              <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#0F172A]">
+                {['jobs', 'internships', 'companies', 'about'].map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate(id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="rounded-xl bg-white/30 px-3 py-2.5 text-left capitalize hover:bg-white/50"
+                  >
+                    {id === 'about' ? 'About Us' : id}
+                  </button>
+                ))}
+              </div>
+              {!session && (
+                <div className="mt-3 flex gap-2 border-t border-white/50 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate('login');
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex-1 rounded-full border border-white/60 bg-white/35 py-2 text-xs font-semibold text-[#0F172A] backdrop-blur-md"
+                  >
+                    Log in
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate('signup');
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex-1 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] py-2 text-xs font-semibold text-white"
+                  >
+                    Create profile →
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </header>
+
         {/* Crisp Interactive Glass Floating Cards & Handwritten Captions (Desktop) */}
         <div className="pointer-events-none hidden lg:block">
           {/* Card 1: Dream Job Loading... */}
@@ -274,7 +428,7 @@ export default function LandingHome({
         </div>
 
         {/* 2. LEFT HERO CONTENT */}
-        <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[8.5%] lg:left-[4.5%] lg:w-[44%] lg:p-0">
+        <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[12%] lg:left-[4.5%] lg:w-[44%] lg:p-0">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#334155] shadow-[0_10px_24px_-10px_rgba(79,70,229,0.2)] backdrop-blur-md">
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
               <path

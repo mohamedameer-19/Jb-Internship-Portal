@@ -176,7 +176,7 @@ export function PastelExploreJobsPage({
 
         {/* Crisp Live Transparent Glass Floating Cards (Desktop) */}
         <div className="pointer-events-none hidden lg:block">
-          <div className="hero-float-a absolute top-[8%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-3">
+          <div className="hero-float-a absolute top-[8%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/82 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
               <Briefcase className="h-4 w-4" />
             </div>
@@ -186,7 +186,7 @@ export function PastelExploreJobsPage({
             </div>
           </div>
 
-          <div className="hero-float-b absolute top-[12%] right-[3%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl rotate-3">
+          <div className="hero-float-b absolute top-[12%] right-[3%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/82 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
               <Sparkles className="h-4 w-4" />
             </div>
@@ -196,7 +196,7 @@ export function PastelExploreJobsPage({
             </div>
           </div>
 
-          <div className="hero-float-a absolute top-[44%] right-[4%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-2">
+          <div className="hero-float-a absolute top-[44%] right-[4%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/84 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
               <TrendingUp className="h-4 w-4" />
             </div>
