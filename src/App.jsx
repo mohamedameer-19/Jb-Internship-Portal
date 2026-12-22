@@ -133,7 +133,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'light');
   }, []);
 
   // Auth & Persistent Portal Database
@@ -831,6 +831,7 @@ export default function App() {
           <ExploreInternshipsPage
             student={activeStudent}
             companies={companies}
+            categories={categories}
             jobs={jobs}
             applications={applications}
             savedIds={savedIds}

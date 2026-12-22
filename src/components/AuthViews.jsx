@@ -137,7 +137,7 @@ export default function AuthViews({
             <ShieldCheck className="h-3.5 w-3.5" /> Role-Based Portal Access
           </div>
           <div className="space-y-2">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
               {mode === 'login' ? (
                 <>
                   Welcome Back to <span className="text-gradient-brand">Thiran X</span>

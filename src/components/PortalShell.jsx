@@ -27,7 +27,7 @@ export default function PortalShell({
   return (
     <div className="flex min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-[var(--border-color)] bg-[#101027]/95 p-4 backdrop-blur-md lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-indigo-200/70 bg-white/88 p-4 backdrop-blur-md lg:flex">
         <div className="space-y-5 overflow-y-auto">
           <div className="flex items-center justify-between px-2 pt-1">
             <button
@@ -80,7 +80,7 @@ export default function PortalShell({
                       ? 'mt-2 text-red-400 hover:bg-red-500/10'
                       : isActive
                         ? 'btn-accent font-bold text-white'
-                        : 'text-[var(--text-secondary)] hover:bg-[#17152e] hover:text-white'
+                        : 'text-[var(--text-secondary)] hover:bg-indigo-50 hover:text-[var(--text-main)]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -181,7 +181,7 @@ export default function PortalShell({
                         className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold ${
                           isActive
                             ? 'btn-accent font-bold text-white'
-                            : 'text-[var(--text-secondary)] hover:text-white'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
                         }`}
                       >
                         <Icon className="h-4 w-4" />

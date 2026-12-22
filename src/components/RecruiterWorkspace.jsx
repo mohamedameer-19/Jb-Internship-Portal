@@ -624,7 +624,7 @@ export default function RecruiterWorkspace({
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                   opportunityTypeFilter === tab.id
                     ? 'btn-accent text-white'
-                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-white'
+                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
                 }`}
               >
                 {tab.label}
@@ -725,7 +725,7 @@ export default function RecruiterWorkspace({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
                       Candidate Profile Preview
                     </span>
-                    <h2 className="font-display text-lg font-bold text-white">
+                    <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
                       {inspectedApplicant.student_name}
                     </h2>
                     <p className="text-xs text-[var(--text-secondary)]">
@@ -736,7 +736,7 @@ export default function RecruiterWorkspace({
                   <button
                     type="button"
                     onClick={() => setInspectedApplicant(null)}
-                    className="rounded-lg border border-[var(--border-color)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-white"
+                    className="rounded-lg border border-[var(--border-color)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   >
                     Close
                   </button>
@@ -837,7 +837,7 @@ export default function RecruiterWorkspace({
                           className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                             app.status === stage
                               ? 'btn-accent text-white'
-                              : 'btn-secondary text-[var(--text-secondary)] hover:text-white'
+                              : 'btn-secondary text-[var(--text-secondary)] hover:text-[var(--text-main)]'
                           }`}
                         >
                           {stage}
@@ -942,11 +942,11 @@ export default function RecruiterWorkspace({
                 <div key={j.job_id} className="neon-card rounded-2xl p-5">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-sm text-[var(--text-main)]">{j.title}</span>
-                    <span className="text-[#00BFFF]">
+                    <span className="text-[#4F46E5]">
                       {jApps.length} applicants · {advanced} shortlisted/offered ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#101027]">
+                  <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-indigo-100">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${Math.max(8, pct)}%`, background: 'var(--accent-gradient)' }}

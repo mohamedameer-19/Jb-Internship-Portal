@@ -159,7 +159,7 @@ export default function StudentDashboard({
                 <span className="text-[var(--text-main)]">Profile Completion</span>
                 <span className="font-mono-num text-[var(--accent-text)]">{profileCompletion}%</span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#101027]">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-indigo-100">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{ width: `${profileCompletion}%`, background: 'var(--accent-gradient)' }}

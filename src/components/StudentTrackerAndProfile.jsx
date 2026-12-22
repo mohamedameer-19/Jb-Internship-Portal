@@ -125,7 +125,7 @@ export function StudentApplicationTracker({
               className={`btn-press rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 stageFilter === stage
                   ? 'btn-accent text-white'
-                  : 'btn-secondary text-[var(--text-secondary)] hover:text-white'
+                  : 'btn-secondary text-[var(--text-secondary)] hover:text-[var(--text-main)]'
               }`}
             >
               {stage}

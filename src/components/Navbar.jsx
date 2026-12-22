@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  ChevronDown,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -9,16 +8,11 @@ import {
   X,
 } from 'lucide-react';
 
-const PRIMARY_NAV_LINKS = [
-  { id: 'jobs', label: 'Jobs' },
-  { id: 'internships', label: 'Internships' },
-  { id: 'companies', label: 'Companies' },
-];
-
-const RESOURCES_LINKS = [
-  { id: 'career-tools', label: 'Career Tools (7 Modules)' },
-  { id: 'about', label: 'About THIRANX' },
-  { id: 'contact', label: 'Contact Support' },
+const NAV_LINKS = [
+  { id: 'jobs', label: 'Jobs', match: ['jobs', 'job-details'] },
+  { id: 'internships', label: 'Internships', match: ['internships', 'internship-details'] },
+  { id: 'companies', label: 'Companies', match: ['companies', 'company-profile'] },
+  { id: 'about', label: 'About Us', match: ['about', 'contact', 'career-tools', 'privacy', 'terms'] },
 ];
 
 export default function Navbar({
@@ -29,7 +23,6 @@ export default function Navbar({
   onQuickSearch,
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -37,6 +30,7 @@ export default function Navbar({
     e.preventDefault();
     onQuickSearch(quickQuery.trim());
     setSearchOpen(false);
+    setQuickQuery('');
   };
 
   const goDashboard = () => {
@@ -49,120 +43,84 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#812BFF]/40 bg-[var(--bg-header)] shadow-[0_1px_24px_-6px_rgba(0,191,255,0.28)] backdrop-blur-md">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex h-[72px] items-center justify-between gap-6">
-          <div className="flex items-center gap-8 lg:gap-10">
-            {/* Thiran X Logo */}
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('home');
-                setMobileMenuOpen(false);
-              }}
-              className="btn-press flex items-center gap-2.5 text-left"
-            >
-              <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
-                <defs>
-                  <linearGradient id="thiranx-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#1677FF" />
-                    <stop offset="52%" stopColor="#812BFF" />
-                    <stop offset="100%" stopColor="#E02BFF" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
-                  fill="url(#thiranx-mark)"
-                />
-              </svg>
-              <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white sm:text-xl">
-                THIRANX
+    <header className="sticky top-0 z-40 px-4 pt-3 pb-2 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="flex items-center justify-between gap-4 rounded-full border border-white/95 bg-white/88 px-5 py-2.5 shadow-[0_14px_36px_-12px_rgba(79,70,229,0.2)] backdrop-blur-xl sm:px-7">
+          {/* THIRANX Logo */}
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('home');
+              setMobileMenuOpen(false);
+            }}
+            className="btn-press flex items-center text-left focus:outline-none"
+          >
+            <span className="font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-[22px]">
+              THIRAN
+              <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+                X
               </span>
-            </button>
+            </span>
+          </button>
 
-            {/* Desktop Public Navigation Links */}
-            <nav className="hidden items-center gap-2 lg:flex" aria-label="Public navigation">
-              {PRIMARY_NAV_LINKS.map((link) => {
-                const isActive = currentPage === link.id;
-                return (
+          {/* Center Nav Links with vertical | separators */}
+          <nav
+            aria-label="Public navigation"
+            className="hidden items-center text-sm font-medium text-[#334155] md:flex"
+          >
+            {NAV_LINKS.map((link, idx) => {
+              const isActive =
+                link.match.includes(currentPage) ||
+                (currentPage === 'home' && link.id === 'jobs');
+              return (
+                <React.Fragment key={link.id}>
+                  {idx > 0 && (
+                    <span aria-hidden="true" className="h-4 w-px bg-slate-300/85" />
+                  )}
                   <button
-                    key={link.id}
                     type="button"
-                    onClick={() => {
-                      onNavigate(link.id);
-                      setResourcesOpen(false);
-                    }}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-[13px] ${
+                    onClick={() => onNavigate(link.id)}
+                    className={`relative px-4 py-1 transition-colors lg:px-5 ${
                       isActive
-                        ? 'bg-[#812BFF]/20 font-semibold text-white ring-1 ring-inset ring-[#812BFF]/50'
-                        : 'text-[#B9B8D5] hover:bg-white/5 hover:text-white'
+                        ? 'font-semibold text-[#0F172A]'
+                        : 'text-[#334155] hover:text-[#0F172A]'
                     }`}
                   >
                     {link.label}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-3 bottom-0 left-3 h-[2px] rounded-full bg-gradient-to-r from-[#7C3AED] to-[#2563EB]"
+                      />
+                    )}
                   </button>
-                );
-              })}
+                </React.Fragment>
+              );
+            })}
+          </nav>
 
-              {/* Resources Dropdown */}
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setResourcesOpen((prev) => !prev)}
-                  onBlur={() => setTimeout(() => setResourcesOpen(false), 160)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors xl:text-[13px] ${
-                    RESOURCES_LINKS.some((r) => r.id === currentPage)
-                      ? 'bg-[#812BFF]/20 font-semibold text-white ring-1 ring-inset ring-[#812BFF]/50'
-                      : 'text-[#B9B8D5] hover:bg-white/5 hover:text-white'
-                  }`}
-                >
-                  Resources <ChevronDown className="h-3.5 w-3.5" />
-                </button>
-                {resourcesOpen && (
-                  <div className="glass-panel absolute top-full left-0 z-50 mt-2 w-56 rounded-2xl p-2 shadow-2xl">
-                    {RESOURCES_LINKS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onMouseDown={() => {
-                          onNavigate(item.id);
-                          setResourcesOpen(false);
-                        }}
-                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-[#B9B8D5] transition-colors hover:bg-[#812BFF]/20 hover:text-white"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowRight className="h-3 w-3 opacity-70" />
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </nav>
-          </div>
-
-          {/* Right Actions: Search, For Employers, Sign in, Create Profile */}
-          <div className="flex items-center gap-3">
-            {currentPage !== 'home' && (
-              <button
-                type="button"
-                onClick={() => setSearchOpen((prev) => !prev)}
-                aria-label="Quick search opportunities"
-                title="Search Jobs & Internships"
-                className={`btn-press flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
-                  searchOpen
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
-                    : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent)]'
-                }`}
-              >
-                {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
-              </button>
-            )}
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Quick search opportunities"
+              title="Quick Search"
+              className={`btn-press flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                searchOpen
+                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+                  : 'border-slate-200/80 bg-white/80 text-slate-600 hover:border-indigo-300 hover:text-indigo-700'
+              }`}
+            >
+              {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+            </button>
 
             {session ? (
               <div className="hidden items-center gap-2 sm:flex">
                 <button
                   type="button"
                   onClick={goDashboard}
-                  className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold"
+                  className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_22px_-6px_rgba(79,70,229,0.5)]"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span className="capitalize">{session.role} Portal</span>
@@ -171,34 +129,26 @@ export default function Navbar({
                   type="button"
                   onClick={onLogout}
                   title="Logout"
-                  className="btn-press inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-400 hover:text-red-400"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-red-300 hover:text-red-500"
                 >
                   <LogOut className="h-3.5 w-3.5" />
-                  <span className="hidden xl:inline">Logout</span>
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-4 sm:flex">
+              <div className="hidden items-center gap-4 sm:flex lg:gap-5">
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="text-xs font-medium text-[#B9B8D5] transition-colors hover:text-white xl:text-[13px]"
+                  className="text-sm font-medium text-[#1E293B] transition-colors hover:text-[#4F46E5]"
                 >
-                  For Employers
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('login')}
-                  className="text-xs font-medium text-[#B9B8D5] transition-colors hover:text-white xl:text-[13px]"
-                >
-                  Sign in
+                  Log in
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('signup')}
-                  className="btn-accent-rim btn-press inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-xs font-semibold text-white xl:text-[13px]"
+                  className="btn-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-5 py-2 text-xs font-semibold text-white shadow-[0_10px_24px_-6px_rgba(79,70,229,0.52)] transition-all hover:brightness-105 sm:text-sm"
                 >
-                  Create Profile <ArrowRight className="h-3.5 w-3.5" />
+                  Create profile <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
@@ -207,7 +157,7 @@ export default function Navbar({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle mobile menu"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] md:hidden"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -218,33 +168,31 @@ export default function Navbar({
         {searchOpen && (
           <form
             onSubmit={handleQuickSubmit}
-            className="flex items-center gap-2 border-t border-[var(--border-color)] py-3"
+            className="mx-auto mt-2 flex max-w-2xl items-center gap-2 rounded-full border border-white/95 bg-white/95 p-1.5 pl-4 shadow-[0_16px_38px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl"
           >
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
-              <input
-                type="text"
-                autoFocus
-                value={quickQuery}
-                onChange={(e) => setQuickQuery(e.target.value)}
-                placeholder="Search roles, skills, companies, or cities..."
-                className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-input)] py-2.5 pr-4 pl-10 text-sm text-[var(--text-main)] placeholder-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
-              />
-            </div>
+            <Search className="h-4 w-4 shrink-0 text-indigo-600" />
+            <input
+              type="text"
+              autoFocus
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              placeholder="Search jobs, internships, skills, or companies..."
+              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-[#0F172A] placeholder-slate-500 focus:outline-none sm:text-sm"
+            />
             <button
               type="submit"
-              className="btn-accent btn-press inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold"
+              className="rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-5 py-2 text-xs font-semibold text-white"
             >
-              Search <ArrowRight className="h-3.5 w-3.5" />
+              Search
             </button>
           </form>
         )}
 
-        {/* Mobile Drawer Navigation */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="space-y-3 border-t border-[var(--border-color)] py-4 lg:hidden">
-            <div className="grid grid-cols-2 gap-2">
-              {[...PRIMARY_NAV_LINKS, ...RESOURCES_LINKS].map((link) => (
+          <div className="mt-2 rounded-3xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
+            <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#0F172A]">
+              {NAV_LINKS.map((link) => (
                 <button
                   key={link.id}
                   type="button"
@@ -252,62 +200,70 @@ export default function Navbar({
                     onNavigate(link.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`rounded-xl px-3 py-2 text-left text-xs font-semibold ${
-                    currentPage === link.id
-                      ? 'bg-[var(--accent)] font-bold text-[var(--accent-ink)]'
-                      : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)]'
+                  className={`rounded-xl px-3 py-2.5 text-left ${
+                    link.match.includes(currentPage)
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'bg-slate-100/80 text-[#0F172A]'
                   }`}
                 >
                   {link.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate('career-tools');
+                  setMobileMenuOpen(false);
+                }}
+                className="col-span-2 rounded-xl bg-violet-50 px-3 py-2.5 text-left text-violet-700"
+              >
+                Career Tools (7 Advanced Features)
+              </button>
             </div>
-            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-color)] pt-3">
-              {session ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={goDashboard}
-                    className="btn-accent flex-1 rounded-xl py-2 text-xs font-bold capitalize"
-                  >
-                    {session.role} Portal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onLogout();
-                      setMobileMenuOpen(false);
-                    }}
-                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--text-main)]"
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigate('login');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2 text-xs font-semibold text-[var(--text-main)]"
-                  >
-                    Login
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigate('signup');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="btn-accent flex-1 rounded-xl py-2 text-xs font-bold"
-                  >
-                    Sign Up
-                  </button>
-                </>
-              )}
-            </div>
+            {session ? (
+              <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3">
+                <button
+                  type="button"
+                  onClick={goDashboard}
+                  className="flex-1 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] py-2 text-xs font-semibold text-white capitalize"
+                >
+                  {session.role} Portal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onLogout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('login');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex-1 rounded-full border border-slate-300 bg-white py-2 text-xs font-semibold text-[#0F172A]"
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('signup');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex-1 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] py-2 text-xs font-semibold text-white"
+                >
+                  Create profile →
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

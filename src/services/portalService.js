@@ -37,13 +37,20 @@ function writeStore(key, value) {
   }
 }
 
+function mergeMissing(stored, defaults, idField) {
+  if (!Array.isArray(stored) || stored.length === 0) return defaults;
+  const existingIds = new Set(stored.map((item) => item?.[idField]));
+  const missing = defaults.filter((item) => !existingIds.has(item?.[idField]));
+  return missing.length ? [...stored, ...missing] : stored;
+}
+
 export function loadInitialDatabase() {
   return {
     students: readStore(DB_KEYS.students, INITIAL_STUDENTS),
     recruiters: readStore(DB_KEYS.recruiters, INITIAL_RECRUITERS),
-    companies: readStore(DB_KEYS.companies, INITIAL_COMPANIES),
+    companies: mergeMissing(readStore(DB_KEYS.companies, INITIAL_COMPANIES), INITIAL_COMPANIES, 'company_id'),
     categories: readStore(DB_KEYS.categories, INITIAL_CATEGORIES),
-    jobs: readStore(DB_KEYS.jobs, INITIAL_JOBS),
+    jobs: mergeMissing(readStore(DB_KEYS.jobs, INITIAL_JOBS), INITIAL_JOBS, 'job_id'),
     applications: readStore(DB_KEYS.applications, INITIAL_APPLICATIONS),
     savedByStudent: readStore(DB_KEYS.savedMap, { 'stu-001': ['job-205'] }),
     recentByStudent: readStore(DB_KEYS.recentMap, { 'stu-001': ['job-201', 'job-202'] }),

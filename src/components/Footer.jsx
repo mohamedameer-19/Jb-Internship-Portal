@@ -3,46 +3,36 @@ import { ArrowUpRight, Github, Globe, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer({ onNavigate, companiesCount, activeRolesCount }) {
   return (
-    <footer className="mt-12 border-t border-[#812BFF]/45 bg-[#0e0e24]/95 shadow-[0_-14px_40px_-20px_rgba(129,43,255,0.42)]">
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
+    <footer className="mt-10 border-t border-indigo-200/70 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="btn-press flex items-center gap-2.5 text-left"
+              className="btn-press flex items-center gap-2 text-left"
             >
-              <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-                <defs>
-                  <linearGradient id="thiranx-footer-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#1677FF" />
-                    <stop offset="52%" stopColor="#812BFF" />
-                    <stop offset="100%" stopColor="#E02BFF" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
-                  fill="url(#thiranx-footer-mark)"
-                />
-              </svg>
               <div>
-                <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white">
-                  THIRANX
+                <span className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A]">
+                  THIRAN
+                  <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+                    X
+                  </span>
                 </span>
-                <p className="text-[11px] font-semibold text-[var(--accent-text)]">
+                <p className="text-[11px] font-semibold text-[#5B21B6]">
                   Your Success Starts Here.
                 </p>
               </div>
             </button>
-            <p className="max-w-sm text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="max-w-sm text-xs leading-relaxed text-[#475569]">
               Verified job and internship portal connecting students, freshers, and companies with transparent stipends, smart eligibility matching, and real-time hiring tracking.
             </p>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[var(--text-secondary)]">
-              <span className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#334155]">
+              <span className="rounded-full border border-indigo-100 bg-[#F5F6FF] px-3 py-1">
                 {companiesCount} Verified Employers
               </span>
-              <span className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1">
+              <span className="rounded-full border border-indigo-100 bg-[#F5F6FF] px-3 py-1">
                 {activeRolesCount} Active Roles
               </span>
             </div>
@@ -50,10 +40,10 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
 
           {/* Explore Links */}
           <div className="space-y-3 lg:col-span-2">
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
               Explore
             </h3>
-            <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+            <ul className="space-y-2 text-xs text-[#475569]">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'jobs', label: 'Explore Jobs' },
@@ -65,7 +55,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-[#4F46E5]"
                   >
                     {item.label} <ArrowUpRight className="h-3 w-3" />
                   </button>
@@ -76,10 +66,10 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
 
           {/* Company & Legal */}
           <div className="space-y-3 lg:col-span-3">
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
               Company &amp; Legal
             </h3>
-            <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+            <ul className="space-y-2 text-xs text-[#475569]">
               {[
                 { id: 'about', label: 'About Us' },
                 { id: 'contact', label: 'Contact Us' },
@@ -90,7 +80,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    className="transition-colors hover:text-[var(--accent-text)]"
+                    className="transition-colors hover:text-[#4F46E5]"
                   >
                     {item.label}
                   </button>
@@ -101,21 +91,21 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
 
           {/* Portals & Social Media */}
           <div className="space-y-3 lg:col-span-3">
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-main)]">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
               Portals &amp; Connect
             </h3>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => onNavigate('login')}
-                className="inline-flex h-9 items-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+                className="inline-flex h-9 items-center rounded-full border border-indigo-200/80 bg-white px-4 text-xs font-semibold text-[#0F172A] transition-colors hover:border-indigo-400 hover:text-[#4F46E5]"
               >
                 Portal Login
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('signup')}
-                className="btn-accent inline-flex h-9 items-center rounded-xl px-4 text-xs font-bold"
+                className="btn-accent inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white"
               >
                 Create Account
               </button>
@@ -134,7 +124,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
                   rel="noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-indigo-100 bg-[#F5F6FF] text-[#475569] transition-colors hover:border-indigo-300 hover:text-[#4F46E5]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -143,9 +133,9 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-color)] pt-6 text-[11px] text-[var(--text-secondary)] sm:flex-row sm:items-center">
-          <p>© 2026 Thiran X — Your Success Starts Here.</p>
-          <p>Built with React.js, Tailwind CSS, and Role-Based Portal Architecture.</p>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-indigo-100 pt-5 text-[11px] text-[#64748B] sm:flex-row sm:items-center">
+          <p>© 2026 THIRANX — Your Success Starts Here.</p>
+          <p>OPPORTUNITY · SKILLS · PEOPLE · A BRIGHTER TOMORROW</p>
         </div>
       </div>
     </footer>
