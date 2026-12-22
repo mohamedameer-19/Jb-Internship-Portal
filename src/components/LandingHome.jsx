@@ -69,6 +69,7 @@ export default function LandingHome({
           src="/images/linen-hero-portal.webp"
           alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRANX portal"
           aria-hidden="true"
+          decoding="async"
           className="pointer-events-none hidden h-full w-full select-none object-cover object-center lg:block"
         />
 

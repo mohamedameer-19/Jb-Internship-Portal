@@ -16,7 +16,7 @@ export const STORYBOARD_CHAPTERS = [
     endSec: 3,
     title: 'Brand Introduction',
     caption: 'Logo animation with futuristic visuals and ambient lift.',
-    image: '/images/about-video-poster.jpg',
+    image: '/images/hd-jobs-scene.webp',
     overlayHeading: 'THIRANX',
     overlaySub: 'Your Success Starts Here',
   },
@@ -38,7 +38,7 @@ export const STORYBOARD_CHAPTERS = [
     endSec: 10,
     title: 'Explore',
     caption: 'Show companies, jobs & internships with smooth 3D motion.',
-    image: '/images/hero-companies-scene.jpg',
+    image: '/images/hd-jobs-scene.webp',
     overlayHeading: 'Top Verified Companies',
     overlaySub: 'Google · Microsoft · Amazon · TCS & verified partners',
   },
@@ -49,7 +49,7 @@ export const STORYBOARD_CHAPTERS = [
     endSec: 14,
     title: 'Grow',
     caption: 'Show journey: apply, learn, grow and key features.',
-    image: '/images/hero-jobs-scene.jpg',
+    image: '/images/linen-hero-portal.webp',
     overlayHeading: 'Check Fit & Track Live',
     overlaySub: 'Eligibility checker, skill gaps & 5-stage tracker',
   },
@@ -60,7 +60,7 @@ export const STORYBOARD_CHAPTERS = [
     endSec: 18,
     title: 'Final Reveal',
     caption: 'Your brighter career launchpad awaits on THIRANX.',
-    image: '/images/hero-internships-scene.jpg',
+    image: '/images/hd-jobs-scene.webp',
     overlayHeading: 'THIRANX',
     overlaySub: 'Find work that moves you forward.',
   },
@@ -165,17 +165,15 @@ export default function IntroVideoPlayer({
         )}
       </div>
 
-      {/* Dynamic Chapter Overlay Text (shown during playback past intro poster) */}
-      {elapsed >= 3 && (
-        <div className="pointer-events-none absolute inset-x-6 bottom-16 text-center sm:inset-x-auto sm:bottom-20 sm:left-10 sm:text-left">
-          <p className="font-display text-2xl font-extrabold text-white drop-shadow-md sm:text-4xl">
-            {activeChapter.overlayHeading}
-          </p>
-          <p className="mt-1 text-xs font-medium text-indigo-100 drop-shadow sm:text-sm">
-            {activeChapter.overlaySub}
-          </p>
-        </div>
-      )}
+      {/* Dynamic Chapter Overlay Text (crisp live vector text for every chapter) */}
+      <div className="pointer-events-none absolute inset-x-6 bottom-16 text-center sm:inset-x-auto sm:bottom-20 sm:left-10 sm:text-left">
+        <p className="font-display text-2xl font-extrabold text-white drop-shadow-md sm:text-4xl">
+          {activeChapter.overlayHeading}
+        </p>
+        <p className="mt-1 text-xs font-medium text-indigo-100 drop-shadow sm:text-sm">
+          {activeChapter.overlaySub}
+        </p>
+      </div>
 
       {/* Center Play Overlay when paused */}
       {!playing && (
