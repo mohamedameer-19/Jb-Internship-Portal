@@ -81,7 +81,7 @@ export default function LandingHome({
 
         {/* 1. FLOATING ROUNDED NAVIGATION BAR */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
-          <div className="flex items-center justify-between rounded-full border border-white/60 bg-white/18 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
+          <div className="flex items-center justify-between px-2 py-2.5 sm:px-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}

@@ -43,9 +43,9 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 pb-2 sm:px-6 lg:px-8">
+    <header className="relative z-40 px-4 pt-3 pb-2 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <div className="flex items-center justify-between gap-4 rounded-full border border-white/60 bg-white/18 px-5 py-2.5 shadow-[0_12px_32px_-14px_rgba(79,70,229,0.16)] backdrop-blur-xl sm:px-7">
+        <div className="flex items-center justify-between gap-4 px-2 py-2.5 sm:px-4">
           {/* THIRANX Logo */}
           <button
             type="button"
