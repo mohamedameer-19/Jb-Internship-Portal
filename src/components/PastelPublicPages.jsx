@@ -170,6 +170,10 @@ export function PastelExploreJobsPage({
           alt="Job seeker walking toward futuristic opportunities portal"
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-full w-[58%] select-none object-cover object-right lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+          }}
         />
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
@@ -352,7 +356,7 @@ export function PastelExploreJobsPage({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {displayedActive.map((job) => {
               const isSaved = savedIds.includes(job.job_id);
               return (
@@ -545,6 +549,7 @@ export function PastelExploreInternshipsPage({
   }, [enriched, query, locationFilter, categoryFilter, durationFilter, stipendFilter, workMode]);
 
   const activeInternships = internships.filter((j) => !j.expired);
+  const expiredInternships = internships.filter((j) => j.expired);
   const displayed = showAll ? activeInternships : activeInternships.slice(0, 4);
 
   return (
@@ -556,6 +561,10 @@ export function PastelExploreInternshipsPage({
           alt="Student walking toward internship mentorship portal"
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-full w-[58%] select-none object-cover object-right lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+          }}
         />
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
@@ -710,6 +719,30 @@ export function PastelExploreInternshipsPage({
           </button>
         </div>
 
+        {displayed.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-indigo-200 bg-white/80 p-10 text-center">
+            <p className="font-display text-base font-bold text-[#0F172A]">
+              No matching internships found
+            </p>
+            <p className="mt-1 text-xs text-[#64748B]">
+              Try resetting search, duration, stipend, or work mode filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setLocationFilter('');
+                setCategoryFilter('all');
+                setDurationFilter('all');
+                setStipendFilter('all');
+                setWorkMode('all');
+              }}
+              className="btn-accent mt-4 rounded-full px-5 py-2 text-xs font-semibold text-white"
+            >
+              Reset all filters
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {displayed.map((intern) => {
             const isSaved = savedIds.includes(intern.job_id);
@@ -804,7 +837,42 @@ export function PastelExploreInternshipsPage({
             );
           })}
         </div>
+        )}
       </section>
+
+      {expiredInternships.length > 0 && (
+        <section className="space-y-3 rounded-3xl border border-rose-200/80 bg-white/80 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="inline-flex items-center gap-2 font-display text-sm font-bold text-rose-700">
+              <CalendarClock className="h-4 w-4" /> Expired Internships Detected ({expiredInternships.length})
+            </h3>
+            <span className="rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-semibold text-rose-700">
+              Applications blocked automatically
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {expiredInternships.map((intern) => (
+              <div
+                key={intern.job_id}
+                onClick={() => onOpenOpportunity(intern)}
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-rose-50/40 p-4"
+              >
+                <div className="min-w-0">
+                  <p className="truncate font-display text-sm font-bold text-[#0F172A]">
+                    {intern.title}
+                  </p>
+                  <p className="text-xs text-[#64748B]">
+                    {intern.company?.name} · Closed {intern.expiry_date}
+                  </p>
+                </div>
+                <span className="status-red shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold">
+                  Expired
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -817,6 +885,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
   const [trust, setTrust] = useState('all');
   const [showAll, setShowAll] = useState(true);
   const [modalChapter, setModalChapter] = useState(null);
+  const gridRef = useRef(null);
 
   const ordered = useMemo(() => {
     const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
@@ -843,6 +912,10 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
           alt="Verified companies floating over futuristic city"
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-full w-[56%] select-none object-cover object-right lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+          }}
         />
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
@@ -876,6 +949,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
               </label>
               <button
                 type="button"
+                onClick={() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 className="btn-press inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-6px_rgba(79,70,229,0.52)] hover:brightness-105 sm:text-[13px]"
               >
                 Search Companies <ArrowRight className="h-3.5 w-3.5" />
@@ -904,7 +978,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
       </section>
 
       {/* FEATURED COMPANIES GRID */}
-      <section className="space-y-4">
+      <section ref={gridRef} className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
@@ -941,6 +1015,26 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
           </button>
         </div>
 
+        {displayed.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-indigo-200 bg-white/80 p-10 text-center">
+            <p className="font-display text-base font-bold text-[#0F172A]">
+              No matching companies found
+            </p>
+            <p className="mt-1 text-xs text-[#64748B]">
+              Try resetting search keywords or verification status filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setTrust('all');
+              }}
+              className="btn-accent mt-4 rounded-full px-5 py-2 text-xs font-semibold text-white"
+            >
+              Reset all filters
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {displayed.map((c) => {
             const jobCount = Math.max(
@@ -982,7 +1076,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
 
                 <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-[#334155]">
                   <span>
-                    {jobCount} Jobs <span className="mx-1 text-slate-300">·</span> {internCount} Internships
+                    {jobCount} Jobs <span className="mx-1 text-slate-400">·</span> {internCount} Internships
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#4F46E5]" />
                 </div>
@@ -990,6 +1084,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
             );
           })}
         </div>
+        )}
       </section>
 
       {/* THIRANX INTRODUCTION VIDEO STORYBOARD (15–20 SECONDS) */}
@@ -1017,7 +1112,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
               </div>
               <div className="space-y-1 p-3">
                 <p className="text-[11px] font-bold text-[#0F172A]">
-                  {ch.range} <span className="text-slate-300">|</span> {ch.title}
+                  {ch.range} <span className="text-slate-400">|</span> {ch.title}
                 </p>
                 <p className="line-clamp-2 text-[11px] leading-snug text-[#64748B]">
                   {ch.caption}
@@ -1055,17 +1150,9 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
 }
 
 /* ============================================================================
- * ABOUT US PAGE — Exact Pastel Reference Design + Live Showcase Video Player
+ * ABOUT US PAGE — Pastel Reference Design (No Video)
  * ========================================================================== */
 export function PastelAboutUsPage({ onNavigate }) {
-  const playerSectionRef = useRef(null);
-  const [playTrigger, setPlayTrigger] = useState(false);
-
-  const handleWatchVideo = () => {
-    setPlayTrigger(true);
-    playerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-
   return (
     <div className="space-y-8 pb-12">
       {/* HERO BANNER */}
@@ -1075,6 +1162,10 @@ export function PastelAboutUsPage({ onNavigate }) {
           alt="Connecting students, job seekers, and recruiters"
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-full w-[58%] select-none object-cover object-right lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 18%)',
+          }}
         />
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-12">
@@ -1102,13 +1193,10 @@ export function PastelAboutUsPage({ onNavigate }) {
               </button>
               <button
                 type="button"
-                onClick={handleWatchVideo}
+                onClick={() => onNavigate('career-tools')}
                 className="btn-secondary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
               >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-100 text-[#4F46E5]">
-                  <Play className="ml-0.5 h-3 w-3 fill-[#4F46E5]" />
-                </span>
-                Watch Video
+                Explore Career Tools
               </button>
             </div>
           </div>
@@ -1161,11 +1249,6 @@ export function PastelAboutUsPage({ onNavigate }) {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* FULL-WIDTH INTERACTIVE VIDEO PLAYER BANNER */}
-      <section ref={playerSectionRef}>
-        <IntroVideoPlayer autoPlay={playTrigger} />
       </section>
 
       {/* PRESERVED MISSION, VISION, GUARANTEE & AUDIENCE PILLARS */}

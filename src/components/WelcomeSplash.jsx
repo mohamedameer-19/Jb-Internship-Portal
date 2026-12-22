@@ -7,9 +7,9 @@ import {
 } from 'lucide-react';
 
 const INTRO_CARDS = [
-  { id: 'jobs', label: 'JOBS', icon: Briefcase, delayClass: 'splash-card-1', ring: 'border-sky-400/50 bg-sky-500/15 text-sky-400' },
-  { id: 'internships', label: 'INTERNSHIPS', icon: GraduationCap, delayClass: 'splash-card-2', ring: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-400' },
-  { id: 'companies', label: 'COMPANIES', icon: Building2, delayClass: 'splash-card-3', ring: 'border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-400' },
+  { id: 'jobs', label: 'JOBS', icon: Briefcase, delayClass: 'splash-card-1', ring: 'border-sky-400/50 bg-sky-500/12 text-sky-600' },
+  { id: 'internships', label: 'INTERNSHIPS', icon: GraduationCap, delayClass: 'splash-card-2', ring: 'border-emerald-400/50 bg-emerald-500/12 text-emerald-600' },
+  { id: 'companies', label: 'COMPANIES', icon: Building2, delayClass: 'splash-card-3', ring: 'border-fuchsia-400/50 bg-fuchsia-500/12 text-fuchsia-600' },
 ];
 
 export default function WelcomeSplash({ onEnter }) {
@@ -36,14 +36,14 @@ export default function WelcomeSplash({ onEnter }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Thiran X"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080817]/68 px-6 text-[var(--text-main)] backdrop-blur-xl transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EEF0FD]/82 px-6 text-[#0F172A] backdrop-blur-xl transition-opacity duration-400 ${
         phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{
         backdropFilter: 'blur(22px) saturate(140%)',
         WebkitBackdropFilter: 'blur(22px) saturate(140%)',
         backgroundImage:
-          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(59, 130, 246, 0.22), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(168, 85, 247, 0.24), transparent 60%)',
+          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.25), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.26), transparent 60%)',
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
@@ -62,14 +62,14 @@ export default function WelcomeSplash({ onEnter }) {
               fill="url(#thiranx-splash-mark)"
             />
           </svg>
-          <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-white sm:text-3xl">
+          <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-[#0F172A] sm:text-3xl">
             THIRANX
           </span>
         </div>
 
         {/* Frame 3: Headline */}
         <div className="space-y-1.5">
-          <h1 className="splash-h1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="splash-h1 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
             FIND THE WORK THAT
           </h1>
           <p className="splash-h2 text-gradient-brand font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
@@ -97,7 +97,7 @@ export default function WelcomeSplash({ onEnter }) {
                 <div className={`flex h-12 w-12 items-center justify-center rounded-full border ${card.ring}`}>
                   <Icon className="h-6 w-6" />
                 </div>
-                <span className="mt-4 font-display text-lg font-extrabold tracking-wide text-white">
+                <span className="mt-4 font-display text-lg font-extrabold tracking-wide text-[#0F172A]">
                   {card.label}
                 </span>
                 <div className="mt-4 flex flex-col items-center gap-1.5">
