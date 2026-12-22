@@ -592,57 +592,24 @@ export function PastelExploreInternshipsPage({
   return (
     <div className="space-y-8 pb-12">
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
-      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F4F2FF] via-[#EEF1FF] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
-        {/* Seamless enhanced transparent-edge PNG of uploaded Internships scene (girl + X backpack + ringed planet + portal) */}
+      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F4F2FF] via-[#EEF1FF] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
+        {/* Full uncropped enhanced PNG of uploaded Internships scene (girl + X backpack + ringed planet + portal) */}
         <img
           src="/images/hero-internships-scene-hd.png"
           alt="Student with ponytail and X backpack facing internship mentorship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute top-0 right-0 hidden h-full w-[64%] select-none object-cover object-center lg:block"
+          className="pointer-events-none absolute top-0 right-0 bottom-0 hidden h-full w-auto max-w-full select-none object-contain object-right lg:block"
           style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
-            filter: 'contrast(1.05) saturate(1.08)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
+            filter: 'contrast(1.06) saturate(1.08)',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F2FF] via-[#EEF1FF]/55 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-[#F4F2FF] via-[#EEF1FF]/55 to-transparent lg:block"
         />
-
-        {/* Crisp Live Vector Glass Cards covering blurry baked-in screenshot cards (Desktop) */}
-        <div className="pointer-events-none hidden lg:block">
-          <div className="absolute top-[7%] right-[32%] z-10 flex w-[166px] rotate-[13deg] items-center gap-2.5 rounded-2xl border border-white bg-white/95 px-3.5 py-3 shadow-[0_16px_34px_-12px_rgba(79,70,229,0.28)] backdrop-blur-xl">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4F46E5] text-white">
-              <Briefcase className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="font-display text-xs font-extrabold text-[#0F172A]">Learn</p>
-              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
-            </div>
-          </div>
-
-          <div className="absolute top-[14%] right-[1.2%] z-10 flex w-[176px] -rotate-[15deg] items-center gap-2.5 rounded-2xl border border-white bg-white/95 px-3.5 py-3 shadow-[0_16px_34px_-12px_rgba(79,70,229,0.28)] backdrop-blur-xl">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#4F46E5] text-white">
-              <Users className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="font-display text-xs font-extrabold text-[#0F172A]">Get Mentored</p>
-              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
-            </div>
-          </div>
-
-          <div className="absolute top-[41%] right-[1.6%] z-10 flex w-[184px] -rotate-[11deg] items-center gap-2.5 rounded-2xl border border-white bg-white/95 px-3.5 py-3 shadow-[0_16px_34px_-12px_rgba(79,70,229,0.28)] backdrop-blur-xl">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
-              <Target className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="font-display text-xs font-extrabold text-[#0F172A]">Build Experience</p>
-              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
-            </div>
-          </div>
-        </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
