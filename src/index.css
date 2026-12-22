@@ -5,8 +5,10 @@
   :root,
   [data-theme='dark'] {
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Space Grotesk', 'Inter', sans-serif;
     --font-script: 'Caveat', cursive;
+    --font-brush: 'Kaushan Script', 'Caveat', cursive;
+    --font-serif-editorial: 'Lora', Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     /* THIRANX Futuristic Midnight Navy + Electric Blue / Violet / Magenta */
@@ -108,6 +110,14 @@
 
   .font-script {
     font-family: var(--font-script);
+  }
+
+  .font-brush {
+    font-family: var(--font-brush);
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif-editorial);
   }
 
   .text-gradient-brand {

@@ -130,11 +130,7 @@ class PageErrorBoundary extends React.Component {
 }
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    const clean = window.location.pathname.replace(/\/+$/, '') || '/';
-    return clean === '/';
-  });
+  const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -184,6 +180,7 @@ export default function App() {
     query: '',
     location: '',
     category: 'all',
+    workMode: 'all',
   });
   const [toast, setToast] = useState(null);
 
@@ -370,15 +367,16 @@ export default function App() {
 
   // Public Search & Navigation Helpers
   const handleQuickSearch = (query) => {
-    setPublicSearchFilters({ query, location: '', category: 'all' });
+    setPublicSearchFilters({ query, location: '', category: 'all', workMode: 'all' });
     navigate('jobs');
   };
 
-  const handleLaunchSearch = ({ query, location, city, category, type }) => {
+  const handleLaunchSearch = ({ query, location, city, category, type, workMode }) => {
     setPublicSearchFilters({
       query: query || '',
       location: location || (city && city !== 'All' ? city : ''),
       category: category || 'all',
+      workMode: workMode || 'all',
     });
     navigate(type === 'internship' ? 'internships' : 'jobs');
   };
@@ -750,6 +748,34 @@ export default function App() {
     companies.find((c) => c.company_id === selectedCompanyId) || companies[0];
   const selectedJob = jobs.find((j) => j.job_id === selectedJobId) || jobs[0];
 
+  // Exact full-screen pastel reference homepage on '/' (keeps all other pages intact)
+  if (page === 'home') {
+    return (
+      <div className="min-h-screen bg-[#ECEEFE] text-[#0F172A]">
+        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+        <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
+          <HomePage
+            student={activeStudent}
+            session={session}
+            onLogout={handleLogout}
+            companies={companies}
+            categories={categories}
+            jobs={jobs}
+            applications={applications}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onNavigate={navigate}
+            onOpenOpportunity={handleOpenOpportunity}
+            onOpenCompany={handleOpenCompany}
+            onLaunchSearch={handleLaunchSearch}
+            onApply={handleApply}
+          />
+        </PageErrorBoundary>
+        {toastNode}
+      </div>
+    );
+  }
+
   // Public Website Shell (Consistent Header + Container + Footer)
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
@@ -784,23 +810,6 @@ export default function App() {
               Open {session.role} Portal →
             </button>
           </div>
-        )}
-
-        {page === 'home' && (
-          <HomePage
-            student={activeStudent}
-            companies={companies}
-            categories={categories}
-            jobs={jobs}
-            applications={applications}
-            savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            onNavigate={navigate}
-            onOpenOpportunity={handleOpenOpportunity}
-            onOpenCompany={handleOpenCompany}
-            onLaunchSearch={handleLaunchSearch}
-            onApply={handleApply}
-          />
         )}
 
         {page === 'jobs' && (
