@@ -17,7 +17,7 @@ export const STORYBOARD_CHAPTERS = [
     title: 'Brand Introduction',
     caption: 'Logo animation with futuristic visuals and ambient lift.',
     image: '/images/hd-jobs-scene.webp',
-    overlayHeading: 'THIRANX',
+    overlayHeading: 'THIRAN X',
     overlaySub: 'Your Success Starts Here',
   },
   {
@@ -59,9 +59,9 @@ export const STORYBOARD_CHAPTERS = [
     startSec: 14,
     endSec: 18,
     title: 'Final Reveal',
-    caption: 'Your brighter career launchpad awaits on THIRANX.',
+    caption: 'Your brighter career launchpad awaits on THIRAN X.',
     image: '/images/hd-jobs-scene.webp',
-    overlayHeading: 'THIRANX',
+    overlayHeading: 'THIRAN X',
     overlaySub: 'Find work that moves you forward.',
   },
 ];
@@ -156,7 +156,7 @@ export default function IntroVideoPlayer({
       {/* Top-left subtle THIRANX badge */}
       <div className="pointer-events-none absolute top-4 left-5 flex items-center gap-2">
         <span className="font-display text-sm font-extrabold tracking-tight text-white drop-shadow sm:text-base">
-          THIRAN<span className="text-sky-300">X</span>
+          THIRAN <span className="text-sky-300">X</span>
         </span>
         {elapsed > 0.2 && (
           <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">

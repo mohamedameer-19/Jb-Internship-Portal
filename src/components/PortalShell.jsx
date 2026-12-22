@@ -50,7 +50,7 @@ export default function PortalShell({
               </svg>
               <div>
                 <span className="font-display text-lg font-extrabold tracking-[0.12em]">
-                  THIRANX
+                  THIRAN X
                 </span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
                   {portalBadge}
@@ -159,7 +159,7 @@ export default function PortalShell({
               <div className="space-y-4 overflow-y-auto">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-lg font-extrabold tracking-[0.12em]">
-                    THIRANX
+                    THIRAN X
                   </span>
                   <button
                     type="button"

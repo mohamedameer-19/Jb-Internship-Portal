@@ -56,7 +56,7 @@ export default function Navbar({
             className="btn-press flex items-center text-left focus:outline-none"
           >
             <span className="font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-[22px]">
-              THIRAN
+              THIRAN{' '}
               <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
                 X
               </span>

@@ -403,7 +403,7 @@ export function StudentHomepage({
         <div className="space-y-6">
           <div className="anim-fade-up inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-main)]">
             <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-            THIRANX Opportunity-First Marketplace · {student.district}
+            THIRAN X Opportunity-First Marketplace · {student.district}
           </div>
 
           <div className="anim-fade-up anim-delay-1 space-y-3">

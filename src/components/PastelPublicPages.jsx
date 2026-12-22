@@ -1270,7 +1270,7 @@ export function PastelAboutUsPage({ onNavigate }) {
               </span>
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-[#475569] sm:text-[15px]">
-              THIRANX is a Job and Internship Portal designed to connect students, freshers, job seekers and recruiters through a centralized platform.
+              THIRAN X is a Job and Internship Portal designed to connect students, freshers, job seekers and recruiters through a centralized platform.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
@@ -1296,7 +1296,7 @@ export function PastelAboutUsPage({ onNavigate }) {
       <section className="grid grid-cols-1 gap-6 rounded-[28px] border border-white/65 bg-white/30 p-6 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:divide-x lg:divide-indigo-200/60">
         <div className="space-y-4">
           <h2 className="inline-flex items-center gap-2 font-display text-lg font-extrabold text-[#0F172A]">
-            <Sparkles className="h-4 w-4 text-[#4F46E5]" /> Why THIRANX?
+            <Sparkles className="h-4 w-4 text-[#4F46E5]" /> Why THIRAN X?
           </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
             {[

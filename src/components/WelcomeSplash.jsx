@@ -63,7 +63,7 @@ export default function WelcomeSplash({ onEnter }) {
             />
           </svg>
           <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-[#0F172A] sm:text-3xl">
-            THIRANX
+            THIRAN X
           </span>
         </div>
 
@@ -126,7 +126,7 @@ export default function WelcomeSplash({ onEnter }) {
                 : 'hover:scale-[1.01]'
             }`}
           >
-            <span>EXPLORE THIRANX</span>
+            <span>EXPLORE THIRAN X</span>
             <ArrowRight
               className={`h-4 w-4 transition-transform duration-500 ${
                 isHighlighted ? 'translate-x-1' : 'group-hover:translate-x-1'

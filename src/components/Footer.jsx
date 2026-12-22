@@ -15,7 +15,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
             >
               <div>
                 <span className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A]">
-                  THIRAN
+                  THIRAN{' '}
                   <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
                     X
                   </span>
@@ -134,7 +134,7 @@ export default function Footer({ onNavigate, companiesCount, activeRolesCount })
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-indigo-100 pt-5 text-[11px] text-[#64748B] sm:flex-row sm:items-center">
-          <p>© 2026 THIRANX — Your Success Starts Here.</p>
+          <p>© 2026 THIRAN X — Your Success Starts Here.</p>
           <p>OPPORTUNITY · SKILLS · PEOPLE · A BRIGHTER TOMORROW</p>
         </div>
       </div>

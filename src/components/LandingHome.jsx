@@ -31,10 +31,10 @@ const WORK_MODES = [
 ];
 
 const AVATARS = [
-  { src: '/images/linen-avatar-1.webp', alt: 'THIRANX member Priya' },
-  { src: '/images/linen-avatar-2.webp', alt: 'THIRANX member Arjun' },
-  { src: '/images/linen-avatar-3.webp', alt: 'THIRANX member Meera' },
-  { src: '/images/linen-avatar-4.webp', alt: 'THIRANX member Rohan' },
+  { src: '/images/linen-avatar-1.webp', alt: 'THIRAN X member Priya' },
+  { src: '/images/linen-avatar-2.webp', alt: 'THIRAN X member Arjun' },
+  { src: '/images/linen-avatar-3.webp', alt: 'THIRAN X member Meera' },
+  { src: '/images/linen-avatar-4.webp', alt: 'THIRAN X member Rohan' },
 ];
 
 export default function LandingHome({
@@ -67,7 +67,7 @@ export default function LandingHome({
         {/* High-resolution Linen-generated isolated 3D Portal Scene */}
         <img
           src="/images/linen-hero-portal.webp"
-          alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRANX portal"
+          alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRAN X portal"
           aria-hidden="true"
           decoding="async"
           className="pointer-events-none hidden h-full w-full select-none object-cover object-center lg:block"
@@ -88,7 +88,7 @@ export default function LandingHome({
               className="btn-press flex items-center text-left focus:outline-none"
             >
               <span className="font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-[22px]">
-                THIRAN
+                THIRAN{' '}
                 <span className="bg-gradient-to-br from-[#812BFF] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
                   X
                 </span>
@@ -459,7 +459,7 @@ export default function LandingHome({
           <div className="overflow-hidden rounded-3xl border border-white/90 bg-white/60 shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)]">
             <img
               src="/images/linen-hero-portal.webp"
-              alt="Young runner entering glowing THIRANX futuristic city portal"
+              alt="Young runner entering glowing THIRAN X futuristic city portal"
               className="h-[260px] w-full object-cover object-[78%_38%] sm:h-[340px]"
             />
           </div>
@@ -567,7 +567,7 @@ export default function LandingHome({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="How THIRANX works"
+          aria-label="How THIRAN X works"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
           onClick={() => setHowItWorksOpen(false)}
         >
@@ -578,10 +578,10 @@ export default function LandingHome({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700">
-                  <Sparkles className="h-3.5 w-3.5" /> THIRANX Platform Guide
+                  <Sparkles className="h-3.5 w-3.5" /> THIRAN X Platform Guide
                 </span>
                 <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0F172A]">
-                  How THIRANX Moves Your Career Forward
+                  How THIRAN X Moves Your Career Forward
                 </h2>
               </div>
               <button
@@ -599,7 +599,7 @@ export default function LandingHome({
                 {
                   step: '01 · EXPLORE',
                   title: 'Verified Employers Only',
-                  desc: 'Browse full-time roles and transparent stipends audited by the THIRANX trust team.',
+                  desc: 'Browse full-time roles and transparent stipends audited by the THIRAN X trust team.',
                   icon: ShieldCheck,
                 },
                 {
