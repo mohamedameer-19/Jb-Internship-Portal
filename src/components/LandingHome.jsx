@@ -6,6 +6,7 @@ import {
   Building2,
   CalendarClock,
   CheckCircle2,
+  Heart,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -16,6 +17,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Star,
   Target,
   Users,
   X,
@@ -26,6 +28,13 @@ const WORK_MODES = [
   { id: 'Remote', label: 'Remote', icon: Monitor },
   { id: 'Hybrid', label: 'Hybrid', icon: Users },
   { id: 'On-site', label: 'On-site', icon: Building2 },
+];
+
+const AVATARS = [
+  { src: '/images/linen-avatar-1.webp', alt: 'THIRANX member Priya' },
+  { src: '/images/linen-avatar-2.webp', alt: 'THIRANX member Arjun' },
+  { src: '/images/linen-avatar-3.webp', alt: 'THIRANX member Meera' },
+  { src: '/images/linen-avatar-4.webp', alt: 'THIRANX member Rohan' },
 ];
 
 export default function LandingHome({
@@ -53,20 +62,25 @@ export default function LandingHome({
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-[#F4F0FD] via-[#ECEEFE] to-[#E2E6FE] text-[#0F172A] lg:flex lg:items-center lg:justify-center">
-      {/* Desktop: exact 1440x1024 proportioned reference stage; Mobile/Tablet: clean vertical flow */}
+      {/* Desktop: exact 1440x1024 proportioned stage matching Linen reference; Mobile/Tablet: vertical flow */}
       <div className="relative mx-auto w-full max-w-[1440px] lg:aspect-[1440/1024] lg:overflow-hidden">
-        {/* Full-bleed desktop 3D Portal Scene Artwork */}
+        {/* High-resolution Linen-generated isolated 3D Portal Scene */}
         <img
-          src="/images/hero-thiranx-portal-scene.jpg"
+          src="/images/linen-hero-portal.webp"
           alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRANX portal"
           aria-hidden="true"
           className="pointer-events-none hidden h-full w-full select-none object-cover object-center lg:block"
         />
 
+        {/* Soft left atmospheric wash to guarantee crisp typography contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3EFFE]/72 via-[#EEF0FE]/45 to-transparent lg:block"
+        />
+
         {/* 1. FLOATING ROUNDED NAVIGATION BAR */}
         <header className="relative z-30 px-4 pt-4 sm:px-6 lg:absolute lg:top-[2.15%] lg:right-[2.5%] lg:left-[2.5%] lg:p-0">
           <div className="flex items-center justify-between rounded-full border border-white/95 bg-white/88 px-5 py-2.5 shadow-[0_14px_36px_-12px_rgba(79,70,229,0.2)] backdrop-blur-xl sm:px-7">
-            {/* Brand Logo */}
             <button
               type="button"
               onClick={() => onNavigate('home')}
@@ -80,7 +94,6 @@ export default function LandingHome({
               </span>
             </button>
 
-            {/* Center Navigation Links with vertical | separators */}
             <nav
               aria-label="Primary navigation"
               className="hidden items-center text-sm font-medium text-[#334155] md:flex"
@@ -122,7 +135,6 @@ export default function LandingHome({
               </button>
             </nav>
 
-            {/* Right Auth / CTA */}
             <div className="flex items-center gap-3 sm:gap-5">
               {session ? (
                 <div className="hidden items-center gap-2.5 sm:flex">
@@ -176,46 +188,19 @@ export default function LandingHome({
           {mobileMenuOpen && (
             <div className="mt-2 rounded-3xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
               <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#0F172A]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigate('jobs');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="rounded-xl bg-slate-100 px-3 py-2.5 text-left"
-                >
-                  Jobs
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigate('internships');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="rounded-xl bg-slate-100 px-3 py-2.5 text-left"
-                >
-                  Internships
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigate('companies');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="rounded-xl bg-slate-100 px-3 py-2.5 text-left"
-                >
-                  Companies
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigate('about');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="rounded-xl bg-slate-100 px-3 py-2.5 text-left"
-                >
-                  About Us
-                </button>
+                {['jobs', 'internships', 'companies', 'about'].map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate(id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="rounded-xl bg-slate-100 px-3 py-2.5 text-left capitalize"
+                  >
+                    {id === 'about' ? 'About Us' : id}
+                  </button>
+                ))}
               </div>
               {!session && (
                 <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3">
@@ -245,32 +230,95 @@ export default function LandingHome({
           )}
         </header>
 
-        {/* Interactive Click Targets aligned with the 3D Floating Cards on Desktop */}
-        <button
-          type="button"
-          onClick={() => onNavigate('jobs')}
-          title="Explore Dream Jobs"
-          aria-label="Dream Job opportunities"
-          className="hidden cursor-pointer rounded-2xl transition-transform hover:scale-[1.02] lg:absolute lg:top-[11.5%] lg:left-[50.4%] lg:z-20 lg:block lg:h-[14.5%] lg:w-[15%]"
-        />
-        <button
-          type="button"
-          onClick={() => onNavigate('career-tools')}
-          title="Skill Gap Analyzer & Career Tools"
-          aria-label="Skill Up Every Day"
-          className="hidden cursor-pointer rounded-2xl transition-transform hover:scale-[1.02] lg:absolute lg:top-[21%] lg:right-[2.2%] lg:z-20 lg:block lg:h-[13.5%] lg:w-[10.8%]"
-        />
-        <button
-          type="button"
-          onClick={() => onNavigate('internships')}
-          title="Explore Verified Internships"
-          aria-label="Grow without Limits"
-          className="hidden cursor-pointer rounded-2xl transition-transform hover:scale-[1.02] lg:absolute lg:top-[48.5%] lg:right-[3%] lg:z-20 lg:block lg:h-[13.5%] lg:w-[11.5%]"
-        />
+        {/* Crisp Interactive Glass Floating Cards & Handwritten Captions (Desktop) */}
+        <div className="pointer-events-none hidden lg:block">
+          {/* Card 1: Dream Job Loading... */}
+          <button
+            type="button"
+            onClick={() => onNavigate('jobs')}
+            className="hero-float-a pointer-events-auto absolute top-[12.2%] left-[50.5%] z-20 w-[212px] rotate-[6deg] cursor-pointer rounded-2xl border border-white/95 bg-white/86 p-3.5 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl transition-transform hover:scale-[1.03]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white shadow-sm">
+                <Briefcase className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-bold text-[#0F172A]">Dream Job</p>
+                <p className="text-[11px] font-medium text-[#64748B]">Loading...</p>
+              </div>
+            </div>
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-indigo-100">
+              <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-[#9333EA] via-[#6366F1] to-[#0EA5E9]" />
+            </div>
+          </button>
+
+          {/* Portal script: A Brighter You ♥ */}
+          <div className="absolute top-[22.2%] left-[78.2%] z-20 -rotate-6 text-center">
+            <p className="font-script text-[28px] font-bold leading-[0.95] text-[#1E1B4B]/90">
+              A Brighter
+              <br />
+              You
+            </p>
+            <Heart className="mx-auto mt-1 h-4 w-4 text-[#9333EA]" strokeWidth={2.2} />
+          </div>
+
+          {/* Card 2: Skill Up Every Day */}
+          <button
+            type="button"
+            onClick={() => onNavigate('career-tools')}
+            className="hero-float-b pointer-events-auto absolute top-[21.5%] right-[2.2%] z-20 flex w-[166px] -rotate-[12deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] backdrop-blur-xl transition-transform hover:scale-[1.04]"
+          >
+            <BarChart3 className="h-6 w-6 shrink-0 text-[#4F46E5]" />
+            <div className="leading-tight">
+              <p className="font-display text-xs font-bold text-[#0F172A]">Skill Up</p>
+              <p className="text-[11px] font-medium text-[#475569]">Every Day</p>
+            </div>
+          </button>
+
+          {/* Card 3: Grow without Limits */}
+          <button
+            type="button"
+            onClick={() => onNavigate('internships')}
+            className="hero-float-a pointer-events-auto absolute top-[49.5%] right-[3%] z-20 flex w-[176px] rotate-[4deg] cursor-pointer items-center gap-2.5 rounded-2xl border border-white/95 bg-white/90 px-4 py-3 text-left shadow-[0_18px_40px_-14px_rgba(79,70,229,0.25)] backdrop-blur-xl transition-transform hover:scale-[1.04]"
+          >
+            <Star className="h-6 w-6 shrink-0 fill-[#FACC15] text-[#F59E0B] drop-shadow-xs" />
+            <div className="leading-tight">
+              <p className="font-display text-xs font-bold text-[#0F172A]">Grow</p>
+              <p className="text-[11px] font-medium text-[#475569]">without Limits</p>
+            </div>
+          </button>
+
+          {/* Handwritten caption: Same You Bigger Opportunities ↗ */}
+          <div className="absolute top-[41%] left-[44.4%] z-20 -rotate-12 text-center">
+            <p className="font-script text-[22px] font-bold leading-[0.95] text-[#1E1B4B]/85">
+              Same You
+              <br />
+              Bigger Opportunities
+            </p>
+            <svg viewBox="0 0 40 24" className="absolute -top-3 -right-7 h-6 w-9 text-[#334155]" fill="none" aria-hidden="true">
+              <path d="M4 18 Q22 4 36 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M30 4 L37 8 L31 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+
+          {/* Handwritten caption bottom-right: Your Next Chapter Starts Here */}
+          <div className="absolute right-[3.8%] bottom-[4.2%] z-20 -rotate-12 text-center">
+            <svg viewBox="0 0 46 26" className="absolute top-6 -left-11 h-6 w-11 text-[#334155]" fill="none" aria-hidden="true">
+              <path d="M42 6 Q20 8 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M12 19 L4 20 L8 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p className="font-script text-[25px] font-bold leading-[0.96] text-[#1E1B4B]/90">
+              Your
+              <br />
+              Next Chapter
+              <br />
+              Starts Here
+            </p>
+          </div>
+        </div>
 
         {/* 2. LEFT HERO CONTENT */}
         <section className="relative z-20 px-5 pt-7 pb-6 sm:px-8 lg:absolute lg:top-[14.2%] lg:left-[4.7%] lg:w-[44.5%] lg:p-0">
-          {/* Small Label: MORE THAN JOBS */}
           <div className="inline-flex items-center gap-2 rounded-full border border-white bg-white/90 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#334155] shadow-[0_10px_24px_-10px_rgba(79,70,229,0.22)]">
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
               <path
@@ -282,7 +330,6 @@ export default function LandingHome({
             <span>MORE THAN JOBS</span>
           </div>
 
-          {/* Main Heading */}
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0F172A] sm:text-5xl xl:text-[3.55rem]">
             <span className="relative inline-block">
               Find work that
@@ -331,14 +378,12 @@ export default function LandingHome({
             <span>forward.</span>
           </h1>
 
-          {/* Editorial Description */}
           <p className="font-serif-editorial mt-4 max-w-[44ch] text-[15px] leading-[1.62] text-[#334155] sm:text-[17px]">
             Discover jobs and internships from trusted companies,
             <br className="hidden xl:inline" /> check your eligibility, and track your applications —
             <br className="hidden xl:inline" /> all in one place.
           </p>
 
-          {/* Feature Highlights */}
           <div className="mt-6 flex flex-wrap items-center divide-x divide-slate-300/85 text-xs font-medium text-[#1E293B] sm:text-[13px]">
             <div className="flex items-center gap-2.5 pr-4 sm:pr-5">
               <Zap className="h-4 w-4 shrink-0 fill-[#7C3AED] text-[#7C3AED]" />
@@ -366,7 +411,6 @@ export default function LandingHome({
             </div>
           </div>
 
-          {/* Primary & Secondary Buttons */}
           <div className="mt-6 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
@@ -386,16 +430,21 @@ export default function LandingHome({
             </button>
           </div>
 
-          {/* Trust Avatars + 10K+ Pill */}
+          {/* 4 Standalone High-Res Linen Portrait Avatars + 10K+ Pill */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <img
-              src="/images/hero-avatars.png"
-              alt="Job seeker avatars"
-              className="h-[42px] w-auto select-none object-contain"
-            />
-            <span className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#FBCFE8] to-[#E9D5FF] px-3 py-1.5 text-xs font-extrabold text-[#1E1B4B] ring-2 ring-white/90">
-              10K+
-            </span>
+            <div className="flex items-center">
+              {AVATARS.map((av) => (
+                <img
+                  key={av.src}
+                  src={av.src}
+                  alt={av.alt}
+                  className="-ml-2.5 h-10 w-10 rounded-full object-cover ring-2 ring-white first:ml-0 shadow-xs"
+                />
+              ))}
+              <span className="-ml-2 inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#FBCFE8] to-[#E9D5FF] px-3 text-xs font-extrabold text-[#1E1B4B] ring-2 ring-white shadow-xs">
+                10K+
+              </span>
+            </div>
             <p className="text-xs leading-snug font-medium text-[#475569]">
               Trusted by 10,000+
               <br />
@@ -408,9 +457,9 @@ export default function LandingHome({
         <div className="px-4 pb-6 sm:px-6 lg:hidden">
           <div className="overflow-hidden rounded-3xl border border-white/90 bg-white/60 shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)]">
             <img
-              src="/images/hero-thiranx-portal-scene.jpg"
+              src="/images/linen-hero-portal.webp"
               alt="Young runner entering glowing THIRANX futuristic city portal"
-              className="h-[260px] w-full object-cover object-[86%_38%] sm:h-[340px]"
+              className="h-[260px] w-full object-cover object-[78%_38%] sm:h-[340px]"
             />
           </div>
         </div>
@@ -422,7 +471,6 @@ export default function LandingHome({
             className="rounded-[26px] border border-white/95 bg-white/90 px-4 py-3.5 shadow-[0_22px_50px_-14px_rgba(79,70,229,0.22)] backdrop-blur-xl sm:px-6"
           >
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.28fr_1.05fr_1.35fr_auto] lg:items-center lg:gap-0">
-              {/* Column 1: Job or Internship */}
               <label className="flex cursor-text items-center gap-3.5 lg:pr-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDE9FE] text-[#6D28D9]">
                   <Briefcase className="h-4 w-4" />
@@ -441,7 +489,6 @@ export default function LandingHome({
                 </div>
               </label>
 
-              {/* Column 2: City or District */}
               <label className="flex cursor-text items-center gap-3.5 lg:border-l lg:border-slate-200/90 lg:px-6">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDE9FE] text-[#6D28D9]">
                   <MapPin className="h-4 w-4" />
@@ -460,7 +507,6 @@ export default function LandingHome({
                 </div>
               </label>
 
-              {/* Column 3: Work Mode */}
               <div className="flex items-center gap-3.5 lg:border-l lg:border-slate-200/90 lg:px-6">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDE9FE] text-[#6D28D9]">
                   <SlidersHorizontal className="h-4 w-4" />
@@ -492,7 +538,6 @@ export default function LandingHome({
                 </div>
               </div>
 
-              {/* Column 4: Search Button */}
               <div className="lg:pl-2">
                 <button
                   type="submit"
@@ -516,7 +561,7 @@ export default function LandingHome({
         </div>
       </div>
 
-      {/* How It Works Modal (when user clicks "How it works") */}
+      {/* How It Works Modal */}
       {howItWorksOpen && (
         <div
           role="dialog"

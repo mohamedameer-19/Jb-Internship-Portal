@@ -27,7 +27,7 @@ export const STORYBOARD_CHAPTERS = [
     endSec: 6,
     title: 'Discover',
     caption: 'Student enters opportunity world with floating job cards.',
-    image: '/images/hero-thiranx-portal-scene.jpg',
+    image: '/images/linen-hero-portal.webp',
     overlayHeading: 'Discover Verified Roles',
     overlaySub: 'Explore jobs and internships curated for your profile',
   },
