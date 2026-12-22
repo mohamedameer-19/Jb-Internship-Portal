@@ -601,14 +601,48 @@ export default function LandingHome({
           </div>
         </section>
 
-        {/* Mobile / Tablet 3D Artwork Preview */}
+        {/* Mobile / Tablet 3D Artwork Preview with Live Floating Glass Cards */}
         <div className="px-4 pb-6 sm:px-6 lg:hidden">
-          <div className="overflow-hidden rounded-3xl border border-white/90 bg-white/60 shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)]">
+          <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-white/60 shadow-[0_18px_40px_-14px_rgba(79,70,229,0.22)]">
             <img
               src="/images/linen-hero-portal.webp"
               alt="Young runner entering glowing THIRAN X futuristic city portal"
-              className="h-[260px] w-full object-cover object-[78%_38%] sm:h-[340px]"
+              className="h-[270px] w-full object-cover object-[76%_38%] sm:h-[350px]"
             />
+            <button
+              type="button"
+              onClick={() => onNavigate('jobs')}
+              className="hero-float-a absolute top-3 left-3 flex items-center gap-2 rounded-2xl border border-white/95 bg-white/88 px-3 py-2 text-left shadow-md backdrop-blur-md"
+            >
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
+                <Briefcase className="h-3.5 w-3.5" />
+              </div>
+              <div className="leading-tight">
+                <p className="font-display text-[11px] font-bold text-[#0F172A]">Dream Job</p>
+                <p className="text-[9px] font-medium text-[#64748B]">Verified Roles</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('career-tools')}
+              className="hero-float-b absolute top-3 right-3 flex items-center gap-2 rounded-2xl border border-white/95 bg-white/88 px-3 py-2 text-left shadow-md backdrop-blur-md"
+            >
+              <BarChart3 className="h-4 w-4 text-[#4F46E5]" />
+              <div className="leading-tight">
+                <p className="font-display text-[11px] font-bold text-[#0F172A]">Skill Up</p>
+                <p className="text-[9px] font-medium text-[#475569]">Every Day</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('internships')}
+              className="hero-float-a absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full border border-white/95 bg-white/90 px-3 py-1.5 text-left shadow-md backdrop-blur-md"
+            >
+              <Star className="h-3.5 w-3.5 fill-[#FACC15] text-[#F59E0B]" />
+              <span className="font-display text-[11px] font-bold text-[#0F172A]">
+                Grow without Limits
+              </span>
+            </button>
           </div>
         </div>
 
@@ -910,6 +944,69 @@ export default function LandingHome({
             </div>
           </section>
         )}
+
+        {/* SMART CAREER TOOLS QUICK HIGHLIGHTS */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+              <Zap className="h-5 w-5 text-[#7C3AED]" />
+              Smart Career Tools
+            </h2>
+            <button
+              type="button"
+              onClick={() => onNavigate('career-tools')}
+              className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+            >
+              Explore all tools <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                icon: ShieldCheck,
+                title: 'Verified Trust Profiles',
+                desc: 'Every employer is domain-checked with transparent ratings and active expiry detection.',
+                action: () => onNavigate('companies'),
+              },
+              {
+                icon: Target,
+                title: 'Eligibility & Smart Match',
+                desc: 'Instant 0–100% skill, CGPA, and batch fit score before you spend time applying.',
+                action: () => onNavigate('jobs'),
+              },
+              {
+                icon: BarChart3,
+                title: 'Skill Gap & Resume Lab',
+                desc: 'Spot missing job skills and get tailored learning & resume improvement tips.',
+                action: () => onNavigate('career-tools'),
+              },
+              {
+                icon: MapPin,
+                title: 'Local Opportunity Finder',
+                desc: 'Discover verified on-site, hybrid, and remote roles across your city and district.',
+                action: () => onNavigate('internships'),
+              },
+            ].map(({ icon: Icon, title, desc, action }) => (
+              <button
+                key={title}
+                type="button"
+                onClick={action}
+                className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-white/65 bg-white/42 p-5 text-left shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/62"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white shadow-xs">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-display text-base font-extrabold text-[#0F172A]">{title}</h3>
+                  <p className="text-xs leading-relaxed text-[#475569]">{desc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#4F46E5]">
+                  Open <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
 
       {/* How It Works Modal */}
