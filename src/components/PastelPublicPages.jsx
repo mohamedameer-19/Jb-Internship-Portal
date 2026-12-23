@@ -161,6 +161,19 @@ export function PastelExploreJobsPage({
     <div className="space-y-8 pb-12">
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+        {/* Ultra-HD 2K text-free 3D Portal Artwork */}
+        <img
+          src="/images/hd-jobs-scene.webp"
+          alt="Job seeker walking toward futuristic opportunities portal"
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-right lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[42%] bg-gradient-to-r from-[#F4F0FD]/55 via-[#EEF0FE]/22 to-transparent lg:block"
+        />
+
         {/* Crisp Live Transparent Glass Floating Cards (Desktop) */}
         <div className="pointer-events-none hidden lg:block">
           <div className="hero-float-a absolute top-[6%] right-[27%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/82 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
@@ -596,6 +609,19 @@ export function PastelExploreInternshipsPage({
     <div className="space-y-8 pb-12">
       {/* HERO BANNER — Unified Jobs Tab Theme */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
+        {/* Clean text-free native 3D girl illustration */}
+        <img
+          src="/images/hd-internships-girl-scene.jpg"
+          alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_34%] lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F0FD]/75 via-[#EEF0FE]/38 to-transparent lg:block"
+        />
+
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
         {/* Crisp Live Transparent Glass Floating Cards */}
         <div className="pointer-events-none hidden lg:block">
@@ -965,6 +991,18 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
     <div className="space-y-8 pb-12">
       {/* HERO BANNER — Unified Jobs Tab Theme */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
+        <img
+          src="/images/hd-companies-skyline.jpg"
+          alt="Verified companies futuristic pastel city skyline and arched portal"
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[76%_42%] lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F0FD]/75 via-[#EEF0FE]/38 to-transparent lg:block"
+        />
+
         {/* Crisp Live Vector Brand Cards */}
         <div className="pointer-events-none hidden lg:block">
           <div className="hero-float-a absolute top-[10%] right-[30%] z-10 flex items-center gap-2 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
@@ -1261,6 +1299,19 @@ export function PastelAboutUsPage({ onNavigate }) {
     <div className="space-y-8 pb-12">
       {/* HERO BANNER */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+        <img
+          src="/images/linen-hero-portal.webp"
+          alt="Connecting students, job seekers, and recruiters"
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_32%] lg:block"
+          style={{ filter: 'hue-rotate(10deg) brightness(1.02)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[54%] bg-gradient-to-r from-[#F4F0FD]/88 via-[#EEF0FE]/60 to-transparent lg:block"
+        />
+
         {/* Crisp Live Transparent Glass Floating Cards (Desktop) */}
         <div className="pointer-events-none hidden lg:block">
           <div className="hero-float-a absolute top-[12%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/30 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.22)] backdrop-blur-xl -rotate-2">
