@@ -555,11 +555,16 @@ export function PastelExploreInternshipsPage({
   const enriched = useEnrichedList(jobs, companies, applications, student);
 
   const internships = useMemo(() => {
+    const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
     const q = query.trim().toLowerCase();
     const loc = locationFilter.trim().toLowerCase();
     return enriched
       .filter((j) => j.is_internship)
-      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+      .sort((a, b) => {
+        const pDiff = (priority[a.company?.company_id] || 99) - (priority[b.company?.company_id] || 99);
+        if (pDiff !== 0) return pDiff;
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      })
       .filter((j) => {
         if (workMode !== 'all' && j.work_mode !== workMode) return false;
         if (categoryFilter !== 'all' && j.category !== categoryFilter) return false;
@@ -591,19 +596,6 @@ export function PastelExploreInternshipsPage({
 
   return (
     <div className="space-y-8 pb-12">
-      {/* ATTACHED INTERNSHIPS ARTWORK (exact unmodified asset) */}
-      <div className="overflow-hidden rounded-[32px] border border-white/75 bg-white shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
-        <img
-          src="/assets/internships-reference.jpg"
-          alt="THIRAN X Internships showcase — Gain real experience, Build your tomorrow"
-          width={2000}
-          height={1226}
-          decoding="async"
-          className="block h-auto w-full object-contain"
-          style={{ aspectRatio: '2000 / 1226' }}
-        />
-      </div>
-
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK (Clean text-free 3D girl artwork + live HTML/JSX UI) */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
         {/* Clean text-free native 3D girl illustration (strictly separate from live HTML text/search UI) */}
@@ -682,47 +674,53 @@ export function PastelExploreInternshipsPage({
             }}
             className="mt-7 max-w-4xl rounded-[26px] border border-white/55 bg-white/10 p-4 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.14)] sm:p-5"
           >
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.9fr_auto_auto] lg:items-center">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.25fr_0.82fr_auto_auto] lg:items-end">
               <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
                 <Search className="h-4 w-4 shrink-0 text-[#334155]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Internship title, role or skills"
+                  placeholder="Internship title, role, skills or company"
                   className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
                 />
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
-                <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
-                <input
-                  type="text"
-                  value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                  placeholder="All Locations"
-                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
-                />
-              </label>
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Location</span>
+                <label className="flex items-center gap-2 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
+                  <input
+                    type="text"
+                    value={locationFilter}
+                    onChange={(e) => setLocationFilter(e.target.value)}
+                    placeholder="All Locations"
+                    className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
+                  />
+                </label>
+              </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
-                {WORK_MODE_OPTIONS.map(({ id, label, icon: Icon }) => {
-                  const active = workMode === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setWorkMode((prev) => (prev === id ? 'all' : id))}
-                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
-                        active
-                          ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
-                          : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
-                      }`}
-                    >
-                      <Icon className="h-3 w-3" /> {label}
-                    </button>
-                  );
-                })}
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Work mode</span>
+                <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
+                  {WORK_MODE_OPTIONS.map(({ id, label, icon: Icon }) => {
+                    const active = workMode === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setWorkMode((prev) => (prev === id ? 'all' : id))}
+                        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                          active
+                            ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
+                            : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
+                        }`}
+                      >
+                        <Icon className="h-3 w-3" /> {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <button
