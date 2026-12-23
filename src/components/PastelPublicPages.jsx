@@ -956,10 +956,15 @@ export function PastelExploreInternshipsPage({
 }
 
 /* ============================================================================
- * COMPANIES DIRECTORY PAGE — Exact Pastel Reference Design + Video Storyboard
+ * COMPANIES DIRECTORY PAGE — Exact Pastel Reference Design
  * ========================================================================== */
 export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany }) {
   const [search, setSearch] = useState('');
+  const [locationFilter, setLocationFilter] = useState('all');
+  const [workMode, setWorkMode] = useState('all');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [industryFilter, setIndustryFilter] = useState('all');
+  const [sizeFilter, setSizeFilter] = useState('all');
   const [trust, setTrust] = useState('all');
   const [showAll, setShowAll] = useState(true);
   const gridRef = useRef(null);
@@ -969,53 +974,106 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
     return [...companies].sort((a, b) => (priority[a.company_id] || 99) - (priority[b.company_id] || 99));
   }, [companies]);
 
+  const locationOptions = useMemo(() => {
+    const set = new Set();
+    companies.forEach((c) => {
+      if (c.headquarters) set.add(c.headquarters);
+    });
+    jobs.forEach((j) => {
+      if (j.city) set.add(j.city);
+    });
+    return [...set].sort();
+  }, [companies, jobs]);
+
+  const categoryOptions = useMemo(() => {
+    const set = new Set();
+    jobs.forEach((j) => {
+      if (j.category) set.add(j.category);
+    });
+    return [...set].sort();
+  }, [jobs]);
+
+  const industryOptions = useMemo(() => {
+    const set = new Set();
+    companies.forEach((c) => {
+      const first = (c.industry || '').split('·')[0].trim();
+      if (first) set.add(first);
+    });
+    return [...set].sort();
+  }, [companies]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return ordered.filter((c) => {
       if (trust !== 'all' && c.verified_status !== trust) return false;
-      if (q && !`${c.name} ${c.industry} ${c.headquarters}`.toLowerCase().includes(q)) return false;
+      const compJobs = jobs.filter((j) => j.company_id === c.company_id && !j.is_archived && !isJobExpired(j.expiry_date));
+      if (q) {
+        const hay = [c.name, c.industry, c.headquarters, ...compJobs.map((j) => j.title)].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (locationFilter !== 'all') {
+        const locLow = locationFilter.toLowerCase();
+        const matchesHq = (c.headquarters || '').toLowerCase().includes(locLow);
+        const matchesJobCity = compJobs.some((j) => (j.city || '').toLowerCase().includes(locLow));
+        if (!matchesHq && !matchesJobCity) return false;
+      }
+      if (workMode !== 'all') {
+        if (compJobs.length > 0 && !compJobs.some((j) => j.work_mode === workMode)) return false;
+      }
+      if (categoryFilter !== 'all') {
+        if (!compJobs.some((j) => j.category === categoryFilter)) return false;
+      }
+      if (industryFilter !== 'all') {
+        const first = (c.industry || '').split('·')[0].trim();
+        if (first !== industryFilter) return false;
+      }
+      if (sizeFilter !== 'all') {
+        const total = Math.max(c.featured_count_jobs || 0, compJobs.length);
+        if (sizeFilter === 'startup' && total > 5) return false;
+        if (sizeFilter === 'mid' && (total < 2 || total > 12)) return false;
+        if (sizeFilter === 'enterprise' && total < 5) return false;
+      }
       return true;
     });
-  }, [ordered, search, trust]);
+  }, [ordered, jobs, search, trust, locationFilter, workMode, categoryFilter, industryFilter, sizeFilter]);
 
   const displayed = showAll ? filtered : filtered.slice(0, 4);
 
   return (
     <div className="space-y-8 pb-12">
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
         <img
-          src="/images/hd-jobs-scene.webp"
-          alt="Verified companies glowing city skyline"
+          src="/images/hd-companies-skyline.jpg"
+          alt="Verified companies futuristic pastel city skyline and arched portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[80%_30%] lg:block"
-          style={{ filter: 'hue-rotate(14deg) saturate(1.06) brightness(1.02)' }}
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[76%_42%] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[56%] bg-gradient-to-r from-[#F4F0FD]/90 via-[#EEF0FE]/65 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F0FD]/75 via-[#EEF0FE]/38 to-transparent lg:block"
         />
 
-        {/* Crisp Vector Brand Cards (Desktop) */}
+        {/* Crisp Live Vector Brand Cards matching uploaded mockup */}
         <div className="pointer-events-none hidden lg:block">
-          <div className="hero-float-a absolute top-[10%] right-[28%] z-10 flex items-center gap-2 rounded-2xl border border-white/75 bg-white/40 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
+          <div className="hero-float-a absolute top-[10%] right-[30%] z-10 flex items-center gap-2 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
             <PastelBrandLogo company={{ company_id: 'comp-google', name: 'Google' }} size="sm" />
             <span className="font-display text-xs font-extrabold text-[#0F172A]">Google</span>
           </div>
 
-          <div className="hero-float-b absolute top-[14%] right-[14%] z-10 flex items-center gap-2 rounded-2xl border border-white/75 bg-white/40 px-4 py-3 shadow-[0_16px_34px_-12px_rgba(79,70,229,0.25)] backdrop-blur-xl">
+          <div className="hero-float-b absolute top-[13%] right-[15%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/90 px-4 py-3 shadow-[0_16px_34px_-12px_rgba(79,70,229,0.25)] backdrop-blur-xl">
             <PastelBrandLogo company={{ company_id: 'comp-microsoft', name: 'Microsoft' }} size="sm" />
-            <span className="font-display text-xs font-extrabold text-[#0F172A]">Microsoft</span>
+            <span className="font-display text-sm font-extrabold text-[#0F172A]">Microsoft</span>
           </div>
 
-          <div className="hero-float-a absolute top-[20%] right-[3%] z-10 flex items-center gap-2 rounded-2xl border border-white/75 bg-white/40 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-6">
+          <div className="hero-float-a absolute top-[18%] right-[3%] z-10 flex items-center gap-2 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-6">
             <PastelBrandLogo company={{ company_id: 'comp-amazon', name: 'Amazon' }} size="sm" />
             <span className="font-display text-xs font-extrabold text-[#0F172A]">Amazon</span>
           </div>
 
-          <div className="hero-float-b absolute top-[45%] right-[18%] z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] px-4 py-1.5 text-xs font-bold text-white shadow-[0_10px_24px_-6px_rgba(14,165,233,0.55)]">
-            <Star className="h-3.5 w-3.5 fill-white text-white" /> Verified
+          <div className="hero-float-b absolute top-[44%] right-[15%] z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] px-4 py-1.5 text-xs font-bold text-white shadow-[0_10px_24px_-6px_rgba(14,165,233,0.55)]">
+            <Sparkles className="h-3.5 w-3.5 fill-white text-white" /> Verified
           </div>
 
           <p className="font-script absolute right-[3%] bottom-[12%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
@@ -1042,45 +1100,128 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
             </p>
           </div>
 
-          <div className="mt-6 max-w-2xl space-y-3 rounded-[26px] border border-white/65 bg-white/26 p-3.5 shadow-[0_20px_46px_-14px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-4">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <label className="flex flex-1 items-center gap-2.5 rounded-full border border-white/60 bg-white/28 px-4 py-2.5 backdrop-blur-md focus-within:border-[#7C3AED] focus-within:bg-white/55">
-                <Search className="h-4 w-4 text-[#475569]" />
+          {/* Transparent Search & Filter Dock matching uploaded mockup */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="mt-7 max-w-4xl rounded-[26px] border border-white/55 bg-white/10 p-4 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.14)] sm:p-5"
+          >
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.25fr_0.82fr_auto_auto] lg:items-center">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+                <Search className="h-4 w-4 shrink-0 text-[#334155]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search companies by name or industry"
-                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#64748B] focus:outline-none sm:text-[13px]"
+                  placeholder="Search companies by name, industry or role"
+                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
                 />
               </label>
+
+              <div className="relative">
+                <select
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                  aria-label="Location"
+                  className="w-full appearance-none rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none sm:text-[13px]"
+                >
+                  <option value="all">All Locations</option>
+                  {locationOptions.map((loc) => (
+                    <option key={loc} value={loc}>
+                      {loc}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
+                {WORK_MODE_OPTIONS.map(({ id, label, icon: Icon }) => {
+                  const active = workMode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setWorkMode((prev) => (prev === id ? 'all' : id))}
+                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                        active
+                          ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
+                          : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
+                      }`}
+                    >
+                      <Icon className="h-3 w-3" /> {label}
+                    </button>
+                  );
+                })}
+              </div>
+
               <button
-                type="button"
-                onClick={() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="btn-press inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-6px_rgba(79,70,229,0.52)] hover:brightness-105 sm:text-[13px]"
+                type="submit"
+                className="btn-press inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-6px_rgba(79,70,229,0.52)] hover:brightness-105 sm:text-[13px]"
               >
                 Search Companies <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 border-t border-indigo-100 pt-3 sm:grid-cols-3">
-              {[
-                { icon: ShieldCheck, title: 'Verified Companies', sub: 'Trust & Transparency' },
-                { icon: Star, title: 'Company Trust Profile', sub: 'Ratings & Reviews' },
-                { icon: Briefcase, title: 'Jobs & Internships', sub: 'Direct Opportunities' },
-              ].map(({ icon: Icon, title, sub }) => (
-                <div key={title} className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#0F172A]">{title}</p>
-                    <p className="truncate text-[10px] text-[#64748B]">{sub}</p>
-                  </div>
+            <div className="mt-3.5 grid grid-cols-1 gap-3 border-t border-indigo-100/80 pt-3.5 sm:grid-cols-3">
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Category</span>
+                <div className="relative">
+                  <select
+                    value={categoryFilter}
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">All Categories</option>
+                    {categoryOptions.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 </div>
-              ))}
+              </div>
+
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Industry</span>
+                <div className="relative">
+                  <select
+                    value={industryFilter}
+                    onChange={(e) => setIndustryFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">All Industries</option>
+                    {industryOptions.map((ind) => (
+                      <option key={ind} value={ind}>
+                        {ind}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                </div>
+              </div>
+
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Company Size</span>
+                <div className="relative">
+                  <select
+                    value={sizeFilter}
+                    onChange={(e) => setSizeFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">All Sizes</option>
+                    <option value="startup">Startup (1–50)</option>
+                    <option value="mid">Mid-size (51–500)</option>
+                    <option value="enterprise">Enterprise (500+)</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                </div>
+              </div>
             </div>
-          </div>
+          </form>
         </div>
       </section>
 
@@ -1128,12 +1269,17 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
               No matching companies found
             </p>
             <p className="mt-1 text-xs text-[#64748B]">
-              Try resetting search keywords or verification status filters.
+              Try resetting search keywords, location, or filter dropdowns.
             </p>
             <button
               type="button"
               onClick={() => {
                 setSearch('');
+                setLocationFilter('all');
+                setWorkMode('all');
+                setCategoryFilter('all');
+                setIndustryFilter('all');
+                setSizeFilter('all');
                 setTrust('all');
               }}
               className="btn-accent mt-4 rounded-full px-5 py-2 text-xs font-semibold text-white"
