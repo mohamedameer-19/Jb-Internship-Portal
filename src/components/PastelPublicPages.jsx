@@ -524,18 +524,381 @@ export function PastelExploreJobsPage({
 /* ============================================================================
  * EXPLORE INTERNSHIPS PAGE — Exact Pastel Reference Design
  * ========================================================================== */
-export function PastelExploreInternshipsPage() {
+export function PastelExploreInternshipsPage({
+  fullBleed = false,
+  student,
+  companies,
+  categories = [],
+  jobs,
+  applications,
+  savedIds,
+  initialFilters,
+  onToggleSave,
+  onOpenOpportunity,
+  onApply,
+}) {
+  const [query, setQuery] = useState(initialFilters?.query || '');
+  const [locationFilter, setLocationFilter] = useState(initialFilters?.location || '');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [durationFilter, setDurationFilter] = useState('all');
+  const [stipendFilter, setStipendFilter] = useState('all');
+  const [workMode, setWorkMode] = useState(
+    initialFilters?.workMode && initialFilters.workMode !== 'all'
+      ? initialFilters.workMode
+      : 'Remote'
+  );
+  const [workModeFilterActive, setWorkModeFilterActive] = useState(
+    Boolean(initialFilters?.workMode && initialFilters.workMode !== 'all')
+  );
+  const [showAll, setShowAll] = useState(false);
+  const listSectionRef = useRef(null);
+
+  useEffect(() => {
+    if (!initialFilters) return;
+    setQuery(initialFilters.query || '');
+    setLocationFilter(initialFilters.location || '');
+    if (initialFilters.workMode && initialFilters.workMode !== 'all') {
+      setWorkMode(initialFilters.workMode);
+      setWorkModeFilterActive(true);
+    }
+  }, [initialFilters]);
+
+  const enriched = useEnrichedList(jobs, companies, applications, student);
+
+  const internships = useMemo(() => {
+    const priority = { 'comp-google': 1, 'comp-microsoft': 2, 'comp-amazon': 3, 'comp-tcs': 4 };
+    const q = query.trim().toLowerCase();
+    const loc = locationFilter.trim().toLowerCase();
+    return enriched
+      .filter((j) => j.is_internship)
+      .sort((a, b) => {
+        const pDiff = (priority[a.company?.company_id] || 99) - (priority[b.company?.company_id] || 99);
+        if (pDiff !== 0) return pDiff;
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      })
+      .filter((j) => {
+        if (workModeFilterActive && workMode !== 'all' && j.work_mode !== workMode) return false;
+        if (categoryFilter !== 'all' && j.category !== categoryFilter) return false;
+        if (durationFilter !== 'all' && !(j.duration || '').toLowerCase().includes(durationFilter.toLowerCase())) return false;
+        if (stipendFilter === 'paid' && j.is_unpaid) return false;
+        if (stipendFilter === 'unpaid' && !j.is_unpaid) return false;
+        if (loc && !`${j.city} ${j.district}`.toLowerCase().includes(loc)) return false;
+        if (q) {
+          const hay = [
+            j.title,
+            j.company?.name,
+            j.city,
+            j.work_mode,
+            j.category,
+            ...(j.skills_required || []),
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+  }, [enriched, query, locationFilter, categoryFilter, durationFilter, stipendFilter, workMode, workModeFilterActive]);
+
+  const activeInternships = internships.filter((j) => !j.expired);
+  const expiredInternships = internships.filter((j) => j.expired);
+  const displayed = showAll ? activeInternships : activeInternships.slice(0, 4);
+
   return (
-    <div className="w-full overflow-hidden bg-white">
-      <img
-        src="/assets/internships-full.jpg"
-        alt="THIRAN X Internships - Gain real experience, Build your tomorrow"
-        width={2000}
-        height={1226}
-        decoding="async"
-        className="block h-auto w-full select-none object-contain object-top lg:-mt-[6.4%]"
-        style={{ aspectRatio: '2000 / 1226' }}
-      />
+    <div className="space-y-8 pb-12">
+      {/* HERO BANNER — Unified Jobs Tab Theme */}
+      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
+        {/* Clean text-free native 3D girl illustration */}
+        <img
+          src="/images/hd-internships-girl-scene.jpg"
+          alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_34%] lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F0FD]/75 via-[#EEF0FE]/38 to-transparent lg:block"
+        />
+
+        <div className="relative z-10 p-6 sm:p-8 lg:p-10">
+        {/* Crisp Live Transparent Glass Floating Cards */}
+        <div className="pointer-events-none hidden lg:block">
+          <div className="hero-float-a absolute top-[5%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
+              <Globe className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Software Engineering Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Remote</p>
+            </div>
+          </div>
+
+          <div className="hero-float-b absolute top-[16%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Product Design Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Hybrid</p>
+            </div>
+          </div>
+
+          <div className="hero-float-a absolute top-[41%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
+              <TrendingUp className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Data Science Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">On-site</p>
+            </div>
+          </div>
+
+          <p className="font-script absolute top-[29%] right-[43%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+            ✦ Your Internship
+            <br />
+            Journey Starts Here
+          </p>
+        </div>
+
+        <div className="relative z-10">
+          <div className="max-w-xl space-y-3.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
+              <Sparkles className="h-3 w-3 text-[#6D28D9]" /> INTERNSHIPS
+            </span>
+            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
+              Gain real experience.
+              <br />
+              <span className="font-brush bg-gradient-to-r from-[#C026D3] via-[#7C3AED] to-[#2563EB] bg-clip-text pr-2 font-normal text-transparent">
+                Build your tomorrow.
+              </span>
+            </h1>
+            <p className="max-w-md text-sm leading-relaxed text-[#475569] sm:text-[15px]">
+              Explore internships from top companies and gain hands-on experience, mentorship and industry exposure.
+            </p>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setWorkModeFilterActive(workMode !== 'all');
+              listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="mt-7 max-w-4xl rounded-[26px] border border-white/55 bg-white/10 p-4 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.14)] sm:p-5"
+          >
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.55fr_0.82fr_auto_auto] lg:items-center">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+                <Search className="h-4 w-4 shrink-0 text-[#334155]" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Internship title, role, skills or company"
+                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
+                />
+              </label>
+
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+                <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
+                <input
+                  type="text"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                  placeholder="All Locations"
+                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
+                />
+              </label>
+
+              <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
+                {WORK_MODE_OPTIONS.map(({ id, label, icon: Icon }) => {
+                  const active = workMode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        if (workModeFilterActive && workMode === id) {
+                          setWorkMode('all');
+                          setWorkModeFilterActive(false);
+                        } else {
+                          setWorkMode(id);
+                          setWorkModeFilterActive(true);
+                        }
+                      }}
+                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                        active
+                          ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
+                          : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
+                      }`}
+                    >
+                      <Icon className="h-3 w-3" /> {label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="submit"
+                className="btn-press inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-6px_rgba(79,70,229,0.52)] hover:brightness-105 sm:text-[13px]"
+              >
+                Search Internships <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="mt-3.5 grid grid-cols-1 gap-3 border-t border-indigo-100/80 pt-3.5 sm:grid-cols-3">
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Category</span>
+                <div className="relative">
+                  <select
+                    value={categoryFilter}
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">All Categories</option>
+                    {categories.map((c) => (
+                      <option key={c.category_id} value={c.name}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                </div>
+              </div>
+
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Duration</span>
+                <div className="relative">
+                  <select
+                    value={durationFilter}
+                    onChange={(e) => setDurationFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">Any Duration</option>
+                    <option value="8 weeks">8 weeks</option>
+                    <option value="10 weeks">10 weeks</option>
+                    <option value="12 weeks">12 weeks</option>
+                    <option value="Months">2–6 Months</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                </div>
+              </div>
+
+              <div>
+                <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Stipend</span>
+                <div className="relative">
+                  <select
+                    value={stipendFilter}
+                    onChange={(e) => setStipendFilter(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                  >
+                    <option value="all">Any Stipend</option>
+                    <option value="paid">Paid Stipend</option>
+                    <option value="unpaid">Unpaid Fellowships</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        </div>
+      </section>
+
+      {/* POPULAR INTERNSHIP OPPORTUNITIES GRID */}
+      <section ref={listSectionRef} className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+            <Star className="h-5 w-5 fill-[#C026D3] text-[#C026D3]" />
+            Popular Internship Opportunities
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+          >
+            {showAll ? 'Show top 4' : 'View all internships'} <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {displayed.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/30 p-10 text-center backdrop-blur-xl">
+            <p className="font-display text-base font-bold text-[#0F172A]">
+              No matching internships found
+            </p>
+            <p className="mt-1 text-xs text-[#64748B]">
+              Try resetting search, duration, stipend, or work mode filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setLocationFilter('');
+                setCategoryFilter('all');
+                setDurationFilter('all');
+                setStipendFilter('all');
+                setWorkMode('all');
+                setWorkModeFilterActive(false);
+              }}
+              className="btn-accent mt-4 rounded-full px-5 py-2 text-xs font-semibold text-white"
+            >
+              Reset all filters
+            </button>
+          </div>
+        ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {displayed.map((intern) => (
+            <article
+              key={intern.job_id}
+              onClick={() => onOpenOpportunity(intern)}
+              className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/52"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <PastelBrandLogo company={intern.company} size="sm" />
+                    <span className="truncate text-sm font-bold text-[#0F172A]">
+                      {intern.company?.name}
+                    </span>
+                  </div>
+                  <VerifiedPill status={intern.company?.verified_status} />
+                </div>
+
+                <div>
+                  <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0F172A]">
+                    {intern.title}
+                  </h3>
+                  <p className="text-xs font-medium text-[#64748B]">{intern.company?.name}</p>
+                </div>
+
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                  <span className="truncate">{intern.city}</span>
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {(intern.skills_required || []).slice(0, 3).map((sk) => (
+                    <span
+                      key={sk}
+                      className="rounded-lg bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-medium text-[#3730A3]"
+                    >
+                      {sk}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-[#475569]">
+                <span className="truncate">
+                  <strong className="text-[#0F172A]">{intern.stipend}</strong> · {intern.duration}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#4F46E5]" />
+              </div>
+            </article>
+          ))}
+        </div>
+        )}
+      </section>
     </div>
   );
 }
