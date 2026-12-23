@@ -778,20 +778,33 @@ export default function App() {
   }
 
   // Public Website Shell (Consistent Header + Content; Footer only on About Us)
+  const isFullBleedInternships = page === 'internships';
   return (
-    <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
-      <PastelAtmosphere />
+    <div
+      className={`relative flex min-h-screen flex-col text-[var(--text-main)] ${
+        isFullBleedInternships ? 'bg-[#F8F9FF]' : ''
+      }`}
+    >
+      {!isFullBleedInternships && <PastelAtmosphere />}
       <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
-      <Navbar
-        currentPage={page}
-        onNavigate={navigate}
-        session={session}
-        onLogout={handleLogout}
-        onQuickSearch={handleQuickSearch}
-      />
+      <div className={isFullBleedInternships ? 'absolute inset-x-0 top-0 z-40' : ''}>
+        <Navbar
+          currentPage={page}
+          onNavigate={navigate}
+          session={session}
+          onLogout={handleLogout}
+          onQuickSearch={handleQuickSearch}
+        />
+      </div>
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10">
+      <main
+        className={
+          isFullBleedInternships
+            ? 'w-full flex-1'
+            : 'mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10'
+        }
+      >
         <div key={`${page}-${selectedJobId || ''}-${selectedCompanyId || ''}`} className="page-transition">
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
