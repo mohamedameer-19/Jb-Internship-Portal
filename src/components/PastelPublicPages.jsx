@@ -591,25 +591,125 @@ export function PastelExploreInternshipsPage({
 
   return (
     <div className="space-y-8 pb-12">
-      {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK */}
-      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F4F2FF] via-[#EEF1FF] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
-        {/* Exact girl illustration from uploaded Internships mockup at lossless 1440x800 PNG quality */}
-        <img
-          src="/images/hero-internships-scene-hd.png"
-          alt="Student with ponytail and X backpack facing internship mentorship portal"
-          aria-hidden="true"
-          decoding="async"
-          className="pointer-events-none absolute top-0 right-0 bottom-0 hidden h-full w-auto max-w-full select-none object-contain object-right lg:block"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, #000 16%)',
-            filter: 'contrast(1.06) saturate(1.08)',
-          }}
-        />
+      {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK (100% crisp HTML/JSX/CSS/SVG — zero mockup images) */}
+      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+        {/* Right-side pure vector SVG & CSS decorative portal visual (strictly separate from text/search UI) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-[#F4F2FF] via-[#EEF1FF]/55 to-transparent lg:block"
-        />
+          className="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-[44%] overflow-hidden select-none lg:block"
+        >
+          {/* Ambient radial glow */}
+          <div
+            className="absolute top-[6%] right-[-8%] h-[360px] w-[360px] rounded-full opacity-70 blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(167,139,250,0.45) 0%, rgba(56,189,248,0.28) 52%, transparent 78%)',
+            }}
+          />
+
+          {/* Pure vector arched portal + crystal steps + ringed planet */}
+          <svg viewBox="0 0 460 440" fill="none" className="absolute right-0 bottom-0 h-full w-full">
+            <defs>
+              <linearGradient id="int-arch-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#9333EA" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#4F46E5" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.8" />
+              </linearGradient>
+              <linearGradient id="int-portal-fill" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stopColor="#FDE2FF" stopOpacity="0.85" />
+                <stop offset="48%" stopColor="#E0E7FF" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#BAE6FD" stopOpacity="0.45" />
+              </linearGradient>
+              <radialGradient id="int-planet" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="48%" stopColor="#C4B5FD" />
+                <stop offset="100%" stopColor="#6366F1" />
+              </radialGradient>
+              <radialGradient id="int-orb-blue" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#E0F2FE" />
+                <stop offset="45%" stopColor="#60A5FA" />
+                <stop offset="100%" stopColor="#4F46E5" />
+              </radialGradient>
+              <radialGradient id="int-orb-pink" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="45%" stopColor="#E879F9" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.7" />
+              </radialGradient>
+            </defs>
+
+            {/* Arch Portal */}
+            <path
+              d="M 190 420 V 180 A 105 105 0 0 1 400 180 V 420 Z"
+              fill="url(#int-portal-fill)"
+              stroke="url(#int-arch-stroke)"
+              strokeWidth="8"
+            />
+            <path
+              d="M 212 420 V 186 A 83 83 0 0 1 378 186 V 420"
+              stroke="#FFFFFF"
+              strokeOpacity="0.85"
+              strokeWidth="3"
+            />
+
+            {/* Minimal skyline silhouettes inside portal */}
+            <rect x="236" y="240" width="24" height="145" rx="4" fill="#818CF8" fillOpacity="0.28" />
+            <rect x="268" y="190" width="34" height="195" rx="5" fill="#6366F1" fillOpacity="0.3" />
+            <rect x="310" y="218" width="26" height="167" rx="4" fill="#38BDF8" fillOpacity="0.3" />
+            <rect x="342" y="260" width="20" height="125" rx="4" fill="#A78BFA" fillOpacity="0.26" />
+
+            {/* Ascending luminous steps */}
+            <path d="M 120 430 L 340 430 L 365 390 L 160 390 Z" fill="#FFFFFF" fillOpacity="0.75" />
+            <path d="M 162 390 L 352 390 L 372 356 L 195 356 Z" fill="#EEF2FF" fillOpacity="0.8" />
+            <path d="M 198 356 L 358 356 L 374 326 L 228 326 Z" fill="#FFFFFF" fillOpacity="0.72" />
+
+            {/* Glossy floating orbs & pastel ringed planet */}
+            <circle cx="408" cy="84" r="32" fill="url(#int-orb-blue)" fillOpacity="0.78" />
+            <circle cx="422" cy="296" r="24" fill="url(#int-orb-pink)" fillOpacity="0.68" />
+            <g transform="translate(88 188)">
+              <ellipse cx="0" cy="0" rx="46" ry="11" transform="rotate(-14)" stroke="#FFFFFF" strokeOpacity="0.85" strokeWidth="5" />
+              <circle cx="0" cy="0" r="19" fill="url(#int-planet)" />
+              <path d="M -45 11 A 46 11 -14 0 0 45 -11" stroke="#E9D5FF" strokeWidth="4.5" strokeLinecap="round" />
+            </g>
+            <circle cx="152" cy="112" r="11" fill="url(#int-planet)" fillOpacity="0.85" />
+          </svg>
+
+          {/* Crisp Live Transparent Glass Floating Cards (matches /jobs style) */}
+          <div className="hero-float-a absolute top-[8%] right-[42%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4F46E5] text-white">
+              <GraduationCap className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Learn</p>
+              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
+            </div>
+          </div>
+
+          <div className="hero-float-b absolute top-[18%] right-[5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#0EA5E9] text-white">
+              <Users className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Get Mentored</p>
+              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
+            </div>
+          </div>
+
+          <div className="hero-float-a absolute top-[48%] right-[6%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
+              <Target className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Build Experience</p>
+              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
+            </div>
+          </div>
+
+          <p className="font-script absolute right-[7%] bottom-[8%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+            Your Internship
+            <br />
+            Journey Starts Here
+          </p>
+        </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
           <div className="max-w-xl space-y-3.5">
