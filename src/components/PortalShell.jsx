@@ -37,16 +37,16 @@ export default function PortalShell({
               onClick={onGoPublicHome}
               className="btn-press flex items-center gap-2.5 text-left"
             >
-              <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 46 36" className="h-8 w-[41px] shrink-0" aria-hidden="true">
                 <defs>
-                  <linearGradient id="thiranx-portal-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="thiranx-portal-mark" x1="0" y1="0" x2="46" y2="36" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#1677FF" />
                     <stop offset="52%" stopColor="#812BFF" />
                     <stop offset="100%" stopColor="#E02BFF" />
                   </linearGradient>
                 </defs>
                 <path
-                  d="M5 7 L13 7 L18 14.5 L23 7 L31 7 L21.5 18 L31 29 L23 29 L18 21.5 L13 29 L5 29 L14.5 18 Z"
+                  d="M3 6 H22 V11.5 H15.5 V30 H9.5 V11.5 H3 Z M21 6 H28 L32.5 14 L37 6 H44 L36 18 L44 30 H37 L32.5 22 L28 30 H21 L29 18 Z"
                   fill="url(#thiranx-portal-mark)"
                 />
               </svg>
