@@ -69,19 +69,23 @@ export default function WelcomeSplash({ onEnter }) {
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         {/* Frame 2: THIRANX Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
-          <svg viewBox="0 0 46 36" className="h-10 w-[51px] shrink-0" aria-hidden="true">
-            <defs>
-              <linearGradient id="thiranx-splash-mark" x1="0" y1="0" x2="46" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#1677FF" />
-                <stop offset="52%" stopColor="#812BFF" />
-                <stop offset="100%" stopColor="#E02BFF" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M3 6 H22 V11.5 H15.5 V30 H9.5 V11.5 H3 Z M21 6 H28 L32.5 14 L37 6 H44 L36 18 L44 30 H37 L32.5 22 L28 30 H21 L29 18 Z"
-              fill="url(#thiranx-splash-mark)"
-            />
-          </svg>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1677FF] via-[#812BFF] to-[#E02BFF] p-[2px] shadow-[0_8px_24px_-6px_rgba(129,43,255,0.55)] ring-4 ring-violet-400/20">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-white/95 backdrop-blur-sm">
+              <svg viewBox="0 0 46 36" className="h-5 w-7" aria-hidden="true">
+                <defs>
+                  <linearGradient id="thiranx-splash-mark" x1="0" y1="0" x2="46" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#1677FF" />
+                    <stop offset="52%" stopColor="#812BFF" />
+                    <stop offset="100%" stopColor="#E02BFF" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M3 6 H22 V11.5 H15.5 V30 H9.5 V11.5 H3 Z M21 6 H28 L32.5 14 L37 6 H44 L36 18 L44 30 H37 L32.5 22 L28 30 H21 L29 18 Z"
+                  fill="url(#thiranx-splash-mark)"
+                />
+              </svg>
+            </div>
+          </div>
           <span className="font-display text-2xl font-extrabold tracking-[0.14em] text-[#0F172A] sm:text-3xl">
             THIRAN X
           </span>
