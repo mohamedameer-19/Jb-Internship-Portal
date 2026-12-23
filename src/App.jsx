@@ -782,6 +782,7 @@ export default function App() {
       <>
         {showIntro && (
           <WelcomeSplash
+            key="welcome-splash"
             onSelectTarget={(target) => {
               if (target && target !== page) navigate(target);
             }}
@@ -790,7 +791,7 @@ export default function App() {
             }}
           />
         )}
-        <div key="home" className="page-transition min-h-screen bg-[#ECEEFE] text-[#0F172A]">
+        <div key="home" className={showIntro ? 'min-h-screen bg-[#ECEEFE] text-[#0F172A]' : 'page-transition min-h-screen bg-[#ECEEFE] text-[#0F172A]'}>
           <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
             <HomePage
               student={activeStudent}
@@ -820,6 +821,7 @@ export default function App() {
     <>
       {showIntro && (
         <WelcomeSplash
+          key="welcome-splash"
           onSelectTarget={(target) => {
             if (target && target !== page) navigate(target);
           }}
@@ -840,7 +842,7 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10">
-        <div key={`${page}-${selectedJobId || ''}-${selectedCompanyId || ''}`} className="page-transition">
+        <div key={`${page}-${selectedJobId || ''}-${selectedCompanyId || ''}`} className={showIntro ? '' : 'page-transition'}>
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
