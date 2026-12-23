@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   Bookmark,
   Briefcase,
   Building2,
@@ -899,6 +900,95 @@ export function PastelExploreInternshipsPage({
         </div>
         )}
       </section>
+
+      {/* POPULAR INTERNSHIP SKILLS STRIP */}
+      <section className="space-y-3 rounded-[28px] border border-white/65 bg-white/30 p-5 shadow-[0_14px_34px_-16px_rgba(79,70,229,0.14)] backdrop-blur-xl sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-base font-extrabold text-[#0F172A]">
+            Explore by Popular Skills
+          </h3>
+          <span className="text-xs font-medium text-[#64748B]">Click a skill to filter opportunities</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {['React', 'Python', 'Figma', 'SQL', 'Machine Learning', 'JavaScript', 'UI/UX', 'Excel', 'Git', 'Data Analysis'].map((skill) => (
+            <button
+              key={skill}
+              type="button"
+              onClick={() => {
+                setQuery(skill);
+                setShowAll(true);
+                listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="rounded-full border border-white/65 bg-white/38 px-3.5 py-1.5 text-xs font-semibold text-[#334155] backdrop-blur-md transition-all hover:border-indigo-300 hover:bg-white/65 hover:text-indigo-700"
+            >
+              {skill}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* INTERNSHIP TRANSPARENCY HIGHLIGHTS */}
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h3 className="font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+            Internship Transparency Promise
+          </h3>
+          <p className="text-xs text-[#64748B] sm:text-sm">
+            Every internship on THIRAN X discloses essential details upfront before you apply.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            {
+              icon: Award,
+              title: 'Upfront Stipend Disclosure',
+              desc: 'Know the exact monthly stipend or unpaid fellowship status before spending time applying.',
+            },
+            {
+              icon: CalendarClock,
+              title: 'Clear Duration & Timeline',
+              desc: 'Verify start timelines, 8–12 week or multi-month duration, and active application deadlines.',
+            },
+            {
+              icon: GraduationCap,
+              title: '1:1 Dedicated Mentorship',
+              desc: 'See whether structured mentorship, weekly code reviews, and learning roadmaps are included.',
+            },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED]/15 to-[#0EA5E9]/15 text-[#4F46E5]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h4 className="mt-3 font-display text-base font-extrabold text-[#0F172A]">{title}</h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* HOW INTERNSHIPS WORK */}
+      <section className="rounded-[28px] border border-white/65 bg-white/30 p-6 shadow-[0_18px_42px_-20px_rgba(79,70,229,0.18)] backdrop-blur-xl sm:p-8">
+        <h3 className="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">
+          How to Land Your Next Internship
+        </h3>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { step: '01', title: 'Discover Verified Roles', desc: 'Filter internships by category, duration, stipend, and work mode.' },
+            { step: '02', title: 'Check Smart Match', desc: 'Compare your CGPA, batch, and skills directly against listing criteria.' },
+            { step: '03', title: 'Apply Confidently', desc: 'Review mentorship details and deadlines so you never apply to expired roles.' },
+            { step: '04', title: 'Track Every Stage', desc: 'Follow your status from Applied through Shortlisted, Interview, and Offer.' },
+          ].map((item) => (
+            <div key={item.step} className="rounded-2xl border border-white/60 bg-white/32 p-4">
+              <span className="font-display text-xs font-extrabold text-[#7C3AED]">{item.step}</span>
+              <h4 className="mt-1 font-display text-sm font-bold text-[#0F172A]">{item.title}</h4>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
@@ -1286,6 +1376,135 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
           })}
         </div>
         )}
+      </section>
+
+      {/* LIVE PLATFORM TRUST SNAPSHOT */}
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {[
+          {
+            label: 'Verified Companies',
+            value: companies.filter((c) => c.verified_status === 'verified').length,
+            sub: 'Domain & trust checked',
+            icon: ShieldCheck,
+          },
+          {
+            label: 'Active Jobs',
+            value: jobs.filter((j) => !j.is_archived && !isJobExpired(j.expiry_date) && !j.is_internship).length,
+            sub: 'Live full-time listings',
+            icon: Briefcase,
+          },
+          {
+            label: 'Active Internships',
+            value: jobs.filter((j) => !j.is_archived && !isJobExpired(j.expiry_date) && j.is_internship).length,
+            sub: 'Stipend & mentor transparent',
+            icon: GraduationCap,
+          },
+          {
+            label: 'Hiring Locations',
+            value: locationOptions.length,
+            sub: 'Cities & remote hubs',
+            icon: MapPin,
+          },
+        ].map(({ label, value, sub, icon: Icon }) => (
+          <div
+            key={label}
+            className="rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#475569]">{label}</span>
+              <Icon className="h-4 w-4 text-[#4F46E5]" />
+            </div>
+            <p className="mt-2 font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">{value}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-[#64748B]">{sub}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* BROWSE BY INDUSTRY CHIPS */}
+      {industryOptions.length > 0 && (
+        <section className="space-y-3 rounded-[28px] border border-white/65 bg-white/30 p-5 shadow-[0_14px_34px_-16px_rgba(79,70,229,0.14)] backdrop-blur-xl sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-base font-extrabold text-[#0F172A]">
+              Browse Companies by Industry
+            </h3>
+            <span className="text-xs font-medium text-[#64748B]">Filter instantly by sector</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIndustryFilter('all');
+                gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                industryFilter === 'all'
+                  ? 'bg-gradient-to-r from-[#7C3AED] to-[#2563EB] text-white shadow-xs'
+                  : 'border border-white/65 bg-white/38 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/65'
+              }`}
+            >
+              All Industries
+            </button>
+            {industryOptions.map((ind) => (
+              <button
+                key={ind}
+                type="button"
+                onClick={() => {
+                  setIndustryFilter(ind);
+                  gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  industryFilter === ind
+                    ? 'bg-gradient-to-r from-[#7C3AED] to-[#2563EB] text-white shadow-xs'
+                    : 'border border-white/65 bg-white/38 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/65'
+                }`}
+              >
+                {ind}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* WHY COMPANIES & CANDIDATES TRUST THIRAN X */}
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h3 className="font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+            Company Trust &amp; Verification Standards
+          </h3>
+          <p className="text-xs text-[#64748B] sm:text-sm">
+            Every employer profile goes through verification checks before earning a trusted badge.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            {
+              icon: ShieldCheck,
+              title: 'Official Domain Verification',
+              desc: 'We verify company websites, corporate domains, and recruiter accounts to keep fake listings out.',
+            },
+            {
+              icon: Building2,
+              title: 'Transparent Trust Profiles',
+              desc: 'Inspect headquarters, industry focus, verification state, and active job/internship counts in one view.',
+            },
+            {
+              icon: Radar,
+              title: 'Ongoing Listing Moderation',
+              desc: 'Expired openings are flagged automatically and suspicious listings are reviewed promptly by admins.',
+            },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED]/15 to-[#0EA5E9]/15 text-[#4F46E5]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h4 className="mt-3 font-display text-base font-extrabold text-[#0F172A]">{title}</h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{desc}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );
