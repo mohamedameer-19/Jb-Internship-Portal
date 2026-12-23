@@ -697,7 +697,7 @@ export function PastelExploreInternshipsPage({
               setWorkModeFilterActive(workMode !== 'all');
               listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="mt-8 max-w-[980px] rounded-[26px] border border-white/75 bg-white/55 p-4 shadow-[0_18px_40px_-16px_rgba(79,70,229,0.20)] backdrop-blur-xl sm:p-5"
+            className="mt-8 max-w-[1000px] rounded-3xl border border-white bg-white/75 p-4 shadow-lg backdrop-blur-md sm:p-5"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.55fr_0.75fr_auto_auto] lg:items-end">
               <label className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/72 px-4 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
@@ -871,140 +871,59 @@ export function PastelExploreInternshipsPage({
             </button>
           </div>
         ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {displayed.map((intern) => {
-            const isSaved = savedIds.includes(intern.job_id);
-            return (
-              <article
-                key={intern.job_id}
-                onClick={() => onOpenOpportunity(intern)}
-                className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_28px_-18px_rgba(15,23,42,0.16)] hover:border-indigo-200"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <PastelBrandLogo company={intern.company} size="sm" />
-                      <span className="truncate text-sm font-bold text-[#0F172A]">
-                        {intern.company?.name}
-                      </span>
-                    </div>
-                    <VerifiedPill status={intern.company?.verified_status} />
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0F172A]">
-                        {intern.title}
-                      </h3>
-                      {intern.is_unpaid && (
-                        <span className="status-amber shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold">
-                          Unpaid
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs font-medium text-[#64748B]">{intern.company?.name}</p>
-                  </div>
-
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
-                    <span className="truncate">{intern.city}</span>
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {(intern.skills_required || []).slice(0, 3).map((sk) => (
-                      <span
-                        key={sk}
-                        className="rounded-lg bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-medium text-[#3730A3]"
-                      >
-                        {sk}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
-                  <div className="flex items-center justify-between text-xs text-[#475569]">
-                    <span className="truncate">
-                      <strong className="text-[#0F172A]">{intern.stipend}</strong> · {intern.duration}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {displayed.map((intern) => (
+            <article
+              key={intern.job_id}
+              onClick={() => onOpenOpportunity(intern)}
+              className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-indigo-200"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <PastelBrandLogo company={intern.company} size="sm" />
+                    <span className="truncate text-sm font-bold text-[#0F172A]">
+                      {intern.company?.name}
                     </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-[#4F46E5]" />
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleSave(intern.job_id);
-                      }}
-                      aria-label="Save internship"
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                        isSaved
-                          ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                          : 'border-white/60 bg-white/26 text-slate-600 backdrop-blur-md hover:border-indigo-300 hover:bg-white/46'
-                      }`}
-                    >
-                      <Bookmark className="h-3.5 w-3.5" />
-                    </button>
-                    {intern.application ? (
-                      <ApplicationStatusPill status={intern.application.status} />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onApply(intern);
-                        }}
-                        className="btn-accent flex-1 rounded-lg py-1.5 text-[11px] font-bold text-white"
-                      >
-                        Apply Now
-                      </button>
-                    )}
-                  </div>
+                  <VerifiedPill status={intern.company?.verified_status} />
                 </div>
-              </article>
-            );
-          })}
+
+                <div>
+                  <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0F172A]">
+                    {intern.title}
+                  </h3>
+                  <p className="text-xs font-medium text-[#64748B]">{intern.company?.name}</p>
+                </div>
+
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                  <span className="truncate">{intern.city}</span>
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {(intern.skills_required || []).slice(0, 3).map((sk) => (
+                    <span
+                      key={sk}
+                      className="rounded-lg bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-medium text-[#3730A3]"
+                    >
+                      {sk}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-[#475569]">
+                <span className="truncate">
+                  <strong className="text-[#0F172A]">{intern.stipend}</strong> · {intern.duration}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#4F46E5]" />
+              </div>
+            </article>
+          ))}
         </div>
         )}
       </section>
-
-      {expiredInternships.length > 0 && (
-        <section
-          className={`space-y-3 rounded-3xl border border-rose-200/70 bg-white p-5 sm:p-6 ${
-            fullBleed ? 'mx-auto mt-8 max-w-[1440px] px-4 sm:px-6 lg:px-10' : ''
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="inline-flex items-center gap-2 font-display text-sm font-bold text-rose-700">
-              <CalendarClock className="h-4 w-4" /> Expired Internships Detected ({expiredInternships.length})
-            </h3>
-            <span className="rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-semibold text-rose-700">
-              Applications blocked automatically
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {expiredInternships.map((intern) => (
-              <div
-                key={intern.job_id}
-                onClick={() => onOpenOpportunity(intern)}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-rose-50/40 p-4"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-bold text-[#0F172A]">
-                    {intern.title}
-                  </p>
-                  <p className="text-xs text-[#64748B]">
-                    {intern.company?.name} · Closed {intern.expiry_date}
-                  </p>
-                </div>
-                <span className="status-red shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold">
-                  Expired
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
