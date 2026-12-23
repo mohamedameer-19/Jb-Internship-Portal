@@ -609,20 +609,59 @@ export function PastelExploreInternshipsPage({
     <div className="space-y-8 pb-12">
       {/* HERO BANNER — Unified Jobs Tab Theme */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
-        {/* Vibrant 3D girl illustration */}
+        {/* Crisp native HD text-free 3D girl illustration */}
         <img
-          src="/images/hero-internships-scene-hd.png"
-          alt="Young woman with ponytail and X backpack looking toward futuristic internship portal"
+          src="/images/hd-internships-girl-scene.jpg"
+          alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[58%] select-none object-cover object-center lg:block"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_34%] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[56%] bg-gradient-to-r from-[#F6F3FF] via-[#EEF0FE]/92 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F4F0FD]/75 via-[#EEF0FE]/38 to-transparent lg:block"
         />
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10">
+        {/* Crisp Live Transparent Glass Floating Cards */}
+        <div className="pointer-events-none hidden lg:block">
+          <div className="hero-float-a absolute top-[5%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
+              <Globe className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Software Engineering Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Remote</p>
+            </div>
+          </div>
+
+          <div className="hero-float-b absolute top-[16%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Product Design Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Hybrid</p>
+            </div>
+          </div>
+
+          <div className="hero-float-a absolute top-[41%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
+              <TrendingUp className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Data Science Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">On-site</p>
+            </div>
+          </div>
+
+          <p className="font-script absolute top-[29%] right-[43%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+            ✦ Your Internship
+            <br />
+            Journey Starts Here
+          </p>
+        </div>
+
         <div className="relative z-10">
           <div className="max-w-xl space-y-3.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
