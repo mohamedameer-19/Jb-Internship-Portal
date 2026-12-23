@@ -1041,6 +1041,19 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
 
   return (
     <div className="space-y-8 pb-12">
+      {/* ATTACHED COMPANIES ARTWORK (exact unmodified asset) */}
+      <div className="overflow-hidden rounded-[32px] border border-white/75 bg-white shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+        <img
+          src="/assets/companies-reference.jpg"
+          alt="THIRAN X Companies showcase — Top companies, Real opportunities"
+          width={2000}
+          height={1125}
+          decoding="async"
+          className="block h-auto w-full object-contain"
+          style={{ aspectRatio: '2000 / 1125' }}
+        />
+      </div>
+
       {/* HERO BANNER */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
         <img
