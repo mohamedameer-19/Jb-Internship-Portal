@@ -591,6 +591,19 @@ export function PastelExploreInternshipsPage({
 
   return (
     <div className="space-y-8 pb-12">
+      {/* ATTACHED INTERNSHIPS ARTWORK (exact unmodified asset) */}
+      <div className="overflow-hidden rounded-[32px] border border-white/75 bg-white shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
+        <img
+          src="/assets/internships-reference.jpg"
+          alt="THIRAN X Internships showcase — Gain real experience, Build your tomorrow"
+          width={2000}
+          height={1226}
+          decoding="async"
+          className="block h-auto w-full object-contain"
+          style={{ aspectRatio: '2000 / 1226' }}
+        />
+      </div>
+
       {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK (Clean text-free 3D girl artwork + live HTML/JSX UI) */}
       <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
         {/* Clean text-free native 3D girl illustration (strictly separate from live HTML text/search UI) */}
