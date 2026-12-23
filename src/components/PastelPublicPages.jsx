@@ -673,41 +673,41 @@ export function PastelExploreInternshipsPage({
             <circle cx="152" cy="112" r="11" fill="url(#int-planet)" fillOpacity="0.85" />
           </svg>
 
-          {/* Crisp Live Transparent Glass Floating Cards (matches /jobs style) */}
-          <div className="hero-float-a absolute top-[8%] right-[42%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4F46E5] text-white">
-              <GraduationCap className="h-4 w-4" />
+          {/* Crisp Live Transparent Glass Floating Cards (mirrors /jobs opportunity cards) */}
+          <div className="hero-float-a absolute top-[6%] right-[40%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
+              <Briefcase className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Learn</p>
-              <p className="text-[10px] font-medium text-[#475569]">Hands-on Skills</p>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Software Eng. Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Remote</p>
             </div>
           </div>
 
-          <div className="hero-float-b absolute top-[18%] right-[5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#0EA5E9] text-white">
-              <Users className="h-4 w-4" />
+          <div className="hero-float-b absolute top-[14%] right-[4%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
+              <Sparkles className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Get Mentored</p>
-              <p className="text-[10px] font-medium text-[#475569]">1:1 Guidance</p>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Product Design Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">Hybrid</p>
             </div>
           </div>
 
-          <div className="hero-float-a absolute top-[48%] right-[6%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-white">
-              <Target className="h-4 w-4" />
+          <div className="hero-float-a absolute top-[46%] right-[5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
+              <TrendingUp className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-xs font-bold text-[#0F172A]">Build Experience</p>
-              <p className="text-[10px] font-medium text-[#475569]">Real Projects</p>
+              <p className="font-display text-xs font-bold text-[#0F172A]">Data Science Intern</p>
+              <p className="text-[10px] font-medium text-[#475569]">On-site</p>
             </div>
           </div>
 
           <p className="font-script absolute right-[7%] bottom-[8%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
-            Your Internship
+            Your Dream Internship
             <br />
-            Journey Starts Here
+            Is Closer Than You Think
           </p>
         </div>
 
@@ -735,14 +735,14 @@ export function PastelExploreInternshipsPage({
             }}
             className="mt-7 max-w-4xl rounded-[26px] border border-white/55 bg-white/10 p-4 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.14)] sm:p-5"
           >
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.15fr_0.78fr_auto_auto] lg:items-center">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.9fr_auto_auto] lg:items-center">
               <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
                 <Search className="h-4 w-4 shrink-0 text-[#334155]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Role, skills or company"
+                  placeholder="Internship title, role or skills"
                   className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
                 />
               </label>
