@@ -790,7 +790,7 @@ export default function App() {
       {!isFullBleed && <PastelAtmosphere />}
       <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
-      <div className={isFullBleedInternships ? 'absolute inset-x-0 top-0 z-40' : ''}>
+      <div className={isFullBleed ? 'absolute inset-x-0 top-0 z-40' : ''}>
         <Navbar
           currentPage={page}
           onNavigate={navigate}
