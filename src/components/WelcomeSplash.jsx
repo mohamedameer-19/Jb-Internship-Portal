@@ -13,37 +13,57 @@ const INTRO_CARDS = [
 ];
 
 export default function WelcomeSplash({ onEnter }) {
-  const [phase, setPhase] = useState('entering'); // entering | highlight | exiting
+  const [phase, setPhase] = useState('entering'); // entering | revealing | exiting
 
   useEffect(() => {
-    const highlightTimer = setTimeout(() => {
-      setPhase((prev) => (prev === 'exiting' ? prev : 'highlight'));
-    }, 1100);
+    const revealTimer = setTimeout(() => {
+      setPhase((prev) => (prev === 'exiting' ? prev : 'revealing'));
+    }, 1700);
 
     return () => {
-      clearTimeout(highlightTimer);
+      clearTimeout(revealTimer);
     };
   }, []);
 
   const handleEnterNow = () => {
-    onEnter();
+    if (phase === 'exiting') return;
+    setPhase('exiting');
+    setTimeout(() => {
+      onEnter();
+    }, 550);
   };
 
-  const isHighlighted = phase === 'highlight';
+  const isRevealing = phase === 'revealing';
+  const isExiting = phase === 'exiting';
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Thiran X"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EEF0FD]/45 px-6 text-[#0F172A] backdrop-blur-md transition-opacity duration-400 ${
-        phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#0F172A] transition-all duration-[900ms] ease-out ${
+        isExiting
+          ? 'pointer-events-none scale-[1.015] bg-[#EEF0FD]/0 opacity-0'
+          : isRevealing
+          ? 'bg-[#EEF0FD]/35 opacity-100'
+          : 'bg-[#EEF0FD]/92 opacity-100'
       }`}
       style={{
-        backdropFilter: 'blur(12px) saturate(135%)',
-        WebkitBackdropFilter: 'blur(12px) saturate(135%)',
-        backgroundImage:
-          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.16), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.18), transparent 60%)',
+        backdropFilter: isExiting
+          ? 'blur(0px) saturate(100%)'
+          : isRevealing
+          ? 'blur(6px) saturate(120%)'
+          : 'blur(20px) saturate(140%)',
+        WebkitBackdropFilter: isExiting
+          ? 'blur(0px) saturate(100%)'
+          : isRevealing
+          ? 'blur(6px) saturate(120%)'
+          : 'blur(20px) saturate(140%)',
+        backgroundImage: isExiting
+          ? 'none'
+          : isRevealing
+          ? 'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.10), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.12), transparent 60%)'
+          : 'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.24), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.24), transparent 60%)',
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
@@ -100,8 +120,8 @@ export default function WelcomeSplash({ onEnter }) {
             return (
               <div
                 key={card.id}
-                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl border border-white/60 bg-white/35 px-6 py-8 transition-all duration-300 ${
-                  isHighlighted
+                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl border border-white/60 bg-white/35 px-6 py-8 transition-all duration-500 ${
+                  isRevealing
                     ? '-translate-y-1.5 shadow-[var(--card-hover-shadow)]'
                     : 'hover:-translate-y-1'
                 }`}
@@ -120,7 +140,7 @@ export default function WelcomeSplash({ onEnter }) {
                   <span className="h-1.5 w-28 rounded-full bg-violet-500/25" />
                   <span
                     className={`h-1.5 w-16 rounded-full transition-colors duration-500 ${
-                      isHighlighted
+                      isRevealing
                         ? 'bg-gradient-to-r from-sky-400 via-violet-400 to-fuchsia-400'
                         : 'bg-[#812BFF]/20'
                     }`}
@@ -137,7 +157,7 @@ export default function WelcomeSplash({ onEnter }) {
             type="button"
             onClick={handleEnterNow}
             className={`btn-accent-rim btn-press group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide text-white transition-all duration-300 ${
-              isHighlighted
+              isRevealing
                 ? 'scale-[1.02] ring-2 ring-violet-400/35'
                 : 'hover:scale-[1.01]'
             }`}
@@ -145,7 +165,7 @@ export default function WelcomeSplash({ onEnter }) {
             <span>EXPLORE THIRAN X</span>
             <ArrowRight
               className={`h-4 w-4 transition-transform duration-500 ${
-                isHighlighted ? 'translate-x-1' : 'group-hover:translate-x-1'
+                isRevealing ? 'translate-x-1' : 'group-hover:translate-x-1'
               }`}
             />
           </button>
