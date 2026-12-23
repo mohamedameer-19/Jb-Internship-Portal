@@ -752,28 +752,30 @@ export default function App() {
   // Exact full-screen pastel reference homepage on '/' (keeps all other pages intact)
   if (page === 'home') {
     return (
-      <div key="home" className="page-transition min-h-screen bg-[#ECEEFE] text-[#0F172A]">
+      <>
         {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
-        <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
-          <HomePage
-            student={activeStudent}
-            session={session}
-            onLogout={handleLogout}
-            companies={companies}
-            categories={categories}
-            jobs={jobs}
-            applications={applications}
-            savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            onNavigate={navigate}
-            onOpenOpportunity={handleOpenOpportunity}
-            onOpenCompany={handleOpenCompany}
-            onLaunchSearch={handleLaunchSearch}
-            onApply={handleApply}
-          />
-        </PageErrorBoundary>
-        {toastNode}
-      </div>
+        <div key="home" className="page-transition min-h-screen bg-[#ECEEFE] text-[#0F172A]">
+          <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
+            <HomePage
+              student={activeStudent}
+              session={session}
+              onLogout={handleLogout}
+              companies={companies}
+              categories={categories}
+              jobs={jobs}
+              applications={applications}
+              savedIds={savedIds}
+              onToggleSave={handleToggleSave}
+              onNavigate={navigate}
+              onOpenOpportunity={handleOpenOpportunity}
+              onOpenCompany={handleOpenCompany}
+              onLaunchSearch={handleLaunchSearch}
+              onApply={handleApply}
+            />
+          </PageErrorBoundary>
+          {toastNode}
+        </div>
+      </>
     );
   }
 
