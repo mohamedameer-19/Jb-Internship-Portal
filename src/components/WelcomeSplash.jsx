@@ -31,7 +31,7 @@ export default function WelcomeSplash({ onEnter, onSelectTarget }) {
     setPhase('exiting');
     setTimeout(() => {
       onEnter(target);
-    }, 420);
+    }, 720);
   };
 
   const isRevealing = phase === 'revealing';
@@ -44,15 +44,15 @@ export default function WelcomeSplash({ onEnter, onSelectTarget }) {
       aria-label="Welcome to Thiran X"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#0F172A] ${
         isExiting
-          ? 'pointer-events-none scale-[1.16] bg-[#EEF0FD]/0 opacity-0'
+          ? 'pointer-events-none scale-[1.06] bg-[#EEF0FD]/0 opacity-0'
           : isRevealing
           ? 'scale-100 bg-[#EEF0FD]/55 opacity-100'
           : 'scale-100 bg-[#EEF0FD]/92 opacity-100'
       }`}
       style={{
         transition: isExiting
-          ? 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), background-color 380ms ease-out, backdrop-filter 380ms ease-out'
-          : 'background-color 900ms ease-out, backdrop-filter 900ms ease-out, opacity 500ms ease-out',
+          ? 'transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), background-color 680ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 680ms cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'background-color 1000ms ease-out, backdrop-filter 1000ms ease-out, opacity 600ms ease-out',
         backdropFilter: isExiting
           ? 'blur(0px) saturate(100%)'
           : isRevealing
@@ -71,26 +71,20 @@ export default function WelcomeSplash({ onEnter, onSelectTarget }) {
       }}
     >
       {isExiting && (
-        <>
-          <span
-            aria-hidden="true"
-            className="portal-light-burst pointer-events-none fixed top-1/2 left-1/2 h-[320px] w-[320px] rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(129,43,255,0.38) 42%, rgba(22,119,255,0.18) 68%, transparent 100%)',
-            }}
-          />
-          <span
-            aria-hidden="true"
-            className="portal-ring-burst pointer-events-none fixed top-1/2 left-1/2 h-[280px] w-[280px] rounded-full border-2 border-[#812BFF]/70 shadow-[0_0_40px_rgba(22,119,255,0.45),0_0_70px_rgba(224,43,255,0.35)]"
-          />
-        </>
+        <span
+          aria-hidden="true"
+          className="portal-light-burst pointer-events-none fixed top-1/2 left-1/2 h-[380px] w-[380px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(167,139,250,0.22) 45%, rgba(96,165,250,0.10) 70%, transparent 100%)',
+          }}
+        />
       )}
       <div
-        className={`mx-auto flex w-full max-w-5xl flex-col items-center text-center transition-all duration-[380ms] ${
-          isExiting ? '-translate-y-4 scale-[1.28] opacity-0' : 'translate-y-0 scale-100 opacity-100'
+        className={`mx-auto flex w-full max-w-5xl flex-col items-center text-center transition-all duration-[650ms] ${
+          isExiting ? '-translate-y-2 scale-[1.08] opacity-0' : 'translate-y-0 scale-100 opacity-100'
         }`}
-        style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+        style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
       >
         {/* Frame 2: THIRANX Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
