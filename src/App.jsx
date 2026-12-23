@@ -673,9 +673,11 @@ export default function App() {
       <>
         {showIntro && (
           <WelcomeSplash
-            onEnter={(target) => {
+            onSelectTarget={(target) => {
+              if (target && target !== page) navigate(target);
+            }}
+            onEnter={() => {
               setShowIntro(false);
-              if (target) navigate(target);
             }}
           />
         )}
@@ -705,9 +707,11 @@ export default function App() {
       <>
         {showIntro && (
           <WelcomeSplash
-            onEnter={(target) => {
+            onSelectTarget={(target) => {
+              if (target && target !== page) navigate(target);
+            }}
+            onEnter={() => {
               setShowIntro(false);
-              if (target) navigate(target);
             }}
           />
         )}
@@ -736,9 +740,11 @@ export default function App() {
       <>
         {showIntro && (
           <WelcomeSplash
-            onEnter={(target) => {
+            onSelectTarget={(target) => {
+              if (target && target !== page) navigate(target);
+            }}
+            onEnter={() => {
               setShowIntro(false);
-              if (target) navigate(target);
             }}
           />
         )}
@@ -776,9 +782,11 @@ export default function App() {
       <>
         {showIntro && (
           <WelcomeSplash
-            onEnter={(target) => {
+            onSelectTarget={(target) => {
+              if (target && target !== page) navigate(target);
+            }}
+            onEnter={() => {
               setShowIntro(false);
-              if (target) navigate(target);
             }}
           />
         )}
@@ -809,17 +817,20 @@ export default function App() {
 
   // Public Website Shell (Consistent Header + Content; Footer only on About Us)
   return (
+    <>
+      {showIntro && (
+        <WelcomeSplash
+          onSelectTarget={(target) => {
+            if (target && target !== page) navigate(target);
+          }}
+          onEnter={() => {
+            setShowIntro(false);
+          }}
+        />
+      )}
     <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
       <PastelAtmosphere />
       <div className="relative z-10 flex min-h-screen flex-col">
-      {showIntro && (
-          <WelcomeSplash
-            onEnter={(target) => {
-              setShowIntro(false);
-              if (target) navigate(target);
-            }}
-          />
-        )}
       <Navbar
         currentPage={page}
         onNavigate={navigate}
@@ -970,5 +981,6 @@ export default function App() {
       {toastNode}
       </div>
     </div>
+    </>
   );
 }

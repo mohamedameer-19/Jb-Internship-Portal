@@ -12,7 +12,7 @@ const INTRO_CARDS = [
   { id: 'companies', label: 'COMPANIES', icon: Building2, delayClass: 'splash-card-3', ring: 'border-fuchsia-400/50 bg-fuchsia-500/12 text-fuchsia-600' },
 ];
 
-export default function WelcomeSplash({ onEnter }) {
+export default function WelcomeSplash({ onEnter, onSelectTarget }) {
   const [phase, setPhase] = useState('entering'); // entering | revealing | exiting
 
   useEffect(() => {
@@ -27,6 +27,7 @@ export default function WelcomeSplash({ onEnter }) {
 
   const handleEnterNow = (target = 'home') => {
     if (phase === 'exiting') return;
+    if (onSelectTarget) onSelectTarget(target);
     setPhase('exiting');
     setTimeout(() => {
       onEnter(target);
