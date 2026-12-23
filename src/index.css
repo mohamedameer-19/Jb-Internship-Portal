@@ -331,6 +331,39 @@
   }
 }
 
+@keyframes portalRingExpand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.2);
+  }
+}
+
+@keyframes portalLightBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+.portal-ring-burst {
+  animation: portalRingExpand 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.portal-light-burst {
+  animation: portalLightBurst 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .splash-word {
   display: inline-block;
   animation: splashWordDrop 420ms var(--ease-out-expo) both;
@@ -403,6 +436,8 @@
   .panel-enter,
   .page-transition,
   .anim-fade-up,
+  .portal-ring-burst,
+  .portal-light-burst,
   .splash-word,
   .splash-logo,
   .splash-h1,
