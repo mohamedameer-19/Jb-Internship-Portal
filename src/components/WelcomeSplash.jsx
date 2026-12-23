@@ -25,11 +25,11 @@ export default function WelcomeSplash({ onEnter }) {
     };
   }, []);
 
-  const handleEnterNow = () => {
+  const handleEnterNow = (target = 'home') => {
     if (phase === 'exiting') return;
     setPhase('exiting');
     setTimeout(() => {
-      onEnter();
+      onEnter(target);
     }, 550);
   };
 
@@ -122,12 +122,14 @@ export default function WelcomeSplash({ onEnter }) {
           {INTRO_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <div
+              <button
                 key={card.id}
-                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl border border-white/60 bg-white/35 px-6 py-8 transition-all duration-500 ${
+                type="button"
+                onClick={() => handleEnterNow(card.id)}
+                className={`${card.delayClass} glass-panel splash-card-frosted group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/60 bg-white/35 px-6 py-8 transition-all duration-500 ${
                   isRevealing
                     ? '-translate-y-1.5 shadow-[var(--card-hover-shadow)]'
-                    : 'hover:-translate-y-1'
+                    : 'hover:-translate-y-1 hover:border-violet-400/60 hover:bg-white/55'
                 }`}
                 style={{
                   backdropFilter: 'blur(10px)',
@@ -150,7 +152,7 @@ export default function WelcomeSplash({ onEnter }) {
                     }`}
                   />
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -159,7 +161,7 @@ export default function WelcomeSplash({ onEnter }) {
         <div className="splash-btn mt-10">
           <button
             type="button"
-            onClick={handleEnterNow}
+            onClick={() => handleEnterNow('home')}
             className={`btn-accent-rim btn-press group inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide text-white transition-all duration-300 ${
               isRevealing
                 ? 'scale-[1.02] ring-2 ring-violet-400/35'

@@ -671,7 +671,14 @@ export default function App() {
   if (page === 'student-portal' && session?.role === 'student' && activeStudent) {
     return (
       <>
-        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+        {showIntro && (
+          <WelcomeSplash
+            onEnter={(target) => {
+              setShowIntro(false);
+              if (target) navigate(target);
+            }}
+          />
+        )}
         <StudentDashboard
           student={activeStudent}
           companies={companies}
@@ -696,7 +703,14 @@ export default function App() {
   if (page === 'recruiter-portal' && session?.role === 'recruiter') {
     return (
       <>
-        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+        {showIntro && (
+          <WelcomeSplash
+            onEnter={(target) => {
+              setShowIntro(false);
+              if (target) navigate(target);
+            }}
+          />
+        )}
         <RecruiterWorkspace
           session={session}
           companies={companies}
@@ -720,7 +734,14 @@ export default function App() {
   if (page === 'admin-portal' && session?.role === 'admin') {
     return (
       <>
-        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+        {showIntro && (
+          <WelcomeSplash
+            onEnter={(target) => {
+              setShowIntro(false);
+              if (target) navigate(target);
+            }}
+          />
+        )}
         <AdminConsole
           session={session}
           students={students}
@@ -753,7 +774,14 @@ export default function App() {
   if (page === 'home') {
     return (
       <>
-        {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+        {showIntro && (
+          <WelcomeSplash
+            onEnter={(target) => {
+              setShowIntro(false);
+              if (target) navigate(target);
+            }}
+          />
+        )}
         <div key="home" className="page-transition min-h-screen bg-[#ECEEFE] text-[#0F172A]">
           <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
             <HomePage
@@ -784,7 +812,14 @@ export default function App() {
     <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
       <PastelAtmosphere />
       <div className="relative z-10 flex min-h-screen flex-col">
-      {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
+      {showIntro && (
+          <WelcomeSplash
+            onEnter={(target) => {
+              setShowIntro(false);
+              if (target) navigate(target);
+            }}
+          />
+        )}
       <Navbar
         currentPage={page}
         onNavigate={navigate}
