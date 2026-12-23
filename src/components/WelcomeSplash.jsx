@@ -67,13 +67,29 @@ export default function WelcomeSplash({ onEnter }) {
           </span>
         </div>
 
-        {/* Frame 3: Headline */}
+        {/* Frame 3: Headline — Word-by-word drop-down reveal */}
         <div className="space-y-1.5">
-          <h1 className="splash-h1 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
-            FIND THE WORK THAT
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
+            {['FIND', 'THE', 'WORK', 'THAT'].map((word, idx) => (
+              <span
+                key={word}
+                className="splash-word mr-[0.26em] last:mr-0"
+                style={{ animationDelay: `${220 + idx * 110}ms` }}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="splash-h2 text-gradient-brand font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
-            MOVES YOU.
+          <p className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            {['MOVES', 'YOU.'].map((word, idx) => (
+              <span
+                key={word}
+                className="splash-word text-gradient-brand mr-[0.26em] last:mr-0"
+                style={{ animationDelay: `${700 + idx * 120}ms` }}
+              >
+                {word}
+              </span>
+            ))}
           </p>
         </div>
 

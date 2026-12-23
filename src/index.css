@@ -320,13 +320,29 @@
 .anim-delay-2 { animation-delay: 160ms; }
 .anim-delay-3 { animation-delay: 240ms; }
 
+@keyframes splashWordDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.splash-word {
+  display: inline-block;
+  animation: splashWordDrop 420ms var(--ease-out-expo) both;
+}
+
 .splash-logo { animation: fadeUpIn 320ms var(--ease-out-expo) 80ms both; }
 .splash-h1 { animation: fadeUpIn 360ms var(--ease-out-expo) 220ms both; }
 .splash-h2 { animation: fadeUpIn 360ms var(--ease-out-expo) 320ms both; }
-.splash-card-1 { animation: fadeUpIn 340ms var(--ease-out-expo) 460ms both; }
-.splash-card-2 { animation: fadeUpIn 340ms var(--ease-out-expo) 540ms both; }
-.splash-card-3 { animation: fadeUpIn 340ms var(--ease-out-expo) 620ms both; }
-.splash-btn { animation: fadeUpIn 340ms var(--ease-out-expo) 760ms both; }
+.splash-card-1 { animation: fadeUpIn 360ms var(--ease-out-expo) 1020ms both; }
+.splash-card-2 { animation: fadeUpIn 360ms var(--ease-out-expo) 1120ms both; }
+.splash-card-3 { animation: fadeUpIn 360ms var(--ease-out-expo) 1220ms both; }
+.splash-btn { animation: fadeUpIn 360ms var(--ease-out-expo) 1380ms both; }
 
 @keyframes pageTransition {
   from {
@@ -387,6 +403,7 @@
   .panel-enter,
   .page-transition,
   .anim-fade-up,
+  .splash-word,
   .splash-logo,
   .splash-h1,
   .splash-h2,
