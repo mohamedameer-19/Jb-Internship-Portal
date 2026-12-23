@@ -36,14 +36,14 @@ export default function WelcomeSplash({ onEnter }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Thiran X"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EEF0FD]/82 px-6 text-[#0F172A] backdrop-blur-xl transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EEF0FD]/45 px-6 text-[#0F172A] backdrop-blur-md transition-opacity duration-400 ${
         phase === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{
-        backdropFilter: 'blur(22px) saturate(140%)',
-        WebkitBackdropFilter: 'blur(22px) saturate(140%)',
+        backdropFilter: 'blur(12px) saturate(135%)',
+        WebkitBackdropFilter: 'blur(12px) saturate(135%)',
         backgroundImage:
-          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.25), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.26), transparent 60%)',
+          'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.16), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.18), transparent 60%)',
       }}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
@@ -84,14 +84,14 @@ export default function WelcomeSplash({ onEnter }) {
             return (
               <div
                 key={card.id}
-                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl px-6 py-8 transition-all duration-300 ${
+                className={`${card.delayClass} glass-panel splash-card-frosted group flex flex-col items-center justify-center rounded-2xl border border-white/60 bg-white/35 px-6 py-8 transition-all duration-300 ${
                   isHighlighted
                     ? '-translate-y-1.5 shadow-[var(--card-hover-shadow)]'
                     : 'hover:-translate-y-1'
                 }`}
                 style={{
-                  backdropFilter: 'blur(16px)',
-                  WebkitBackdropFilter: 'blur(16px)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
                 }}
               >
                 <div className={`flex h-12 w-12 items-center justify-center rounded-full border ${card.ring}`}>
