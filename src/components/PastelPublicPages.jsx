@@ -933,18 +933,16 @@ export function PastelExploreInternshipsPage({
  * ========================================================================== */
 export function PastelCompaniesDirectoryPage() {
   return (
-    <div className="pb-12">
-      <div className="overflow-hidden rounded-[32px] border border-white/75 bg-white shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)]">
-        <img
-          src="/assets/companies-reference.jpg"
-          alt="THIRAN X Companies showcase — Top companies, Real opportunities"
-          width={2000}
-          height={1125}
-          decoding="async"
-          className="block h-auto w-full object-contain"
-          style={{ aspectRatio: '2000 / 1125' }}
-        />
-      </div>
+    <div className="w-full overflow-hidden bg-white">
+      <img
+        src="/assets/companies-reference.jpg"
+        alt="THIRAN X Companies — Top companies, Real opportunities"
+        width={2000}
+        height={1125}
+        decoding="async"
+        className="block h-auto w-full select-none object-contain object-top lg:-mt-[6.4%]"
+        style={{ aspectRatio: '2000 / 1125' }}
+      />
     </div>
   );
 }

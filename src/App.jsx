@@ -779,13 +779,15 @@ export default function App() {
 
   // Public Website Shell (Consistent Header + Content; Footer only on About Us)
   const isFullBleedInternships = page === 'internships';
+  const isFullBleedCompanies = page === 'companies';
+  const isFullBleed = isFullBleedInternships || isFullBleedCompanies;
   return (
     <div
       className={`relative flex min-h-screen flex-col text-[var(--text-main)] ${
-        isFullBleedInternships ? 'bg-[#F8F9FF]' : ''
+        isFullBleed ? 'bg-[#F8F9FF]' : ''
       }`}
     >
-      {!isFullBleedInternships && <PastelAtmosphere />}
+      {!isFullBleed && <PastelAtmosphere />}
       <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
       <div className={isFullBleedInternships ? 'absolute inset-x-0 top-0 z-40' : ''}>
@@ -800,7 +802,7 @@ export default function App() {
 
       <main
         className={
-          isFullBleedInternships
+          isFullBleed
             ? 'w-full flex-1'
             : 'mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10'
         }
