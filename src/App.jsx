@@ -131,7 +131,7 @@ class PageErrorBoundary extends React.Component {
 }
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light');
