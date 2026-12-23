@@ -525,6 +525,7 @@ export function PastelExploreJobsPage({
  * EXPLORE INTERNSHIPS PAGE — Exact Pastel Reference Design
  * ========================================================================== */
 export function PastelExploreInternshipsPage({
+  fullBleed = false,
   student,
   companies,
   categories = [],
@@ -541,15 +542,25 @@ export function PastelExploreInternshipsPage({
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [durationFilter, setDurationFilter] = useState('all');
   const [stipendFilter, setStipendFilter] = useState('all');
-  const [workMode, setWorkMode] = useState(initialFilters?.workMode || 'all');
-  const [showAll, setShowAll] = useState(true);
+  const [workMode, setWorkMode] = useState(
+    initialFilters?.workMode && initialFilters.workMode !== 'all'
+      ? initialFilters.workMode
+      : 'Remote'
+  );
+  const [workModeFilterActive, setWorkModeFilterActive] = useState(
+    Boolean(initialFilters?.workMode && initialFilters.workMode !== 'all')
+  );
+  const [showAll, setShowAll] = useState(false);
   const listSectionRef = useRef(null);
 
   useEffect(() => {
     if (!initialFilters) return;
     setQuery(initialFilters.query || '');
     setLocationFilter(initialFilters.location || '');
-    if (initialFilters.workMode) setWorkMode(initialFilters.workMode);
+    if (initialFilters.workMode && initialFilters.workMode !== 'all') {
+      setWorkMode(initialFilters.workMode);
+      setWorkModeFilterActive(true);
+    }
   }, [initialFilters]);
 
   const enriched = useEnrichedList(jobs, companies, applications, student);
@@ -566,7 +577,7 @@ export function PastelExploreInternshipsPage({
         return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
       })
       .filter((j) => {
-        if (workMode !== 'all' && j.work_mode !== workMode) return false;
+        if (workModeFilterActive && workMode !== 'all' && j.work_mode !== workMode) return false;
         if (categoryFilter !== 'all' && j.category !== categoryFilter) return false;
         if (durationFilter !== 'all' && !(j.duration || '').toLowerCase().includes(durationFilter.toLowerCase())) return false;
         if (stipendFilter === 'paid' && j.is_unpaid) return false;
@@ -588,32 +599,45 @@ export function PastelExploreInternshipsPage({
         }
         return true;
       });
-  }, [enriched, query, locationFilter, categoryFilter, durationFilter, stipendFilter, workMode]);
+  }, [enriched, query, locationFilter, categoryFilter, durationFilter, stipendFilter, workMode, workModeFilterActive]);
 
   const activeInternships = internships.filter((j) => !j.expired);
   const expiredInternships = internships.filter((j) => j.expired);
   const displayed = showAll ? activeInternships : activeInternships.slice(0, 4);
 
   return (
-    <div className="space-y-8 pb-12">
-      {/* HERO BANNER WITH OVERLAPPING SEARCH DOCK (Clean text-free 3D girl artwork + live HTML/JSX UI) */}
-      <section className="relative overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#F6F3FF] via-[#EEF0FE] to-[#E2E8FF] shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]">
+    <div className={fullBleed ? 'pb-14' : 'space-y-8 pb-12'}>
+      {/* FULL-BLEED HERO BANNER (Clean text-free 3D girl artwork + live HTML/JSX UI) */}
+      <section
+        className={`relative overflow-hidden bg-gradient-to-br from-[#F3F0FF] via-[#EAEFFF] to-[#DFEAFF] ${
+          fullBleed
+            ? 'w-full pt-20 lg:min-h-[590px] lg:pt-24'
+            : 'rounded-[32px] border border-white/75 shadow-[0_22px_50px_-24px_rgba(79,70,229,0.28)] lg:min-h-[460px]'
+        }`}
+      >
         {/* Clean text-free native 3D girl illustration (strictly separate from live HTML text/search UI) */}
         <img
           src="/images/hd-internships-girl-scene.jpg"
           alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
           aria-hidden="true"
           decoding="async"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_44%] lg:block"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_38%] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[42%] bg-gradient-to-r from-[#F4F0FD]/65 via-[#EEF0FE]/28 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-[#F3F0FF]/85 via-[#ECEFFE]/45 to-transparent lg:block"
         />
+        {fullBleed && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F8F9FF] via-[#F8F9FF]/60 to-transparent"
+          />
+        )}
 
+        <div className={`relative z-10 ${fullBleed ? 'mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 lg:px-10 lg:pb-14' : 'p-6 sm:p-8 lg:p-10'}`}>
         {/* Crisp Live Transparent Glass Floating Cards matching reference placement */}
         <div className="pointer-events-none hidden lg:block">
-          <div className="hero-float-a absolute top-[7%] right-[29%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+          <div className="hero-float-a absolute top-[8%] right-[28%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
               <Globe className="h-4 w-4" />
             </div>
@@ -623,7 +647,7 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <div className="hero-float-b absolute top-[15%] right-[2%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/86 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+          <div className="hero-float-b absolute top-[18%] right-[2%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
               <Sparkles className="h-4 w-4" />
             </div>
@@ -633,7 +657,7 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <div className="hero-float-a absolute top-[44%] right-[2.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+          <div className="hero-float-a absolute top-[48%] right-[2.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
               <TrendingUp className="h-4 w-4" />
             </div>
@@ -643,19 +667,19 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <p className="font-script absolute top-[28%] right-[44%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
-            Your Internship
+          <p className="font-script absolute top-[31%] right-[44%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+            ✦ Your Internship
             <br />
             Journey Starts Here
           </p>
         </div>
 
-        <div className="relative z-10 p-6 sm:p-8 lg:p-10">
+        <div className="relative z-10">
           <div className="max-w-xl space-y-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/65 bg-white/24 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#334155] backdrop-blur-md shadow-xs">
               <Sparkles className="h-3 w-3 text-[#6D28D9]" /> INTERNSHIPS
             </span>
-            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
+            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#111827] sm:text-5xl">
               Gain real experience.
               <br />
               <span className="font-brush bg-gradient-to-r from-[#C026D3] via-[#7C3AED] to-[#2563EB] bg-clip-text pr-2 font-normal text-transparent">
@@ -670,25 +694,26 @@ export function PastelExploreInternshipsPage({
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              setWorkModeFilterActive(workMode !== 'all');
               listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="mt-7 max-w-4xl rounded-[26px] border border-white/55 bg-white/10 p-4 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.14)] sm:p-5"
+            className="mt-8 max-w-[980px] rounded-[26px] border border-white/75 bg-white/55 p-4 shadow-[0_18px_40px_-16px_rgba(79,70,229,0.20)] backdrop-blur-xl sm:p-5"
           >
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.25fr_0.82fr_auto_auto] lg:items-end">
-              <label className="flex items-center gap-2.5 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.55fr_0.75fr_auto_auto] lg:items-end">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/72 px-4 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
                 <Search className="h-4 w-4 shrink-0 text-[#334155]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Internship title, role, skills or company"
-                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#475569] focus:outline-none sm:text-[13px]"
+                  className="w-full bg-transparent text-xs font-medium text-[#0F172A] placeholder-[#64748B] focus:outline-none sm:text-[13px]"
                 />
               </label>
 
               <div>
                 <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Location</span>
-                <label className="flex items-center gap-2 rounded-2xl border border-white/55 bg-white/18 px-3.5 py-2 focus-within:border-[#7C3AED] focus-within:bg-white/40">
+                <label className="flex items-center gap-2 rounded-2xl border border-white/80 bg-white/72 px-3.5 py-2 focus-within:border-[#7C3AED] focus-within:bg-white">
                   <MapPin className="h-4 w-4 shrink-0 text-[#6D28D9]" />
                   <input
                     type="text"
@@ -709,11 +734,19 @@ export function PastelExploreInternshipsPage({
                       <button
                         key={id}
                         type="button"
-                        onClick={() => setWorkMode((prev) => (prev === id ? 'all' : id))}
+                        onClick={() => {
+                          if (workModeFilterActive && workMode === id) {
+                            setWorkMode('all');
+                            setWorkModeFilterActive(false);
+                          } else {
+                            setWorkMode(id);
+                            setWorkModeFilterActive(true);
+                          }
+                        }}
                         className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
                           active
                             ? 'bg-gradient-to-r from-[#7C3AED] via-[#5B3DF5] to-[#2563EB] text-white shadow-sm'
-                            : 'border border-white/60 bg-white/24 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white/44'
+                            : 'border border-white/80 bg-white/65 text-[#334155] backdrop-blur-md hover:border-indigo-300 hover:bg-white'
                         }`}
                       >
                         <Icon className="h-3 w-3" /> {label}
@@ -731,14 +764,14 @@ export function PastelExploreInternshipsPage({
               </button>
             </div>
 
-            <div className="mt-3.5 grid grid-cols-1 gap-3 border-t border-indigo-100/80 pt-3.5 sm:grid-cols-3">
-              <div>
+            <div className="mt-3.5 grid grid-cols-1 gap-3 border-t border-indigo-200/60 pt-3.5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-indigo-200/60">
+              <div className="sm:pr-4">
                 <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Category</span>
                 <div className="relative">
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/80 bg-white/70 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
                   >
                     <option value="all">All Categories</option>
                     {categories.map((c) => (
@@ -751,13 +784,13 @@ export function PastelExploreInternshipsPage({
                 </div>
               </div>
 
-              <div>
+              <div className="sm:px-4">
                 <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Duration</span>
                 <div className="relative">
                   <select
                     value={durationFilter}
                     onChange={(e) => setDurationFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/80 bg-white/70 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
                   >
                     <option value="all">Any Duration</option>
                     <option value="8 weeks">8 weeks</option>
@@ -769,13 +802,13 @@ export function PastelExploreInternshipsPage({
                 </div>
               </div>
 
-              <div>
+              <div className="sm:pl-4">
                 <span className="mb-1 block text-[11px] font-semibold text-[#475569]">Stipend</span>
                 <div className="relative">
                   <select
                     value={stipendFilter}
                     onChange={(e) => setStipendFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-white/55 bg-white/18 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white/45 focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/80 bg-white/70 px-3 py-2 pr-8 text-xs font-medium text-[#0F172A] focus:border-[#7C3AED] focus:bg-white focus:outline-none"
                   >
                     <option value="all">Any Stipend</option>
                     <option value="paid">Paid Stipend</option>
@@ -787,29 +820,34 @@ export function PastelExploreInternshipsPage({
             </div>
           </form>
         </div>
+        </div>
       </section>
 
       {/* POPULAR INTERNSHIP OPPORTUNITIES GRID */}
-      <section ref={listSectionRef} className="space-y-4">
+      <section
+        ref={listSectionRef}
+        className={`space-y-5 ${
+          fullBleed
+            ? 'mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-10'
+            : ''
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0F172A] sm:text-2xl">
             <Star className="h-5 w-5 fill-[#7C3AED] text-[#7C3AED]" />
             Popular Internship Opportunities
-            <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
-              {activeInternships.length}
-            </span>
           </h2>
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] shadow-xs transition-colors hover:border-indigo-300 hover:text-indigo-700"
           >
             {showAll ? 'Show top 4' : 'View all internships'} <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
         {displayed.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/30 p-10 text-center backdrop-blur-xl">
+          <div className="rounded-3xl border border-dashed border-indigo-200/80 bg-white/80 p-10 text-center">
             <p className="font-display text-base font-bold text-[#0F172A]">
               No matching internships found
             </p>
@@ -825,6 +863,7 @@ export function PastelExploreInternshipsPage({
                 setDurationFilter('all');
                 setStipendFilter('all');
                 setWorkMode('all');
+                setWorkModeFilterActive(false);
               }}
               className="btn-accent mt-4 rounded-full px-5 py-2 text-xs font-semibold text-white"
             >
@@ -839,7 +878,7 @@ export function PastelExploreInternshipsPage({
               <article
                 key={intern.job_id}
                 onClick={() => onOpenOpportunity(intern)}
-                className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-white/65 bg-white/36 p-5 shadow-[0_12px_28px_-16px_rgba(79,70,229,0.16)] backdrop-blur-xl hover:bg-white/52"
+                className="card-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_28px_-18px_rgba(15,23,42,0.16)] hover:border-indigo-200"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -930,7 +969,11 @@ export function PastelExploreInternshipsPage({
       </section>
 
       {expiredInternships.length > 0 && (
-        <section className="space-y-3 rounded-3xl border border-rose-200/70 bg-white/30 p-5 backdrop-blur-xl sm:p-6">
+        <section
+          className={`space-y-3 rounded-3xl border border-rose-200/70 bg-white p-5 sm:p-6 ${
+            fullBleed ? 'mx-auto mt-8 max-w-[1440px] px-4 sm:px-6 lg:px-10' : ''
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="inline-flex items-center gap-2 font-display text-sm font-bold text-rose-700">
               <CalendarClock className="h-4 w-4" /> Expired Internships Detected ({expiredInternships.length})

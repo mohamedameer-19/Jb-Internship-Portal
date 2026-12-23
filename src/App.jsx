@@ -778,24 +778,41 @@ export default function App() {
   }
 
   // Public Website Shell (Consistent Header + Content; Footer only on About Us)
+  const isFullBleedInternships = page === 'internships';
   return (
-    <div className="relative flex min-h-screen flex-col text-[var(--text-main)]">
-      <PastelAtmosphere />
+    <div
+      className={`relative flex min-h-screen flex-col text-[var(--text-main)] ${
+        isFullBleedInternships ? 'bg-[#F8F9FF]' : ''
+      }`}
+    >
+      {!isFullBleedInternships && <PastelAtmosphere />}
       <div className="relative z-10 flex min-h-screen flex-col">
       {showIntro && <WelcomeSplash onEnter={() => setShowIntro(false)} />}
-      <Navbar
-        currentPage={page}
-        onNavigate={navigate}
-        session={session}
-        onLogout={handleLogout}
-        onQuickSearch={handleQuickSearch}
-      />
+      <div className={isFullBleedInternships ? 'absolute inset-x-0 top-0 z-40' : ''}>
+        <Navbar
+          currentPage={page}
+          onNavigate={navigate}
+          session={session}
+          onLogout={handleLogout}
+          onQuickSearch={handleQuickSearch}
+        />
+      </div>
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10">
+      <main
+        className={
+          isFullBleedInternships
+            ? 'w-full flex-1'
+            : 'mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 lg:px-10'
+        }
+      >
         <div key={`${page}-${selectedJobId || ''}-${selectedCompanyId || ''}`} className="page-transition">
         <PageErrorBoundary resetKey={page} onRecover={() => navigate('home')}>
         {session && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs">
+          <div
+            className={`mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs ${
+              isFullBleedInternships ? 'mx-auto mt-20 max-w-[1440px]' : ''
+            }`}
+          >
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
               <Info className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>
@@ -829,6 +846,7 @@ export default function App() {
 
         {page === 'internships' && (
           <ExploreInternshipsPage
+            fullBleed
             student={activeStudent}
             companies={companies}
             categories={categories}
