@@ -637,7 +637,7 @@ export function PastelExploreInternshipsPage({
         <div className={`relative z-10 ${fullBleed ? 'mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 lg:px-10 lg:pb-14' : 'p-6 sm:p-8 lg:p-10'}`}>
         {/* Crisp Live Transparent Glass Floating Cards matching reference placement */}
         <div className="pointer-events-none hidden lg:block">
-          <div className="hero-float-a absolute top-[8%] right-[28%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+          <div className="hero-float-a absolute top-[5%] right-[25%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white">
               <Globe className="h-4 w-4" />
             </div>
@@ -647,7 +647,7 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <div className="hero-float-b absolute top-[18%] right-[2%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
+          <div className="hero-float-b absolute top-[16%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-6">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#4F46E5] text-white">
               <Sparkles className="h-4 w-4" />
             </div>
@@ -657,7 +657,7 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <div className="hero-float-a absolute top-[48%] right-[2.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl -rotate-2">
+          <div className="hero-float-a absolute top-[41%] right-[1.5%] z-10 flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/88 px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(79,70,229,0.24)] backdrop-blur-xl rotate-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#2563EB] text-white">
               <TrendingUp className="h-4 w-4" />
             </div>
@@ -667,7 +667,7 @@ export function PastelExploreInternshipsPage({
             </div>
           </div>
 
-          <p className="font-script absolute top-[31%] right-[44%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
+          <p className="font-script absolute top-[29%] right-[43%] z-10 -rotate-6 text-center text-xl font-bold leading-tight text-[#1E1B4B]/85">
             ✦ Your Internship
             <br />
             Journey Starts Here
@@ -697,9 +697,9 @@ export function PastelExploreInternshipsPage({
               setWorkModeFilterActive(workMode !== 'all');
               listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="mt-8 max-w-[1000px] rounded-3xl border border-white bg-white/75 p-4 shadow-lg backdrop-blur-md sm:p-5"
+            className="mt-8 max-w-[960px] rounded-3xl border border-white bg-white/75 p-4 shadow-lg backdrop-blur-md sm:p-5"
           >
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.55fr_0.75fr_auto_auto] lg:items-end">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.85fr_0.82fr_auto_auto] lg:items-end">
               <label className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/72 px-4 py-2.5 focus-within:border-[#7C3AED] focus-within:bg-white">
                 <Search className="h-4 w-4 shrink-0 text-[#334155]" />
                 <input
