@@ -30,7 +30,7 @@ export default function WelcomeSplash({ onEnter }) {
     setPhase('exiting');
     setTimeout(() => {
       onEnter(target);
-    }, 550);
+    }, 650);
   };
 
   const isRevealing = phase === 'revealing';
@@ -41,32 +41,40 @@ export default function WelcomeSplash({ onEnter }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Thiran X"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#0F172A] transition-all duration-[900ms] ease-out ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#0F172A] ${
         isExiting
-          ? 'pointer-events-none scale-[1.015] bg-[#EEF0FD]/0 opacity-0'
+          ? 'pointer-events-none scale-[1.16] bg-[#EEF0FD]/0 opacity-0'
           : isRevealing
-          ? 'bg-[#EEF0FD]/35 opacity-100'
-          : 'bg-[#EEF0FD]/92 opacity-100'
+          ? 'scale-100 bg-[#EEF0FD]/55 opacity-100'
+          : 'scale-100 bg-[#EEF0FD]/92 opacity-100'
       }`}
       style={{
+        transition: isExiting
+          ? 'transform 650ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), background-color 600ms ease-out, backdrop-filter 600ms ease-out'
+          : 'background-color 1000ms ease-out, backdrop-filter 1000ms ease-out, opacity 600ms ease-out',
         backdropFilter: isExiting
           ? 'blur(0px) saturate(100%)'
           : isRevealing
-          ? 'blur(6px) saturate(120%)'
+          ? 'blur(10px) saturate(135%)'
           : 'blur(20px) saturate(140%)',
         WebkitBackdropFilter: isExiting
           ? 'blur(0px) saturate(100%)'
           : isRevealing
-          ? 'blur(6px) saturate(120%)'
+          ? 'blur(10px) saturate(135%)'
           : 'blur(20px) saturate(140%)',
         backgroundImage: isExiting
           ? 'none'
           : isRevealing
-          ? 'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.10), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.12), transparent 60%)'
+          ? 'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.16), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.18), transparent 60%)'
           : 'radial-gradient(ellipse 65% 45% at 20% 10%, rgba(167, 139, 250, 0.24), transparent 60%), radial-gradient(ellipse 60% 45% at 85% 20%, rgba(96, 165, 250, 0.24), transparent 60%)',
       }}
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+      <div
+        className={`mx-auto flex w-full max-w-5xl flex-col items-center text-center transition-all duration-[600ms] ${
+          isExiting ? '-translate-y-3 scale-[1.24] opacity-0' : 'translate-y-0 scale-100 opacity-100'
+        }`}
+        style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+      >
         {/* Frame 2: THIRANX Logo Top Centre */}
         <div className="splash-logo mb-8 flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1677FF] via-[#812BFF] to-[#E02BFF] p-[2px] shadow-[0_8px_24px_-6px_rgba(129,43,255,0.55)] ring-4 ring-violet-400/20">
