@@ -220,7 +220,7 @@ export default function LandingHome({
           src="/images/linen-hero-portal.webp"
           alt="Young seeker running up glowing EXPLORE LEARN APPLY GROW steps into a futuristic THIRAN X portal"
           aria-hidden="true"
-          decoding="async"
+          decoding="sync"
           className="pointer-events-none hidden h-full w-full select-none object-cover object-[68%_center] lg:block"
         />
 
@@ -532,8 +532,8 @@ export default function LandingHome({
             <br className="hidden xl:inline" /> all in one place.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center divide-x divide-slate-300/85 text-xs font-medium text-[#1E293B] sm:text-[13px] xl:mt-5">
-            <div className="flex items-center gap-2.5 pr-4 sm:pr-5">
+          <div className="mt-4 grid grid-cols-3 gap-2 text-[11px] font-medium text-[#1E293B] sm:flex sm:flex-wrap sm:items-center sm:gap-0 sm:divide-x sm:divide-slate-300/85 sm:text-[13px] xl:mt-5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5">
               <Zap className="h-4 w-4 shrink-0 fill-[#7C3AED] text-[#7C3AED]" />
               <span className="leading-tight">
                 Real
@@ -541,7 +541,7 @@ export default function LandingHome({
                 Opportunities
               </span>
             </div>
-            <div className="flex items-center gap-2.5 px-4 sm:px-5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 sm:px-5">
               <Users className="h-4 w-4 shrink-0 text-[#1E293B]" />
               <span className="leading-tight">
                 Verified
@@ -549,7 +549,7 @@ export default function LandingHome({
                 Employers
               </span>
             </div>
-            <div className="flex items-center gap-2.5 pl-4 sm:pl-5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pl-5">
               <BarChart3 className="h-4 w-4 shrink-0 text-[#1E293B]" />
               <span className="leading-tight">
                 Track
@@ -559,11 +559,11 @@ export default function LandingHome({
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3.5 xl:mt-5">
+          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 xl:mt-5">
             <button
               type="button"
               onClick={() => onNavigate('jobs')}
-              className="btn-press inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#4F46E5] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.56),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:brightness-105"
+              className="btn-press inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#4F46E5] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.56),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:brightness-105 sm:w-auto"
             >
               Explore opportunities <ArrowRight className="h-4 w-4" />
             </button>
@@ -571,7 +571,7 @@ export default function LandingHome({
             <button
               type="button"
               onClick={() => setHowItWorksOpen(true)}
-              className="btn-press inline-flex items-center gap-2.5 rounded-full border border-slate-300/85 bg-white/76 px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-[0_8px_20px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md transition-colors hover:bg-white/92"
+              className="btn-press inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-slate-300/85 bg-white/76 px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-[0_8px_20px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md transition-colors hover:bg-white/92 sm:w-auto"
             >
               <Play className="h-3.5 w-3.5 fill-[#4F46E5] text-[#4F46E5]" />
               How it works
@@ -607,6 +607,7 @@ export default function LandingHome({
             <img
               src="/images/linen-hero-portal.webp"
               alt="Young runner entering glowing THIRAN X futuristic city portal"
+              decoding="sync"
               className="h-[270px] w-full object-cover object-[76%_38%] sm:h-[350px]"
             />
             <button

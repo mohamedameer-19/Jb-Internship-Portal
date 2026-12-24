@@ -136,6 +136,25 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light');
+    // Preload and decode all hero & avatar images immediately so tabs display with zero delay
+    const assets = [
+      '/images/linen-hero-portal.webp',
+      '/images/hd-jobs-scene.webp',
+      '/images/hd-internships-girl-scene.jpg',
+      '/images/hd-companies-skyline.jpg',
+      '/images/linen-avatar-1.webp',
+      '/images/linen-avatar-2.webp',
+      '/images/linen-avatar-3.webp',
+      '/images/linen-avatar-4.webp',
+    ];
+    assets.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'sync';
+      img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
   }, []);
 
   // Auth & Persistent Portal Database

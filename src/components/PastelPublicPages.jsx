@@ -167,7 +167,7 @@ export function PastelExploreJobsPage({
           src="/images/hd-jobs-scene.webp"
           alt="Job seeker walking toward futuristic opportunities portal"
           aria-hidden="true"
-          decoding="async"
+          decoding="sync"
           className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-right lg:block"
         />
         <div
@@ -615,7 +615,7 @@ export function PastelExploreInternshipsPage({
           src="/images/hd-internships-girl-scene.jpg"
           alt="Young woman with ponytail and X backpack walking up crystal stairs toward internship portal"
           aria-hidden="true"
-          decoding="async"
+          decoding="sync"
           className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_34%] lg:block"
         />
         <div
@@ -1085,7 +1085,7 @@ export function PastelCompaniesDirectoryPage({ companies, jobs, onOpenCompany })
           src="/images/hd-companies-skyline.jpg"
           alt="Verified companies futuristic pastel city skyline and arched portal"
           aria-hidden="true"
-          decoding="async"
+          decoding="sync"
           className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[76%_42%] lg:block"
         />
         <div
@@ -1522,7 +1522,7 @@ export function PastelAboutUsPage({ onNavigate }) {
           src="/images/linen-hero-portal.webp"
           alt="Connecting students, job seekers, and recruiters"
           aria-hidden="true"
-          decoding="async"
+          decoding="sync"
           className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[72%_32%] lg:block"
           style={{ filter: 'hue-rotate(10deg) brightness(1.02)' }}
         />
